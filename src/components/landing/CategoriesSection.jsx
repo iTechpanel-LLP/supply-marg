@@ -1,18 +1,8 @@
-import { CupSoda, Flower2, Leaf, Milk, Wheat } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { useDeliverableItems } from '@/hooks/useDeliverableItems'
-import { LAUNCH_CATEGORIES } from '@/data/landingContent'
 import { ProductRequestForm } from '@/components/landing/ProductRequestForm'
 
-const CATEGORY_VISUALS = {
-  dairy: { Icon: Milk, bg: 'bg-brand-navy-soft dark:bg-secondary' },
-  bakery: { Icon: Wheat, bg: 'bg-brand-orange-soft dark:bg-secondary' },
-  fruits: { Icon: Leaf, bg: 'bg-brand-navy-soft dark:bg-secondary' },
-  flowers: { Icon: Flower2, bg: 'bg-brand-orange-soft dark:bg-secondary' },
-  beverages: { Icon: CupSoda, bg: 'bg-brand-navy-soft dark:bg-secondary' },
-}
-
-export function CategoriesSection({ copy, language }) {
+export function CategoriesSection({ copy }) {
   const { categories } = copy
   const { status, items } = useDeliverableItems()
 
@@ -32,41 +22,6 @@ export function CategoriesSection({ copy, language }) {
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             {categories.subtitle}
           </p>
-        </div>
-
-        {/* Category Cards */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
-          {LAUNCH_CATEGORIES.map((category) => {
-            const loc = category[language] ?? category.en
-            const visual = CATEGORY_VISUALS[category.id] ?? CATEGORY_VISUALS.dairy
-            const Icon = visual.Icon
-
-            return (
-              <Card
-                key={category.id}
-                className="group gap-0 overflow-hidden border-border bg-card py-0 shadow-brand"
-              >
-                <div className={`relative aspect-[4/3] w-full overflow-hidden ${visual.bg}`}>
-                  {category.image ? (
-                    <img
-                      src={category.image}
-                      alt={`${loc.name} — ${loc.items}`}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                  ) : (
-                    <div className="flex size-full flex-col items-center justify-center gap-2 text-brand-navy dark:text-foreground">
-                      <Icon className="size-11 stroke-[1.75]" aria-hidden="true" />
-                    </div>
-                  )}
-                </div>
-                <div className="space-y-1.5 p-4">
-                  <h3 className="font-display text-base font-bold text-foreground">{loc.name}</h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">{loc.items}</p>
-                </div>
-              </Card>
-            )
-          })}
         </div>
 
         {/* Live Deliverable Items (from API, no prices shown) */}

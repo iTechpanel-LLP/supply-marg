@@ -93,7 +93,7 @@ export function PricingSection({ copy, language }) {
                 className={cn(
                   'relative flex flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-colors duration-150 ease-out motion-reduce:transition-none sm:p-8',
                   plan.isRecommended
-                    ? 'border-brand-orange-dark border-t-4 border-t-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
+                    ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
                     : 'border-border hover:border-brand-navy/30 dark:hover:border-foreground/25',
                 )}
               >

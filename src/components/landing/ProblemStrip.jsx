@@ -30,7 +30,7 @@ export function ProblemStrip({ copy }) {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-          {problems.items.map((item, idx) => {
+          {problems.items.map((item) => {
             const Icon = PROBLEM_ICONS[item.id] ?? AlertCircle
             return (
               <Card
@@ -38,13 +38,8 @@ export function ProblemStrip({ copy }) {
                 className="flex flex-col justify-between gap-5 border-border bg-card p-6 shadow-brand transition-colors duration-150 ease-out hover:border-brand-navy/30 motion-reduce:transition-none dark:hover:border-foreground/25"
               >
                 <div className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-muted-foreground">
-                      0{idx + 1}
-                    </span>
+                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
+                    <Icon className="size-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-foreground">
                     {item.title}
