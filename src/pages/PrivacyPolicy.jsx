@@ -425,16 +425,16 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
             </div>
 
             <div className="space-y-3">
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
                 {copy.title}
               </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="max-w-2xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
                 {copy.subtitle}
               </p>
             </div>
 
             {/* Metadata + Trust Pills */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-foreground/80 sm:text-[15px]">
               <span>{renderText(copy.updated)}</span>
               <span aria-hidden="true">·</span>
               <span>{OPERATOR}</span>
@@ -447,16 +447,16 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2.5 pt-1">
               {copy.trustPills.map((label, idx) => {
                 const Icon = TRUST_ICONS[idx] ?? ShieldCheck
                 return (
                   <span
                     key={label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-xs font-semibold text-foreground shadow-brand"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground shadow-brand"
                   >
                     <Icon
-                      className="size-3.5 text-brand-orange-dark dark:text-brand-orange-light"
+                      className="size-4 text-brand-orange-dark dark:text-brand-orange-light"
                       aria-hidden="true"
                     />
                     <span>{label}</span>
@@ -480,9 +480,9 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
               <a
                 key={sec.id}
                 href={`#${sec.id}`}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand-navy/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground/85 transition-colors hover:border-brand-navy/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="font-mono text-[11px] text-brand-orange-dark dark:text-brand-orange-light">
+                <span className="font-mono text-xs font-bold text-brand-orange-dark dark:text-brand-orange-light">
                   {sec.num}
                 </span>
                 <span>{sec.heading}</span>
@@ -498,34 +498,34 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                 id={section.id}
                 className="scroll-mt-24 space-y-3.5 p-6 transition-colors hover:bg-muted/20 sm:p-8"
               >
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-brand-orange-soft px-1.5 font-mono text-xs font-bold text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
+                <div className="flex items-center gap-3.5">
+                  <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-md bg-brand-orange-soft px-2 font-mono text-sm font-bold text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
                     {section.num}
                   </span>
-                  <h2 className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                  <h2 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                     {section.heading}
                   </h2>
                 </div>
 
-                <div className="space-y-3 sm:pl-10">
+                <div className="space-y-3.5 sm:pl-11">
                   {section.body?.map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="text-sm leading-7 text-muted-foreground sm:text-[15px]"
+                      className="text-base leading-8 text-foreground/90 sm:text-[17px]"
                     >
                       {renderText(paragraph)}
                     </p>
                   ))}
 
                   {section.items && (
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-3">
                       {section.items.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm leading-6 text-muted-foreground sm:text-[15px]"
+                          className="flex items-start gap-3 text-base leading-7 text-foreground/90 sm:text-[17px]"
                         >
                           <CheckCircle2
-                            className="mt-1 size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
+                            className="mt-1.5 size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
                             aria-hidden="true"
                           />
                           <span>{renderText(item)}</span>
@@ -535,9 +535,9 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                   )}
 
                   {section.callout && (
-                    <div className="mt-2 flex items-center gap-2.5 rounded-lg border border-border bg-brand-orange-soft px-4 py-3 text-sm font-semibold text-brand-navy dark:bg-secondary dark:text-foreground">
+                    <div className="mt-2 flex items-center gap-3 rounded-lg border border-border bg-brand-orange-soft px-4 py-3.5 text-base font-semibold text-brand-navy dark:bg-secondary dark:text-foreground">
                       <ShieldCheck
-                        className="size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
+                        className="size-5 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
                         aria-hidden="true"
                       />
                       <span>{section.callout}</span>
@@ -556,8 +556,8 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                   <span className="h-1 w-8 rounded-full bg-white/80 dark:bg-foreground/60" />
                   <span className="h-1 w-3 rounded-full bg-brand-orange" />
                 </div>
-                <h2 className="font-display text-xl font-bold">{copy.ctaHeading}</h2>
-                <p className="text-sm leading-relaxed text-white/80 dark:text-muted-foreground">
+                <h2 className="font-display text-2xl font-bold">{copy.ctaHeading}</h2>
+                <p className="text-base leading-relaxed text-white/90 dark:text-foreground/85">
                   {copy.ctaBody}
                 </p>
               </div>
@@ -597,7 +597,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
           </Card>
 
           {/* Subtle Draft Note */}
-          <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2.5 text-sm text-foreground/80">
             <Badge variant="secondary" className="shrink-0">
               {copy.draftBadge}
             </Badge>
