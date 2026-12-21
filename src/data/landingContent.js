@@ -434,6 +434,7 @@ export const LANDING_COPY = {
       notifyBtn: 'Notify me',
       notifySuccess: 'Thanks! Our team has noted your area and will notify you when a supplier joins.',
       sampleNote: 'Shops shown here are sample listings for preview only. They are not live suppliers.',
+      sampleLabel: 'Sample listing',
       sendFailed: 'We could not save that just now. Please try again in a moment.',
       modal: {
         title: 'Send connection request',
@@ -443,6 +444,10 @@ export const LANDING_COPY = {
         cancel: 'Cancel',
         sentMessage: 'Request sent. The supplier will contact you.',
         charCount: 'characters',
+        phoneLabel: 'Your mobile number',
+        phoneHint: 'The supplier will call you on this number.',
+        phoneError: 'Enter a valid 10-digit mobile number.',
+        emailInstead: 'Email us instead',
       },
     },
     howItWorks: {
@@ -610,6 +615,7 @@ export const LANDING_COPY = {
     },
     footer: {
       tagline: 'Deliver Ease',
+      socialSoon: 'coming soon',
       description: 'Daily delivery tracking, billing and payment records for businesses and households across India.',
       productHeading: 'Product',
       supportHeading: 'Support & Legal',
@@ -777,6 +783,7 @@ export const LANDING_COPY = {
       notifyBtn: 'मुझे सूचित करें',
       notifySuccess: 'धन्यवाद! हमारी टीम ने आपका इलाका नोट कर लिया है।',
       sampleNote: 'यहाँ दिखाई गई दुकानें केवल नमूना सूची हैं, ये लाइव सप्लायर नहीं हैं।',
+      sampleLabel: 'नमूना सूची',
       sendFailed: 'अभी यह सहेजा नहीं जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें।',
       modal: {
         title: 'कनेक्शन रिक्वेस्ट भेजें',
@@ -786,6 +793,10 @@ export const LANDING_COPY = {
         cancel: 'रद्द करें',
         sentMessage: 'रिक्वेस्ट भेज दी गई है। सप्लायर आपसे संपर्क करेंगे।',
         charCount: 'अक्षर',
+        phoneLabel: 'आपका मोबाइल नंबर',
+        phoneHint: 'सप्लायर इसी नंबर पर आपसे संपर्क करेंगे।',
+        phoneError: 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।',
+        emailInstead: 'ईमेल से भेजें',
       },
     },
     howItWorks: {
@@ -953,6 +964,7 @@ export const LANDING_COPY = {
     },
     footer: {
       tagline: 'Deliver Ease',
+      socialSoon: 'जल्द आ रहा है',
       description: 'भारत के व्यवसायों और परिवारों के लिए दैनिक डिलीवरी, बिलिंग और पेमेंट रिकॉर्ड ऐप।',
       productHeading: 'प्रोडक्ट',
       supportHeading: 'सहायता और नियम',

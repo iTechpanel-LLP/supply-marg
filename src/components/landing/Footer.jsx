@@ -20,6 +20,7 @@ const PRODUCT_LINKS = {
 export function Footer({ copy, language }) {
   const { footer } = copy
   const productLinks = PRODUCT_LINKS[language] ?? PRODUCT_LINKS.en
+  const legalHref = (path) => (language === 'hi' ? `${path}?lang=hi` : path)
 
   return (
     <footer className="border-t border-border bg-brand-navy text-white dark:bg-card dark:text-foreground">
@@ -73,7 +74,7 @@ export function Footer({ copy, language }) {
             <ul className="space-y-2.5 text-sm text-white/80 dark:text-muted-foreground">
               <li>
                 <a
-                  href="/privacy"
+                  href={legalHref('/privacy')}
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.privacy}
@@ -81,7 +82,7 @@ export function Footer({ copy, language }) {
               </li>
               <li>
                 <a
-                  href="/terms"
+                  href={legalHref('/terms')}
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.terms}
@@ -89,7 +90,7 @@ export function Footer({ copy, language }) {
               </li>
               <li>
                 <a
-                  href="/account-deletion"
+                  href={legalHref('/account-deletion')}
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.accountDeletion}
@@ -121,9 +122,9 @@ export function Footer({ copy, language }) {
                 </a>
               </li>
               {/* Social channels are not live yet: show them as plain text, not links to the form. */}
-              <li className="text-white/60 dark:text-muted-foreground">Instagram <span className="text-xs">(coming soon)</span></li>
-              <li className="text-white/60 dark:text-muted-foreground">YouTube <span className="text-xs">(coming soon)</span></li>
-              <li className="text-white/60 dark:text-muted-foreground">WhatsApp <span className="text-xs">(coming soon)</span></li>
+              <li className="text-white/60 dark:text-muted-foreground">Instagram <span className="text-xs">({footer.socialSoon})</span></li>
+              <li className="text-white/60 dark:text-muted-foreground">YouTube <span className="text-xs">({footer.socialSoon})</span></li>
+              <li className="text-white/60 dark:text-muted-foreground">WhatsApp <span className="text-xs">({footer.socialSoon})</span></li>
             </ul>
           </div>
         </div>
@@ -133,13 +134,13 @@ export function Footer({ copy, language }) {
         <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-white/75 sm:flex-row sm:text-left dark:text-muted-foreground">
           <p>{footer.copyright}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <a href="/privacy" className="hover:text-white dark:hover:text-foreground">
+            <a href={legalHref('/privacy')} className="hover:text-white dark:hover:text-foreground">
               {footer.privacy}
             </a>
-            <a href="/terms" className="hover:text-white dark:hover:text-foreground">
+            <a href={legalHref('/terms')} className="hover:text-white dark:hover:text-foreground">
               {footer.terms}
             </a>
-            <a href="/account-deletion" className="hover:text-white dark:hover:text-foreground">
+            <a href={legalHref('/account-deletion')} className="hover:text-white dark:hover:text-foreground">
               {footer.accountDeletion}
             </a>
           </div>

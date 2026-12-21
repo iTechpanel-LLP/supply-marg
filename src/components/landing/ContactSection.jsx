@@ -257,7 +257,7 @@ export function ContactSection({ copy }) {
                     {sendError && (
                       <div role="alert" className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-foreground">
                         <p>{contact.sendFailed}</p>
-                        {sendError === 'not-configured' && (
+                        {sendError && (
                           <a href={fallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
                             {contact.emailInstead}
                           </a>

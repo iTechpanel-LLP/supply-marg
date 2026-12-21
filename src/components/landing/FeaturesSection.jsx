@@ -109,6 +109,7 @@ export function FeaturesSection({ copy }) {
         <div
           id={`panel-${activeTab}`}
           role="tabpanel"
+          tabIndex={0}
           aria-labelledby={`tab-${activeTab}`}
           className="space-y-8"
         >
