@@ -40,7 +40,7 @@ export function Footer({ copy, language }) {
             <div className="flex items-center gap-2 pt-1" aria-hidden="true">
               <span className="h-1 w-8 rounded-full bg-white/80 dark:bg-foreground/70" />
               <span className="h-1 w-3 rounded-full bg-brand-orange" />
-              <span className="font-display text-xs font-semibold italic tracking-widest text-white/85 uppercase dark:text-muted-foreground">
+              <span className="font-display text-sm font-semibold text-white/85 dark:text-muted-foreground">
                 {footer.tagline}
               </span>
             </div>
@@ -73,7 +73,7 @@ export function Footer({ copy, language }) {
             <ul className="space-y-2.5 text-sm text-white/80 dark:text-muted-foreground">
               <li>
                 <a
-                  href="#privacy-policy"
+                  href="/privacy"
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.privacy}
@@ -81,7 +81,7 @@ export function Footer({ copy, language }) {
               </li>
               <li>
                 <a
-                  href="#terms"
+                  href="/terms"
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.terms}
@@ -89,7 +89,7 @@ export function Footer({ copy, language }) {
               </li>
               <li>
                 <a
-                  href="#account-deletion"
+                  href="/account-deletion"
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.accountDeletion}
@@ -120,30 +120,10 @@ export function Footer({ copy, language }) {
                   support@supplymarg.com
                 </a>
               </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  YouTube
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  WhatsApp
-                </a>
-              </li>
+              {/* Social channels are not live yet: show them as plain text, not links to the form. */}
+              <li className="text-white/60 dark:text-muted-foreground">Instagram <span className="text-xs">(coming soon)</span></li>
+              <li className="text-white/60 dark:text-muted-foreground">YouTube <span className="text-xs">(coming soon)</span></li>
+              <li className="text-white/60 dark:text-muted-foreground">WhatsApp <span className="text-xs">(coming soon)</span></li>
             </ul>
           </div>
         </div>
@@ -153,13 +133,13 @@ export function Footer({ copy, language }) {
         <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-white/75 sm:flex-row sm:text-left dark:text-muted-foreground">
           <p>{footer.copyright}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <a href="#privacy-policy" className="hover:text-white dark:hover:text-foreground">
+            <a href="/privacy" className="hover:text-white dark:hover:text-foreground">
               {footer.privacy}
             </a>
-            <a href="#terms" className="hover:text-white dark:hover:text-foreground">
+            <a href="/terms" className="hover:text-white dark:hover:text-foreground">
               {footer.terms}
             </a>
-            <a href="#account-deletion" className="hover:text-white dark:hover:text-foreground">
+            <a href="/account-deletion" className="hover:text-white dark:hover:text-foreground">
               {footer.accountDeletion}
             </a>
           </div>

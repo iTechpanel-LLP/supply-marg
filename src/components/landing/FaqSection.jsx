@@ -42,7 +42,7 @@ export function FaqSection({ copy }) {
                       id={buttonId}
                       type="button"
                       aria-expanded={isOpen}
-                      aria-controls={panelId}
+                      aria-controls={isOpen ? panelId : undefined}
                       onClick={() => handleToggle(idx)}
                       className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-foreground outline-none transition-colors duration-150 ease-out hover:bg-muted/50 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-6 sm:text-base"
                     >

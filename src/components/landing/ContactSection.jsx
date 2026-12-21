@@ -3,6 +3,7 @@ import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { buildFallbackMailto, LeadsNotConfiguredError, submitLead } from '@/lib/leads'
 
 export function ContactSection({ copy }) {
   const { contact } = copy
@@ -15,6 +16,8 @@ export function ContactSection({ copy }) {
   })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(null)
 
   const handleChange = (field) => (event) => {
     const value = event.target.value
@@ -24,7 +27,7 @@ export function ContactSection({ copy }) {
     }
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const nextErrors = {}
 
@@ -40,15 +43,33 @@ export function ContactSection({ copy }) {
       return
     }
 
-    // Ready to wire to the Supply Marg customer-leads API endpoint.
-    setSubmitted(true)
+    setSending(true)
+    setSendError(null)
+    try {
+      // Show success only once the enquiry is actually saved.
+      await submitLead('contact', { ...form, phone: digits })
+      setSubmitted(true)
+    } catch (error) {
+      setSendError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
+    } finally {
+      setSending(false)
+    }
   }
 
   const handleReset = () => {
     setSubmitted(false)
     setErrors({})
+    setSendError(null)
     setForm({ name: '', phone: '', businessType: 'dairy', city: '', message: '' })
   }
+
+  const fallbackHref = buildFallbackMailto(contact.heading, [
+    `Name: ${form.name}`,
+    `Mobile: +91 ${form.phone}`,
+    `City: ${form.city}`,
+    `Business: ${form.businessType}`,
+    form.message,
+  ])
 
   return (
     <section
@@ -128,9 +149,11 @@ export function ContactSection({ copy }) {
                         placeholder={contact.namePlaceholder}
                         className="h-11"
                         required
+                        aria-invalid={errors.name ? true : undefined}
+                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       />
                       {errors.name && (
-                        <p className="text-xs font-medium text-destructive">{errors.name}</p>
+                        <p id="contact-name-error" className="text-xs font-medium text-destructive">{errors.name}</p>
                       )}
                     </div>
 
@@ -152,10 +175,12 @@ export function ContactSection({ copy }) {
                           placeholder={contact.phonePlaceholder}
                           className="h-11 rounded-l-none font-mono"
                           required
+                          aria-invalid={errors.phone ? true : undefined}
+                          aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                         />
                       </div>
                       {errors.phone && (
-                        <p className="text-xs font-medium text-destructive">{errors.phone}</p>
+                        <p id="contact-phone-error" className="text-xs font-medium text-destructive">{errors.phone}</p>
                       )}
                     </div>
                   </div>
@@ -193,9 +218,11 @@ export function ContactSection({ copy }) {
                         placeholder={contact.cityPlaceholder}
                         className="h-11"
                         required
+                        aria-invalid={errors.city ? true : undefined}
+                        aria-describedby={errors.city ? 'contact-city-error' : undefined}
                       />
                       {errors.city && (
-                        <p className="text-xs font-medium text-destructive">{errors.city}</p>
+                        <p id="contact-city-error" className="text-xs font-medium text-destructive">{errors.city}</p>
                       )}
                     </div>
                   </div>
@@ -217,14 +244,26 @@ export function ContactSection({ copy }) {
                     />
                   </div>
 
-                  <div className="pt-2">
+                  <div className="space-y-3 pt-2">
                     <Button
                       type="submit"
                       size="lg"
+                      disabled={sending}
                       className="w-full bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90 sm:w-auto"
                     >
-                      {contact.submit}
+                      {sending ? contact.submitting : contact.submit}
                     </Button>
+
+                    {sendError && (
+                      <div role="alert" className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-foreground">
+                        <p>{contact.sendFailed}</p>
+                        {sendError === 'not-configured' && (
+                          <a href={fallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
+                            {contact.emailInstead}
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </form>
               )}

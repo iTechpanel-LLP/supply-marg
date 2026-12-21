@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CheckCircle2, Lock, MapPin, Search, Store, X } from 'lucide-react'
+import { LeadsNotConfiguredError, submitLead } from '@/lib/leads'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -17,6 +18,46 @@ export function SupplierDiscoverySection({ copy, language }) {
   const [modalSupplier, setModalSupplier] = useState(null)
   const [message, setMessage] = useState('')
   const [notifySubmitted, setNotifySubmitted] = useState(false)
+  const [modalError, setModalError] = useState(null)
+  const [notifyError, setNotifyError] = useState(null)
+  const [sending, setSending] = useState(false)
+  const messageRef = useRef(null)
+  const dialogRef = useRef(null)
+  const openerRef = useRef(null)
+
+  // Dialog keyboard handling: Escape closes, Tab stays inside the dialog,
+  // and focus returns to the button that opened it when it closes.
+  useEffect(() => {
+    if (!modalSupplier) return undefined
+    messageRef.current?.focus()
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setModalSupplier(null)
+        return
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const focusable = dialogRef.current.querySelectorAll(
+        'button:not([disabled]), textarea, input, select, a[href], [tabindex]:not([tabindex="-1"])',
+      )
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      openerRef.current?.focus()
+    }
+  }, [modalSupplier])
 
   const categoryNameMap = useMemo(() => {
     const map = {}
@@ -46,17 +87,47 @@ export function SupplierDiscoverySection({ copy, language }) {
     })
   }, [query, selectedCategory])
 
-  const handleOpenConnect = (supplier) => {
+  const handleOpenConnect = (supplier, event) => {
+    openerRef.current = event?.currentTarget ?? null
+    setModalError(null)
     setModalSupplier(supplier)
     setMessage('')
   }
 
-  const handleSubmitConnect = (event) => {
+  const handleSubmitConnect = async (event) => {
     event.preventDefault()
-    if (!modalSupplier) return
-    setSentIds((prev) => (prev.includes(modalSupplier.id) ? prev : [...prev, modalSupplier.id]))
-    setModalSupplier(null)
-    setMessage('')
+    if (!modalSupplier || sending) return
+    setSending(true)
+    setModalError(null)
+    try {
+      // Only mark the supplier as contacted once the request has been saved.
+      await submitLead('connect', {
+        supplierId: modalSupplier.id,
+        message: message.trim(),
+        area: query.trim(),
+      })
+      setSentIds((prev) => (prev.includes(modalSupplier.id) ? prev : [...prev, modalSupplier.id]))
+      setModalSupplier(null)
+      setMessage('')
+    } catch (error) {
+      setModalError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
+    } finally {
+      setSending(false)
+    }
+  }
+
+  const handleNotify = async () => {
+    if (sending) return
+    setSending(true)
+    setNotifyError(null)
+    try {
+      await submitLead('notify-area', { area: query.trim(), category: selectedCategory })
+      setNotifySubmitted(true)
+    } catch {
+      setNotifyError('failed')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -146,6 +217,8 @@ export function SupplierDiscoverySection({ copy, language }) {
         </div>
 
         {/* Results Grid or Empty State */}
+        <p className="text-xs font-medium text-muted-foreground">{discovery.sampleNote}</p>
+
         {filteredSuppliers.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
             {filteredSuppliers.map((supplier) => {
@@ -200,7 +273,7 @@ export function SupplierDiscoverySection({ copy, language }) {
                     ) : (
                       <Button
                         type="button"
-                        onClick={() => handleOpenConnect(supplier)}
+                        onClick={(event) => handleOpenConnect(supplier, event)}
                         className="min-h-11 bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90 sm:min-h-9"
                       >
                         {discovery.connectBtn}
@@ -222,9 +295,15 @@ export function SupplierDiscoverySection({ copy, language }) {
               </p>
             ) : (
               <div className="mt-5">
+                {notifyError && (
+                  <p role="alert" className="mb-3 text-sm font-medium text-destructive">
+                    {discovery.sendFailed}
+                  </p>
+                )}
                 <Button
                   type="button"
-                  onClick={() => setNotifySubmitted(true)}
+                  disabled={sending}
+                  onClick={handleNotify}
                   className="min-h-11 sm:min-h-9"
                 >
                   {discovery.notifyBtn}
@@ -238,6 +317,7 @@ export function SupplierDiscoverySection({ copy, language }) {
       {/* Connect Request Modal */}
       {modalSupplier && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="connect-modal-title"
@@ -246,7 +326,7 @@ export function SupplierDiscoverySection({ copy, language }) {
             if (e.target === e.currentTarget) setModalSupplier(null)
           }}
         >
-          <Card className="w-full max-w-md border-border bg-card p-6 shadow-brand">
+          <Card className="max-h-[90dvh] w-full max-w-md overflow-y-auto border-border bg-card p-5 shadow-brand sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h3
@@ -278,6 +358,7 @@ export function SupplierDiscoverySection({ copy, language }) {
                 </label>
                 <textarea
                   id="connect-message"
+                  ref={messageRef}
                   rows={3}
                   maxLength={MAX_MESSAGE_LENGTH}
                   value={message}
@@ -300,11 +381,18 @@ export function SupplierDiscoverySection({ copy, language }) {
                 </Button>
                 <Button
                   type="submit"
+                  disabled={sending}
                   className="bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90"
                 >
                   {discovery.modal.submit}
                 </Button>
               </div>
+
+              {modalError && (
+                <p role="alert" className="text-sm font-medium text-destructive">
+                  {discovery.sendFailed}
+                </p>
+              )}
             </form>
           </Card>
         </div>

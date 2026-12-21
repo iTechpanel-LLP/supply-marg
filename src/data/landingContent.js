@@ -10,8 +10,8 @@ export const LAUNCH_CATEGORIES = [
   {
     id: 'dairy',
     image: '/images/dairy.jpg',
-    en: { name: 'Dairy', items: 'Milk, paneer, butter, curd', fromPrice: 'from ₹40' },
-    hi: { name: 'डेयरी', items: 'दूध, पनीर, मक्खन, दही', fromPrice: '₹40 से शुरू' },
+    en: { name: 'Dairy', items: 'Milk, paneer, butter, curd', fromPrice: 'from ₹66' },
+    hi: { name: 'डेयरी', items: 'दूध, पनीर, मक्खन, दही', fromPrice: '₹66 से शुरू' },
   },
   {
     id: 'bakery',
@@ -433,6 +433,8 @@ export const LANDING_COPY = {
       emptyBody: 'Tell us where you are and we will notify you when one joins.',
       notifyBtn: 'Notify me',
       notifySuccess: 'Thanks! Our team has noted your area and will notify you when a supplier joins.',
+      sampleNote: 'Shops shown here are sample listings for preview only. They are not live suppliers.',
+      sendFailed: 'We could not save that just now. Please try again in a moment.',
       modal: {
         title: 'Send connection request',
         description: 'Share your daily requirement (optional). Max 200 characters.',
@@ -535,7 +537,7 @@ export const LANDING_COPY = {
       googlePlay: 'Google Play',
       appStoreSub: 'Coming soon on the',
       appStore: 'App Store',
-      qrLabel: 'Scan to open app download',
+      qrLabel: 'App download code coming soon',
       qrNote: 'Store links are placeholders until the official Google Play and App Store listings go live.',
     },
     faq: {
@@ -601,6 +603,8 @@ export const LANDING_COPY = {
       submitting: 'Sending...',
       successTitle: 'Enquiry received!',
       successBody: 'Thank you. Our team has saved your request and will reach out shortly.',
+      sendFailed: 'We could not send your enquiry just now. Please try again, or email us and we will reply shortly.',
+      emailInstead: 'Email us instead',
       anotherBtn: 'Send another message',
       requiredError: 'Please fill in your name and city.',
     },
@@ -772,6 +776,8 @@ export const LANDING_COPY = {
       emptyBody: 'हमें अपना इलाका बताएँ, नया सप्लायर जुड़ते ही हम आपको सूचना देंगे।',
       notifyBtn: 'मुझे सूचित करें',
       notifySuccess: 'धन्यवाद! हमारी टीम ने आपका इलाका नोट कर लिया है।',
+      sampleNote: 'यहाँ दिखाई गई दुकानें केवल नमूना सूची हैं, ये लाइव सप्लायर नहीं हैं।',
+      sendFailed: 'अभी यह सहेजा नहीं जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें।',
       modal: {
         title: 'कनेक्शन रिक्वेस्ट भेजें',
         description: 'अपनी दैनिक ज़रूरत लिखें (वैकल्पिक)। अधिकतम 200 अक्षर।',
@@ -874,7 +880,7 @@ export const LANDING_COPY = {
       googlePlay: 'Google Play',
       appStoreSub: 'जल्द आ रहा है',
       appStore: 'App Store',
-      qrLabel: 'ऐप डाउनलोड खोलने के लिए स्कैन करें',
+      qrLabel: 'ऐप डाउनलोड कोड जल्द आ रहा है',
       qrNote: 'आधिकारिक स्टोर लिस्टिंग लाइव होने तक ये लिंक प्लेसहोल्डर हैं।',
     },
     faq: {
@@ -940,6 +946,8 @@ export const LANDING_COPY = {
       submitting: 'भेजा जा रहा है...',
       successTitle: 'संदेश प्राप्त हुआ!',
       successBody: 'धन्यवाद। हमारी टीम ने आपका अनुरोध सहेज लिया है और जल्द संपर्क करेगी।',
+      sendFailed: 'अभी आपका संदेश नहीं भेजा जा सका। कृपया दोबारा कोशिश करें, या हमें ईमेल करें, हम जल्द जवाब देंगे।',
+      emailInstead: 'ईमेल से भेजें',
       anotherBtn: 'एक और संदेश भेजें',
       requiredError: 'कृपया अपना नाम और शहर दर्ज करें।',
     },

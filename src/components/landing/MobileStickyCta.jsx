@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 
 export function MobileStickyCta({ copy }) {
   return (
-    <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md md:hidden">
+    <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
       <Button
         asChild
         size="lg"

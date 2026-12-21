@@ -109,7 +109,7 @@ export function HeroSection({ copy, language = 'en' }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Truck className="size-4 shrink-0" aria-hidden="true" />
             <span>{hero.trustLine}</span>
           </div>

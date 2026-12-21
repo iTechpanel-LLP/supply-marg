@@ -33,7 +33,7 @@ export function CategoriesSection({ copy, language }) {
         </div>
 
         {/* Category Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
           {LAUNCH_CATEGORIES.map((category) => {
             const loc = category[language] ?? category.en
             const visual = CATEGORY_VISUALS[category.id] ?? CATEGORY_VISUALS.dairy
@@ -42,7 +42,7 @@ export function CategoriesSection({ copy, language }) {
             return (
               <Card
                 key={category.id}
-                className="group overflow-hidden border-border bg-card shadow-brand"
+                className="group gap-0 overflow-hidden border-border bg-card py-0 shadow-brand"
               >
                 <div className={`relative aspect-[4/3] w-full overflow-hidden ${visual.bg}`}>
                   {category.image ? (
@@ -71,7 +71,7 @@ export function CategoriesSection({ copy, language }) {
         </div>
 
         {/* Sample Catalogue Table */}
-        <Card className="overflow-hidden border-border bg-card shadow-brand">
+        <Card className="gap-0 overflow-hidden border-border bg-card py-0 shadow-brand">
           <div className="border-b border-border px-5 py-4 sm:px-6">
             <h3 className="font-display text-lg font-bold text-foreground">
               {categories.catalogueHeading}

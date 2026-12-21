@@ -9,7 +9,7 @@ function PlayStoreBadge({ sub, label }) {
     >
       <Smartphone className="size-6 shrink-0" aria-hidden="true" />
       <span className="text-left leading-tight">
-        <span className="block text-[11px] font-medium opacity-85">{sub}</span>
+        <span className="block text-xs font-medium opacity-85">{sub}</span>
         <span className="block font-display text-base font-bold">{label}</span>
       </span>
     </a>
@@ -24,7 +24,7 @@ function AppStoreBadge({ sub, label }) {
     >
       <Smartphone className="size-6 shrink-0" aria-hidden="true" />
       <span className="text-left leading-tight">
-        <span className="block text-[11px] font-medium text-muted-foreground">{sub}</span>
+        <span className="block text-xs font-medium text-muted-foreground">{sub}</span>
         <span className="block font-display text-base font-bold">{label}</span>
       </span>
     </a>
@@ -70,12 +70,8 @@ export function DownloadSection({ copy }) {
 
             <div className="flex flex-col items-center justify-center lg:col-span-4 lg:items-end">
               <div className="rounded-xl border border-border bg-white p-5 text-center text-brand-navy shadow-brand">
-                <div
-                  className="mx-auto flex size-32 items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted/50"
-                  role="img"
-                  aria-label={download.qrLabel}
-                >
-                  <QrCode className="size-20 text-brand-navy" aria-hidden="true" />
+                <div className="mx-auto flex size-32 items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted/50" aria-hidden="true">
+                  <QrCode className="size-8 text-muted-foreground" />
                 </div>
                 <p className="mt-3 text-xs font-semibold text-brand-navy">{download.qrLabel}</p>
               </div>

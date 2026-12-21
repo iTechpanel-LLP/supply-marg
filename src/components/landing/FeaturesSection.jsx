@@ -64,6 +64,19 @@ export function FeaturesSection({ copy }) {
           <div
             role="tablist"
             aria-label={features.heading}
+            onKeyDown={(event) => {
+              const ids = features.tabs.map((t) => t.id)
+              const index = ids.indexOf(activeTab)
+              let next = null
+              if (event.key === 'ArrowRight') next = ids[(index + 1) % ids.length]
+              if (event.key === 'ArrowLeft') next = ids[(index - 1 + ids.length) % ids.length]
+              if (event.key === 'Home') next = ids[0]
+              if (event.key === 'End') next = ids[ids.length - 1]
+              if (!next) return
+              event.preventDefault()
+              setActiveTab(next)
+              document.getElementById(`tab-${next}`)?.focus()
+            }}
             className="inline-flex w-full overflow-x-auto rounded-lg border border-border bg-muted p-1 sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {features.tabs.map((tab) => {
@@ -75,7 +88,8 @@ export function FeaturesSection({ copy }) {
                   role="tab"
                   type="button"
                   aria-selected={selected}
-                  aria-controls={`panel-${tab.id}`}
+                  aria-controls={selected ? `panel-${tab.id}` : undefined}
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
                     'min-h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
@@ -98,7 +112,7 @@ export function FeaturesSection({ copy }) {
           aria-labelledby={`tab-${activeTab}`}
           className="space-y-8"
         >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:gap-6 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
             {currentCards.map((card, index) => {
               const Icon = currentIcons[index] ?? ClipboardList
               return (
@@ -126,7 +140,7 @@ export function FeaturesSection({ copy }) {
               <p className="mb-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 {features.moreSuppliersLabel}
               </p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
                 {features.moreSuppliers.map((item, idx) => {
                   const Icon = MORE_SUPPLIER_ICONS[idx] ?? Users
                   return (

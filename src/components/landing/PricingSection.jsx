@@ -41,7 +41,7 @@ export function PricingSection({ copy, language }) {
           {/* Monthly / Yearly Toggle */}
           <div
             role="group"
-            aria-label={pricing.heading}
+            aria-label={`${pricing.monthlyLabel} / ${pricing.yearlyLabel}`}
             className="inline-flex w-fit items-center rounded-lg border border-border bg-muted p-1"
           >
             <button

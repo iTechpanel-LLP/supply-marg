@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Download, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -56,6 +56,7 @@ export function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const menuToggleRef = useRef(null)
   const copy = NAV_COPY[language] ?? NAV_COPY.en
 
   useEffect(() => {
@@ -74,6 +75,8 @@ export function Header({
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false)
+        // Keep keyboard focus on the menu button instead of losing it when the drawer unmounts.
+        menuToggleRef.current?.focus()
       }
     }
 
@@ -234,7 +237,7 @@ export function Header({
             variant="outline"
             onClick={() => handleLanguageSelect(language === 'en' ? 'hi' : 'en')}
             lang={language === 'en' ? 'hi' : 'en'}
-            aria-label={copy.languageGroupAriaLabel}
+            aria-label={language === 'en' ? 'हिन्दी में बदलें' : 'Switch to English'}
             className="min-h-11 min-w-11 gap-1.5 px-3 text-xs font-semibold"
           >
             <Globe className="size-4" aria-hidden="true" />
@@ -262,9 +265,10 @@ export function Header({
             type="button"
             variant="outline"
             size="icon"
+            ref={menuToggleRef}
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-controls="mobile-nav-menu"
+            aria-controls={menuOpen ? 'mobile-nav-menu' : undefined}
             aria-label={menuOpen ? copy.closeMenuLabel : copy.openMenuLabel}
             className="size-11"
           >

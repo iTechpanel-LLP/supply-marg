@@ -14,8 +14,9 @@ import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { MobileStickyCta } from '@/components/landing/MobileStickyCta'
 import { LANDING_COPY } from '@/data/landingContent'
+import { LEGAL_PAGE_PATHS, LegalPage } from '@/pages/LegalPages'
 
-const OBSERVED_SECTION_IDS = ['features', 'customers', 'pricing', 'faq', 'contact']
+const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'customers', 'pricing', 'faq', 'contact']
 
 export default function App() {
   const [dark, setDark] = useState(false)
@@ -55,6 +56,12 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
+  // Legal pages are served from their own paths (/privacy, /terms, /account-deletion).
+  const pathname = window.location.pathname.replace(/\/+$/, '')
+  if (LEGAL_PAGE_PATHS.includes(pathname)) {
+    return <LegalPage path={pathname} />
+  }
+
   return (
     <div
       id="top"
@@ -68,7 +75,7 @@ export default function App() {
         activeSection={activeSection}
       />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection copy={copy} language={language} />
         <ProblemStrip copy={copy} />
         <FeaturesSection copy={copy} />
