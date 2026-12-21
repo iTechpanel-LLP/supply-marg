@@ -85,7 +85,7 @@ export default function App() {
         <PricingSection copy={copy} language={language} />
         <TrustSection copy={copy} />
         <DownloadSection copy={copy} />
-        <FaqSection copy={copy} />
+        <FaqSection copy={copy} language={language} />
         <ContactSection copy={copy} />
       </main>
 

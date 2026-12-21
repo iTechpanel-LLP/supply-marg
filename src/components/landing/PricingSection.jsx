@@ -3,8 +3,9 @@ import { Check, Info } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { SAMPLE_PLANS } from '@/data/landingContent'
 import { cn } from '@/lib/utils'
+import { fetchPublicPlans } from '@/lib/publicApi'
+import { usePublicData } from '@/hooks/usePublicData'
 
 function formatInr(amount) {
   return new Intl.NumberFormat('en-IN', {
@@ -17,6 +18,8 @@ function formatInr(amount) {
 export function PricingSection({ copy, language }) {
   const { pricing } = copy
   const [billingCycle, setBillingCycle] = useState('monthly')
+  const { status, data } = usePublicData(fetchPublicPlans, language)
+  const plans = (data ?? []).filter((plan) => plan.billingCycle === billingCycle)
 
   return (
     <section
@@ -79,56 +82,63 @@ export function PricingSection({ copy, language }) {
           <p className="font-medium">{pricing.customerFreeNote}</p>
         </div>
 
-        {/* Plan Cards */}
+        {status === 'loading' && (
+          <p role="status" className="text-sm text-muted-foreground">{pricing.loading}</p>
+        )}
+        {status === 'error' && (
+          <p role="alert" className="text-sm text-destructive">{pricing.loadError}</p>
+        )}
+        {status === 'ready' && plans.length === 0 && (
+          <p className="text-sm text-muted-foreground">{pricing.empty}</p>
+        )}
+
+        {/* Plan Cards (live from API) */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {SAMPLE_PLANS.map((plan) => {
-            const loc = plan[language] ?? plan.en
-            const activePrice = billingCycle === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice
-            const strikePrice =
-              billingCycle === 'yearly' ? plan.yearlySalePrice : plan.monthlySalePrice
+          {plans.map((plan) => {
+            const priceSuffix = billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth
+            const hasSaving = plan.saveAmount > 0 && plan.regularPrice > plan.salePrice
 
             return (
               <Card
                 key={plan.id}
                 className={cn(
                   'relative flex flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-colors duration-150 ease-out motion-reduce:transition-none sm:p-8',
-                  plan.isRecommended
+                  plan.recommended
                     ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
                     : 'border-border hover:border-brand-navy/30 dark:hover:border-foreground/25',
                 )}
               >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold text-foreground">{loc.name}</h3>
+                    <h3 className="font-display text-xl font-bold text-foreground">{plan.name}</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {plan.isTrial && (
                         <Badge variant="secondary">{pricing.trialBadge}</Badge>
                       )}
-                      {plan.isRecommended && (
+                      {plan.recommended && (
                         <Badge className="border-transparent bg-brand-orange-dark text-white">
                           {pricing.recommendedBadge}
                         </Badge>
                       )}
                     </div>
                   </div>
-
-                  <p className="text-sm leading-relaxed text-muted-foreground">{loc.description}</p>
+                  {plan.description && (
+                    <p className="text-sm leading-relaxed text-muted-foreground">{plan.description}</p>
+                  )}
 
                   {/* Price Row */}
                   <div className="space-y-1">
                     <div className="flex items-baseline gap-2.5">
                       <span className="font-display text-3xl font-extrabold tabular-nums text-foreground sm:text-4xl">
-                        {activePrice === 0 ? pricing.freeLabel : formatInr(activePrice)}
+                        {plan.salePrice === 0 ? pricing.freeLabel : formatInr(plan.salePrice)}
                       </span>
-                      {activePrice > 0 && (
-                        <span className="text-sm font-medium text-muted-foreground">
-                          {billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth}
-                        </span>
+                      {plan.salePrice > 0 && (
+                        <span className="text-sm font-medium text-muted-foreground">{priceSuffix}</span>
                       )}
                     </div>
-                    {strikePrice && (
+                    {hasSaving && (
                       <p className="text-xs font-medium text-muted-foreground">
-                        <span className="line-through tabular-nums">{formatInr(strikePrice)}</span>
+                        <span className="line-through tabular-nums">{formatInr(plan.regularPrice)}</span>
                       </p>
                     )}
                   </div>
@@ -136,16 +146,16 @@ export function PricingSection({ copy, language }) {
                   {/* Limits Pill Strip */}
                   <div className="flex flex-wrap gap-2 border-y border-border py-3 text-xs font-semibold text-foreground">
                     <span className="rounded-md bg-secondary px-2.5 py-1">
-                      {plan.maxCustomers ?? pricing.unlimitedLabel} {pricing.customersLabel}
+                      {plan.limits?.customers ?? pricing.unlimitedLabel} {pricing.customersLabel}
                     </span>
                     <span className="rounded-md bg-secondary px-2.5 py-1">
-                      {plan.maxStaff ?? pricing.unlimitedLabel} {pricing.staffLabel}
+                      {plan.limits?.supplierStaff ?? pricing.unlimitedLabel} {pricing.staffLabel}
                     </span>
                   </div>
 
                   {/* Feature List */}
                   <ul className="space-y-2.5 text-sm text-foreground">
-                    {loc.features.map((feat) => (
+                    {(plan.features ?? []).map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
                         <Check
                           className="mt-0.5 size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
@@ -162,11 +172,9 @@ export function PricingSection({ copy, language }) {
                   size="lg"
                   className={cn(
                     'w-full',
-                    plan.isRecommended
-                      ? 'bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90'
-                      : '',
+                    plan.recommended ? 'bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90' : '',
                   )}
-                  variant={plan.isRecommended ? 'default' : 'outline'}
+                  variant={plan.recommended ? 'default' : 'outline'}
                 >
                   <a href="#contact">
                     {plan.isTrial ? pricing.trialCta : pricing.choosePlanCta}
@@ -182,4 +190,3 @@ export function PricingSection({ copy, language }) {
     </section>
   )
 }
-

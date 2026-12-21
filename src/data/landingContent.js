@@ -423,6 +423,9 @@ export const LANDING_COPY = {
       itemColumn: 'Item',
     },
     pricing: {
+      loading: 'Loading plans…',
+      loadError: 'We could not load plans right now. Please try again later.',
+      empty: 'No plans available for this billing cycle yet.',
       heading: 'Simple plans for suppliers',
       subtitle: 'Choose monthly or yearly billing. Only suppliers pay Supply Marg.',
       customerFreeNote: 'Customers never pay Supply Marg. Connecting, tracking deliveries and viewing bills is free for households.',
@@ -474,6 +477,9 @@ export const LANDING_COPY = {
       qrNote: 'Store links are placeholders until the official Google Play and App Store listings go live.',
     },
     faq: {
+      loading: 'Loading questions…',
+      loadError: 'We could not load questions right now. Please try again later.',
+      empty: 'No questions published yet.',
       heading: 'Frequently asked questions',
       subtitle: 'Quick answers for suppliers, households and delivery staff.',
       items: [
@@ -782,6 +788,9 @@ export const LANDING_COPY = {
       itemColumn: 'आइटम',
     },
     pricing: {
+      loading: 'प्लान लोड हो रहे हैं…',
+      loadError: 'अभी प्लान लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
+      empty: 'इस बिलिंग साइकिल के लिए अभी कोई प्लान उपलब्ध नहीं है।',
       heading: 'सप्लायर्स के लिए आसान प्लान',
       subtitle: 'मासिक या वार्षिक बिलिंग चुनें। सिर्फ सप्लायर्स ही सप्लाई मार्ग का भुगतान करते हैं।',
       customerFreeNote: 'ग्राहकों को सप्लाई मार्ग के लिए कभी भुगतान नहीं करना पड़ता। जुड़ना, डिलीवरी देखना और बिल जांचना बिल्कुल मुफ़्त है।',
@@ -833,6 +842,9 @@ export const LANDING_COPY = {
       qrNote: 'आधिकारिक स्टोर लिस्टिंग लाइव होने तक ये लिंक प्लेसहोल्डर हैं।',
     },
     faq: {
+      loading: 'प्रश्न लोड हो रहे हैं…',
+      loadError: 'अभी प्रश्न लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
+      empty: 'अभी कोई प्रश्न प्रकाशित नहीं है।',
       heading: 'अक्सर पूछे जाने वाले सवाल',
       subtitle: 'सप्लायर्स, ग्राहकों और डिलीवरी स्टाफ के लिए त्वरित उत्तर।',
       items: [
