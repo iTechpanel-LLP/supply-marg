@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supply Marg Design System</title>
+<style>
+  :root{
+    --navy:#04295a; --navy-light:#0d3f7d; --navy-dark:#021a3b; --navy-soft:#eaf0f7;
+    --orange:#e9570d; --orange-light:#f27536; --orange-dark:#c44708; --orange-soft:#fdf0e8;
+    --white:#ffffff;
+    --bg:#ffffff; --fg:#04295a; --muted:#f4f6fa; --muted-fg:#4c5f7a;
+    --border:#d7e0ec; --input:#c9d5e4; --ring:#c44708;
+    --radius:0.5rem;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.01em;margin:0}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;font-size:12.5px}
+  a{color:var(--navy-light)}
+  :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+  header.top{background:var(--navy);color:#fff;padding:56px 24px 48px}
+  header.top .wrap{padding:0 0 0}
+  header.top h1{font-size:40px;font-weight:800}
+  header.top p{color:#dbe5f2;max-width:720px;margin:12px 0 0;font-size:16px}
+  .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:16px}
+  nav.toc{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:5}
+  nav.toc .wrap{padding:12px 24px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+  nav.toc a{color:var(--navy);text-decoration:none;font-weight:600}
+  nav.toc a:hover{color:var(--orange-dark);text-decoration:underline}
+  section{margin-top:64px;scroll-margin-top:60px}
+  section h2{font-size:26px;font-weight:700;margin-bottom:8px}
+  section > p.lead{color:var(--muted-fg);margin:0 0 24px;max-width:760px}
+  h3{font-size:18px;font-weight:700;margin:32px 0 12px}
+  .grid{display:grid;gap:16px}
+  .g-4{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .g-2{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .card{border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);background:#fff;padding:20px;box-shadow:0 1px 2px rgba(4,41,90,.06)}
+  .swatch{border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;background:#fff}
+  .swatch .chip{height:92px;padding:12px;display:flex;align-items:flex-end;font-weight:700}
+  .swatch .meta{padding:10px 12px;font-size:13px}
+  .swatch .meta b{display:block;font-size:14px}
+  .sw{display:inline-flex;align-items:center;justify-content:center;width:56px;height:36px;border-radius:6px;font-weight:700;border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-weight:700;background:var(--muted);color:var(--navy)}
+  td.ok{color:#0f6b3b;font-weight:600}
+  td.bad{color:#a4290f;font-weight:600}
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);overflow:hidden}
+  .dual .half{padding:16px}
+  .dual .light{background:#ffffff;color:#04295a}
+  .dual .dark{background:#061325;color:#f4f7fb}
+  .dark-scope{background:#061325;color:#f4f7fb;--primary:#c44708;--primary-foreground:#fff;--secondary:#122a4b;--secondary-foreground:#e6eef8;--muted:#0e223f;--muted-foreground:#96aac6;--accent:#1a3a66;--accent-foreground:#f4f7fb;--border:#1b365a;--input:#234370;--ring:#f27536;--card:#0b1e38;--card-foreground:#f4f7fb;--destructive:#e5483a}
+  .scale{display:flex;flex-direction:column;gap:6px}
+  .scale div{padding:8px 12px;border-radius:6px;display:flex;justify-content:space-between;font-size:13px}
+  .scale .l{font-weight:600}
+  .sample-h1{font-size:44px;font-weight:800;margin:0}
+  .sample-h2{font-size:32px;font-weight:700;margin:0}
+  .sample-h3{font-size:24px;font-weight:700;margin:0}
+  .sample-h4{font-size:18px;font-weight:700;margin:0}
+  .sample-body{font-size:16px;margin:0}
+  .sample-small{font-size:14px;color:var(--muted-fg);margin:0}
+  .sample-caption{font-size:12px;color:var(--muted-fg);margin:0;letter-spacing:.02em}
+  /* components */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;font-weight:600;font-size:14px;height:36px;padding:0 16px;border:1px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .btn-sm{height:32px;padding:0 12px;font-size:12px;border-radius:6px}
+  .btn-lg{height:44px;padding:0 24px;font-size:16px}
+  .btn-default{background:var(--navy);color:#fff}
+  .btn-default:hover{background:#0b3a7a}
+  .btn-accent{background:var(--orange-dark);color:#fff}
+  .btn-accent:hover{background:#a93c06}
+  .btn-destructive{background:#c82e1d;color:#fff}
+  .btn-outline{background:#fff;border-color:var(--input);color:var(--navy)}
+  .btn-outline:hover{background:var(--navy-soft)}
+  .btn-secondary{background:var(--navy-soft);color:var(--navy)}
+  .btn-ghost{background:transparent;color:var(--navy)}
+  .btn-ghost:hover{background:var(--navy-soft)}
+  .btn-link{background:transparent;color:var(--navy-light);text-decoration:underline;padding:0}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid transparent}
+  .b-default{background:var(--navy);color:#fff}
+  .b-accent{background:var(--orange-dark);color:#fff}
+  .b-secondary{background:var(--navy-soft);color:var(--navy)}
+  .b-destructive{background:#c82e1d;color:#fff}
+  .b-outline{background:#fff;color:var(--navy);border-color:var(--border)}
+  .input{height:36px;width:100%;max-width:340px;border:1px solid var(--input);border-radius:6px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--navy)}
+  .input::placeholder{color:var(--muted-fg)}
+  .input:focus{outline:2px solid var(--ring);outline-offset:0;border-color:transparent}
+  .label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .help{font-size:12px;color:var(--muted-fg);margin-top:6px}
+  .sep{height:1px;background:var(--border);width:100%;margin:16px 0}
+  .doc-card-title{font-size:16px;font-weight:700;margin:0 0 4px;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+  .doc-card-desc{font-size:14px;color:var(--muted-fg);margin:0 0 12px}
+  .do,.dont{border-radius:var(--radius);padding:12px 16px;font-size:14px}
+  .do{background:#e8f5ee;border:1px solid #bfe3cf;color:#114d2b}
+  .dont{background:#fbeae7;border:1px solid #f2c2b9;color:#7a2212}
+  ul.clean{margin:8px 0 0 18px;padding:0}
+  ul.clean li{margin:4px 0}
+  footer{margin-top:72px;border-top:1px solid var(--border);padding-top:20px;font-size:13px;color:var(--muted-fg)}
+  @media (max-width:720px){ .dual{grid-template-columns:1fr} header.top h1{font-size:30px} .sample-h1{font-size:34px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">Design system · v0.1</span>
+    <h1>Supply Marg Design System</h1>
+    <p>The colours, type, spacing, and components for every Supply Marg surface: the customer app, the supplier app, the delivery-staff app, the admin panel, and the landing page. Values match the design repository's tokens (<code>src/index.css</code>) and UI components (<code>src/components/ui</code>).</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#principles">Principles</a>
+    <a href="#colour">Colour</a>
+    <a href="#semantic">Semantic tokens</a>
+    <a href="#type">Typography</a>
+    <a href="#space">Spacing & radius</a>
+    <a href="#components">Components</a>
+    <a href="#patterns">Patterns</a>
+    <a href="#a11y">Accessibility</a>
+    <a href="#tokens">Token reference</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="principles">
+  <h2>1. Principles</h2>
+  <p class="lead">Supply Marg is used daily, often on low-end Android phones, often in bright sunlight, and often by people who run a small business and do not want to learn software. The design should be calm, clear, and quick to read.</p>
+  <div class="grid g-2">
+    <div class="card"><p class="doc-card-title">Clear before clever</p><p class="doc-card-desc">Every screen answers one question: what is delivered, what is owed, what is next. Avoid decoration that competes with numbers.</p></div>
+    <div class="card"><p class="doc-card-title">Money is always readable</p><p class="doc-card-desc">Amounts use the display font, tabular figures, and always show the ₹ symbol. Pending and confirmed states are never shown by colour alone.</p></div>
+    <div class="card"><p class="doc-card-title">Works for the whole team</p><p class="doc-card-desc">Delivery staff get large tap targets and fewer steps. Suppliers get dense lists. Customers get a simple view of what they receive and what they owe.</p></div>
+    <div class="card"><p class="doc-card-title">Hindi-ready</p><p class="doc-card-desc">Every label must fit when translated to Hindi, which can be longer. Leave room for text to grow by 30%, and never truncate a price or a status.</p></div>
+  </div>
+</section>
+
+<section id="colour">
+  <h2>2. Brand colour</h2>
+  <p class="lead">Navy and orange come from the Supply Marg logo. White is the base surface. Use navy for structure and text, orange for action and emphasis.</p>
+  <div class="grid g-4">
+    <div class="swatch"><div class="chip" style="background:#04295a;color:#fff">Navy</div><div class="meta"><b>Brand Navy</b><code>#04295A</code><br>Primary text, headers, primary buttons</div></div>
+    <div class="swatch"><div class="chip" style="background:#0d3f7d;color:#fff">Navy Light</div><div class="meta"><b>Navy Light</b><code>#0D3F7D</code><br>Hover states, links</div></div>
+    <div class="swatch"><div class="chip" style="background:#021a3b;color:#fff">Navy Dark</div><div class="meta"><b>Navy Dark</b><code>#021A3B</code><br>Pressed states, deep backgrounds</div></div>
+    <div class="swatch"><div class="chip" style="background:#eaf0f7;color:#04295a">Navy Soft</div><div class="meta"><b>Navy Soft</b><code>#EAF0F7</code><br>Secondary surfaces, hover</div></div>
+    <div class="swatch"><div class="chip" style="background:#e9570d;color:#fff">Orange</div><div class="meta"><b>Brand Orange</b><code>#E9570D</code><br>Logo, icons, accents, decoration. Do not put white text on it.</div></div>
+    <div class="swatch"><div class="chip" style="background:#f27536;color:#021a3b">Orange Light</div><div class="meta"><b>Orange Light</b><code>#F27536</code><br>Dark-mode accents, chart highlight</div></div>
+    <div class="swatch"><div class="chip" style="background:#c44708;color:#fff">Orange Dark</div><div class="meta"><b>Orange Dark (action)</b><code>#C44708</code><br>Orange buttons and badges with white text. Passes AA.</div></div>
+    <div class="swatch"><div class="chip" style="background:#fdf0e8;color:#c44708">Orange Soft</div><div class="meta"><b>Orange Soft</b><code>#FDF0E8</code><br>Highlight backgrounds, notices</div></div>
+  </div>
+
+  <h3>Rule: orange for text and buttons uses Orange Dark</h3>
+  <div class="do">Use <code>#C44708</code> for any orange button, badge, or text that carries a label. It gives 4.9:1 with white.</div>
+  <div class="dont" style="margin-top:8px">Do not use <code>#E9570D</code> behind white text. It gives 3.6:1, which fails AA.</div>
+</section>
+
+<section id="semantic">
+  <h2>3. Semantic tokens (light and dark)</h2>
+  <p class="lead">Components use semantic names, not raw hex values. The same component works in light and dark mode without changes.</p>
+  <table>
+    <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>background</code></td><td><span class="sw" style="background:#ffffff"></span> #FFFFFF</td><td><span class="sw" style="background:#061325"></span> #061325</td><td>Page background</td></tr>
+      <tr><td><code>foreground</code></td><td><span class="sw" style="background:#04295a"></span> #04295A</td><td><span class="sw" style="background:#f4f7fb"></span> #F4F7FB</td><td>Body text</td></tr>
+      <tr><td><code>card</code></td><td><span class="sw" style="background:#ffffff"></span> #FFFFFF</td><td><span class="sw" style="background:#0b1e38"></span> #0B1E38</td><td>Cards and panels</td></tr>
+      <tr><td><code>primary</code></td><td><span class="sw" style="background:#04295a"></span> #04295A</td><td><span class="sw" style="background:#c44708"></span> #C44708</td><td>Primary buttons, key actions</td></tr>
+      <tr><td><code>secondary</code></td><td><span class="sw" style="background:#eaf0f7"></span> #EAF0F7</td><td><span class="sw" style="background:#122a4b"></span> #122A4B</td><td>Secondary buttons, soft fills</td></tr>
+      <tr><td><code>muted</code></td><td><span class="sw" style="background:#f4f6fa"></span> #F4F6FA</td><td><span class="sw" style="background:#0e223f"></span> #0E223F</td><td>Table headers, disabled surfaces</td></tr>
+      <tr><td><code>muted-foreground</code></td><td><span class="sw" style="background:#4c5f7a"></span> #4C5F7A</td><td><span class="sw" style="background:#96aac6"></span> #96AAC6</td><td>Helper text, captions</td></tr>
+      <tr><td><code>accent</code></td><td><span class="sw" style="background:#c44708"></span> #C44708</td><td><span class="sw" style="background:#1a3a66"></span> #1A3A66</td><td>Highlight actions (light), hover (dark)</td></tr>
+      <tr><td><code>destructive</code></td><td><span class="sw" style="background:#c82e1d"></span> #C82E1D</td><td><span class="sw" style="background:#e5483a"></span> #E5483A</td><td>Errors, deletion, denied payments</td></tr>
+      <tr><td><code>border</code></td><td><span class="sw" style="background:#d7e0ec"></span> #D7E0EC</td><td><span class="sw" style="background:#1b365a"></span> #1B365A</td><td>Dividers and card edges</td></tr>
+      <tr><td><code>input</code></td><td><span class="sw" style="background:#c9d5e4"></span> #C9D5E4</td><td><span class="sw" style="background:#234370"></span> #234370</td><td>Input borders</td></tr>
+      <tr><td><code>ring</code></td><td><span class="sw" style="background:#c44708"></span> #C44708</td><td><span class="sw" style="background:#f27536"></span> #F27536</td><td>Keyboard focus ring</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Light and dark side by side</h3>
+  <div class="dual">
+    <div class="half light">
+      <p class="doc-card-title">Delivery summary</p>
+      <p class="doc-card-desc" style="color:#4c5f7a">Today, 12 Dec 2026</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-default">Delivered 42</span><span class="badge b-secondary">Skipped 3</span><span class="badge b-accent">Pending 5</span></div>
+      <div class="sep"></div>
+      <button class="btn btn-default">Start route</button>
+    </div>
+    <div class="half dark dark-scope">
+      <p class="doc-card-title">Delivery summary</p>
+      <p class="doc-card-desc" style="color:#96aac6">Today, 12 Dec 2026</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-accent" style="background:#c44708">Delivered 42</span><span class="badge" style="background:#122a4b;color:#e6eef8">Skipped 3</span><span class="badge" style="background:#1a3a66;color:#f4f7fb">Pending 5</span></div>
+      <div class="sep" style="background:#1b365a"></div>
+      <button class="btn" style="background:#c44708;color:#fff">Start route</button>
+    </div>
+  </div>
+</section>
+
+<section id="type">
+  <h2>4. Typography</h2>
+  <p class="lead">Three families. Plus Jakarta Sans for headings and money. Inter for body text and forms. JetBrains Mono for codes, IDs, and UTR references. Make sure the Hindi (Devanagari) fallback renders correctly in each.</p>
+  <div class="grid g-2">
+    <div class="card">
+      <div class="scale">
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">Display / 44 · ExtraBold</span><span class="sample-caption">Plus Jakarta Sans</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">H1 / 32–40 · Bold</span><span class="sample-caption">Plus Jakarta Sans</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">H2 / 24–26 · Bold</span><span class="sample-caption">Plus Jakarta Sans</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">H3 / 18 · Bold</span><span class="sample-caption">Plus Jakarta Sans</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">Body / 16 · Regular</span><span class="sample-caption">Inter</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">Label / 14 · SemiBold</span><span class="sample-caption">Inter</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">Caption / 12 · Medium</span><span class="sample-caption">Inter</span></div>
+        <div style="background:#fff;border:1px solid var(--border)"><span class="l">Code / 12.5 · Regular</span><span class="sample-caption">JetBrains Mono</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="sample-h1">Supply Marg</p>
+      <p class="sample-h2" style="margin-top:12px">Today's deliveries</p>
+      <p class="sample-h3" style="margin-top:12px">₹1,240 due this month</p>
+      <p class="sample-h4" style="margin-top:12px">Fresh Full Cream Milk</p>
+      <p class="sample-body" style="margin-top:12px">Your milk is delivered every morning before 7 am.</p>
+      <p class="sample-small" style="margin-top:8px">Last payment confirmed on 10 Dec 2026</p>
+      <p class="sample-caption" style="margin-top:8px">UTR <code>412837465920</code></p>
+    </div>
+  </div>
+
+  <h3>Rules</h3>
+  <ul class="clean">
+    <li>Body text minimum 14px on mobile; 16px is the default for reading text.</li>
+    <li>Money: use the display font at H3 size or larger in summaries, with <code>font-variant-numeric: tabular-nums</code> in tables.</li>
+    <li>Line length: 60–75 characters on desktop; body copy in cards is short by design.</li>
+    <li>Do not use all-caps for long text. Short labels (up to 3 words) may be uppercase with 0.02em tracking.</li>
+  </ul>
+</section>
+
+<section id="space">
+  <h2>5. Spacing, radius, and elevation</h2>
+  <p class="lead">A 4 px base grid. Components use 8 px as the default step.</p>
+  <div class="grid g-2">
+    <div class="card">
+      <p class="doc-card-title">Spacing scale</p>
+      <p class="doc-card-desc">Use only these steps. Avoid arbitrary values.</p>
+      <table>
+        <thead><tr><th>Step</th><th>px</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>4</td><td>Icon to text, badge padding</td></tr>
+          <tr><td>2</td><td>8</td><td>Gap inside a row</td></tr>
+          <tr><td>3</td><td>12</td><td>Between related fields</td></tr>
+          <tr><td>4</td><td>16</td><td>Card padding on mobile, standard gap</td></tr>
+          <tr><td>6</td><td>24</td><td>Card padding on desktop</td></tr>
+          <tr><td>8</td><td>32</td><td>Between sections on a page</td></tr>
+          <tr><td>16</td><td>64</td><td>Between major landing sections</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <p class="doc-card-title">Radius and elevation</p>
+      <p class="doc-card-desc">Base radius is 8 px. Inputs and buttons use 6 px; cards use 12 px; badges are fully round.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <div style="width:90px;height:56px;border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px">6 px</div>
+        <div style="width:90px;height:56px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px">8 px</div>
+        <div style="width:90px;height:56px;border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px">12 px</div>
+        <div style="width:90px;height:56px;border-radius:999px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">Pill</div>
+      </div>
+      <p class="help" style="margin-top:12px">Elevation: one soft shadow only (<code>0 1px 2px rgba(4,41,90,.06)</code>). No stacked shadows.</p>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <h2>6. Components</h2>
+  <p class="lead">Each component has a fixed set of variants. Add a variant only after a design review. The React components live in <code>src/components/ui</code>.</p>
+
+  <h3>Buttons</h3>
+  <div class="card">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-default">Default</button>
+      <button class="btn btn-accent">Accent</button>
+      <button class="btn btn-destructive">Destructive</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-link">Link</button>
+      <button class="btn btn-default" disabled>Disabled</button>
+    </div>
+    <div class="sep"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-accent btn-sm">Small</button>
+      <button class="btn btn-accent">Default</button>
+      <button class="btn btn-accent btn-lg">Large</button>
+    </div>
+  </div>
+  <ul class="clean">
+    <li><b>Primary action per screen:</b> one default or accent button. Everything else is outline or ghost.</li>
+    <li><b>Mobile:</b> minimum touch target 44 px high. Use the large size for the bottom action bar.</li>
+    <li><b>Labels:</b> start with a verb. "Confirm payment", "Mark delivered", not "OK".</li>
+  </ul>
+
+  <h3>Badges (status)</h3>
+  <div class="card">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <span class="badge b-default">Default</span>
+      <span class="badge b-accent">Pending</span>
+      <span class="badge b-secondary">Skipped</span>
+      <span class="badge b-destructive">Denied</span>
+      <span class="badge b-outline">Paused</span>
+    </div>
+  </div>
+  <ul class="clean">
+    <li>Map status to badge consistently: <b>Delivered</b> → default, <b>Pending</b> → accent, <b>Skipped / Paused</b> → secondary or outline, <b>Denied / Failed</b> → destructive.</li>
+    <li>Always pair colour with a word. Never use a dot or colour alone.</li>
+  </ul>
+
+  <h3>Inputs</h3>
+  <div class="card">
+    <label class="label" for="ex1">Mobile number</label>
+    <input id="ex1" class="input" placeholder="10-digit mobile number" />
+    <p class="help">We send a one-time code to this number.</p>
+    <div style="height:16px"></div>
+    <label class="label" for="ex2">UTR (transaction reference)</label>
+    <input id="ex2" class="input" placeholder="12-digit UTR" style="font-family:'JetBrains Mono',monospace" />
+    <p class="help" style="color:#a4290f">Enter the 12-digit UTR shown in your bank app.</p>
+  </div>
+  <ul class="clean">
+    <li>Label above the field, always visible. Placeholder is an example, not a label.</li>
+    <li>Helper text under the field; error text in destructive colour with a clear fix.</li>
+    <li>Numeric and code fields use the mono font and the right keyboard type on mobile.</li>
+  </ul>
+
+  <h3>Cards</h3>
+  <div class="grid g-2">
+    <div class="card">
+      <p class="doc-card-title">Customer card</p>
+      <p class="doc-card-desc">Anand Sharma · Route 3 · Morning</p>
+      <div style="display:flex;justify-content:space-between;font-size:14px"><span>Milk 1 L daily</span><span style="font-weight:700;font-family:'Plus Jakarta Sans',sans-serif">₹1,260</span></div>
+      <div class="sep"></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-default btn-sm">Mark delivered</button><button class="btn btn-outline btn-sm">Skip</button></div>
+    </div>
+    <div class="card">
+      <p class="doc-card-title">Payment record</p>
+      <p class="doc-card-desc">Awaiting confirmation</p>
+      <div style="display:flex;justify-content:space-between;font-size:14px"><span>UPI · UTR 412837465920</span><span class="badge b-accent">Pending</span></div>
+      <div class="sep"></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-default btn-sm">Confirm</button><button class="btn btn-outline btn-sm">Deny</button></div>
+    </div>
+  </div>
+
+  <h3>Separators</h3>
+  <div class="card"><p class="sample-small">Content above</p><div class="sep"></div><p class="sample-small">Content below. Use 1 px border colour, never heavier.</p></div>
+</section>
+
+<section id="patterns">
+  <h2>7. Patterns</h2>
+  <p class="lead">Recurring screen patterns across the apps.</p>
+  <div class="grid g-2">
+    <div class="card"><p class="doc-card-title">Empty state</p><p class="doc-card-desc">One line of what this is, one line of what to do next, one button. Example: "No customers yet. Add your first customer to start deliveries." [Add customer]</p></div>
+    <div class="card"><p class="doc-card-title">Loading</p><p class="doc-card-desc">Skeleton blocks in the muted colour for lists; spinner only for button actions. Never a full-screen spinner for more than 1 second.</p></div>
+    <div class="card"><p class="doc-card-title">Error</p><p class="doc-card-desc">Say what happened and what to do, in plain words. "Payment not confirmed. Check the UTR and try again." Never show codes alone.</p></div>
+    <div class="card"><p class="doc-card-title">Offline</p><p class="doc-card-desc">Delivery staff actions queue offline. Show a small banner: "Saved on phone. Will sync when online."</p></div>
+    <div class="card"><p class="doc-card-title">Money row</p><p class="doc-card-desc">Left: label and date. Right: amount in display font with ₹. Status badge below the label on mobile.</p></div>
+    <div class="card"><p class="doc-card-title">Confirmation</p><p class="doc-card-desc">Destructive or money actions ask first. Button text names the action: "Deny payment", not "Yes".</p></div>
+  </div>
+</section>
+
+<section id="a11y">
+  <h2>8. Accessibility</h2>
+  <p class="lead">Minimum standard: WCAG 2.2 AA on every screen, in both light and dark mode.</p>
+  <table>
+    <thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>Result</th></tr></thead>
+    <tbody><tr><td>White on Navy</td><td><span class="sw" style="background:#04295a;color:#ffffff">Aa</span></td><td>14.29:1</td><td class="ok">AA pass</td></tr><tr><td>Navy on White</td><td><span class="sw" style="background:#ffffff;color:#04295a">Aa</span></td><td>14.29:1</td><td class="ok">AA pass</td></tr><tr><td>White on Orange-Dark (#C44708)</td><td><span class="sw" style="background:#c44708;color:#ffffff">Aa</span></td><td>4.94:1</td><td class="ok">AA pass</td></tr><tr><td>White on Orange (#E9570D) — not used for text</td><td><span class="sw" style="background:#e9570d;color:#ffffff">Aa</span></td><td>3.6:1</td><td class="bad">fails AA</td></tr><tr><td>Orange-Dark on White</td><td><span class="sw" style="background:#ffffff;color:#c44708">Aa</span></td><td>4.94:1</td><td class="ok">AA pass</td></tr><tr><td>Orange-Dark on Soft (#FDF0E8)</td><td><span class="sw" style="background:#fdf0e8;color:#c44708">Aa</span></td><td>4.42:1</td><td class="bad">fails AA</td></tr><tr><td>Muted text on White</td><td><span class="sw" style="background:#ffffff;color:#4c5f7a">Aa</span></td><td>6.51:1</td><td class="ok">AA pass</td></tr><tr><td>Dark: foreground on background</td><td><span class="sw" style="background:#061325;color:#f4f7fb">Aa</span></td><td>17.33:1</td><td class="ok">AA pass</td></tr><tr><td>Dark: muted text on background</td><td><span class="sw" style="background:#061325;color:#96aac6">Aa</span></td><td>7.86:1</td><td class="ok">AA pass</td></tr><tr><td>Dark: white on Orange-Dark</td><td><span class="sw" style="background:#c44708;color:#ffffff">Aa</span></td><td>4.94:1</td><td class="ok">AA pass</td></tr></tbody>
+  </table>
+  <ul class="clean" style="margin-top:16px">
+    <li><b>Orange Soft (#FDF0E8)</b> is a background only. Put navy text on it, not Orange Dark: Orange Dark on Orange Soft measures 4.4:1 and fails AA for normal text.</li>
+    <li>Normal text needs 4.5:1; large text (18 px regular or 14 px bold and above) needs 3:1.</li>
+    <li>Focus ring is always visible: 2 px Orange Dark (light) or Orange Light (dark), with a 2 px offset.</li>
+    <li>Touch targets at least 44 × 44 px on mobile.</li>
+    <li>Respect <code>prefers-reduced-motion</code>. Smooth scrolling and transitions turn off when it is set.</li>
+    <li>Support Hindi and large system text. Layouts must not clip at 200% text size.</li>
+    <li>Icons next to text are decorative; icon-only buttons need an accessible label.</li>
+  </ul>
+</section>
+
+<section id="tokens">
+  <h2>9. Token reference (for developers)</h2>
+  <p class="lead">Source: <code>src/index.css</code> in the design repository. Use the Tailwind names where available.</p>
+  <table>
+    <thead><tr><th>Name</th><th>Value</th><th>Tailwind / CSS</th></tr></thead>
+    <tbody>
+      <tr><td>Brand navy</td><td><code>#04295A</code></td><td><code>bg-brand-navy</code> · <code>--color-brand-navy</code></td></tr>
+      <tr><td>Brand navy light</td><td><code>#0D3F7D</code></td><td><code>bg-brand-navy-light</code></td></tr>
+      <tr><td>Brand navy dark</td><td><code>#021A3B</code></td><td><code>bg-brand-navy-dark</code></td></tr>
+      <tr><td>Brand navy soft</td><td><code>#EAF0F7</code></td><td><code>bg-brand-navy-soft</code></td></tr>
+      <tr><td>Brand orange</td><td><code>#E9570D</code></td><td><code>bg-brand-orange</code> (decorative only)</td></tr>
+      <tr><td>Brand orange light</td><td><code>#F27536</code></td><td><code>bg-brand-orange-light</code></td></tr>
+      <tr><td>Brand orange dark</td><td><code>#C44708</code></td><td><code>bg-brand-orange-dark</code> (buttons, text)</td></tr>
+      <tr><td>Brand orange soft</td><td><code>#FDF0E8</code></td><td><code>bg-brand-orange-soft</code></td></tr>
+      <tr><td>Primary (light)</td><td><code>#04295A</code></td><td><code>bg-primary</code></td></tr>
+      <tr><td>Accent (light)</td><td><code>#C44708</code></td><td><code>bg-accent</code></td></tr>
+      <tr><td>Primary (dark)</td><td><code>#C44708</code></td><td><code>bg-primary</code> in <code>.dark</code></td></tr>
+      <tr><td>Radius base</td><td><code>0.5rem</code></td><td><code>rounded-lg</code>, <code>rounded-md</code>, <code>rounded-xl</code></td></tr>
+      <tr><td>Font sans</td><td>Inter</td><td><code>font-sans</code></td></tr>
+      <tr><td>Font display</td><td>Plus Jakarta Sans</td><td><code>font-display</code></td></tr>
+      <tr><td>Font mono</td><td>JetBrains Mono</td><td><code>font-mono</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Known gaps before this becomes the official system</h3>
+  <ul class="clean">
+    <li>The design repo uses <code>#E9570D</code> as the accent in one place; the spec now calls for <code>#C44708</code> for text and buttons. Keep the brand orange only for logo and decoration.</li>
+    <li>The Track Order sample text is 20 px in the design repo; use the same size wherever white-on-orange appears.</li>
+    <li>Status colours (pending, denied, skipped) are not yet tokens. Add them before building the payment screens.</li>
+    <li>Components are shadcn-style. Add Table, Dialog, Toast, Select, and Tabs before building the supplier dashboard.</li>
+    <li>Hindi type scale and line height need a test pass on real devices.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Supply Marg Design System · v0.1 · Generated from the design repository, December 2026. Update this page when tokens change.</p>
+</footer>
+
+</div>
+</body>
+</html>
