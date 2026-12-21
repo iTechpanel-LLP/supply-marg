@@ -14,7 +14,8 @@ import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { MobileStickyCta } from '@/components/landing/MobileStickyCta'
 import { LANDING_COPY } from '@/data/landingContent'
-import { LEGAL_PAGE_PATHS, LegalPage } from '@/pages/LegalPages'
+import { LegalPage } from '@/pages/LegalPages'
+import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
 
 const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'customers', 'pricing', 'faq', 'contact']
 

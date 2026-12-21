@@ -1,19 +1,22 @@
 import { ArrowLeft } from 'lucide-react'
 import { Card } from '@/components/ui/card'
-
-export const LEGAL_PAGE_PATHS = ['/privacy', '/terms', '/account-deletion']
+import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
+
 const DRAFT_NOTE = {
-  en: 'This page is a draft until it has been reviewed by counsel. Bracketed items must be completed before publishing.',
-  hi: 'यह पृष्ठ कानूनी सलाहकार की समीक्षा तक एक ड्राफ्ट है। प्रकाशित करने से पहले कोष्ठक वाले विवरण भरें।',
+  en: 'Draft pending legal review. Items in [square brackets] must be completed before publishing.',
+  hi: 'यह ड्राफ्ट कानूनी समीक्षा के अधीन है। प्रकाशित करने से पहले [कोष्ठक] वाले विवरण भरें।',
 }
 const LAST_UPDATED = {
-  en: 'Last updated: [Add date before launch]',
+  en: 'Last updated: [add date before launch]',
   hi: 'अंतिम अपडेट: [लॉन्च से पहले तारीख जोड़ें]',
 }
-const LANG_LABEL = { en: 'Language', hi: 'भाषा' }
+const UI = {
+  en: { back: 'Back to Supply Marg', switchTo: 'हिन्दी', switchLabel: 'Switch to Hindi', nav: 'Legal pages' },
+  hi: { back: 'सप्लाई मार्ग पर वापस', switchTo: 'English', switchLabel: 'Switch to English', nav: 'कानूनी पृष्ठ' },
+}
 
 const PAGES = {
   '/privacy': {
@@ -23,64 +26,66 @@ const PAGES = {
         {
           heading: 'Who we are',
           body: [
-            `Supply Marg is operated by ${OPERATOR} ("we", "us"). This policy explains what personal data the Supply Marg app and website collect, why, and what rights you have over it.`,
-            'Registered address: [add registered address]. Grievance officer: [name, email, phone].',
+            `Supply Marg is operated by ${OPERATOR} ("we"). This policy covers the Supply Marg app and website.`,
+            `Questions or requests: ${CONTACT_EMAIL}. Grievance officer: [name, email, phone]. Registered address: [address].`,
           ],
         },
         {
-          heading: 'Information we collect',
+          heading: 'What we collect',
           body: [
-            'Account details: name, mobile number, city or area, and business type (for suppliers and customers).',
-            'Delivery records: the products, quantities, dates and status of daily deliveries that suppliers and customers enter in the app.',
-            'Billing details: monthly bill amounts, payment status, and UPI QR codes that a supplier chooses to share. Supply Marg does not process or store card or bank details.',
-            'Enquiry details: anything you type into the contact, connect or notify forms on this website.',
-            'Device and usage data: app version, device type, and crash reports, used to keep the app working.',
+            'Account: mobile number (used for one-time-password sign-in), name, profile photo, and preferred language.',
+            'Profile and delivery: email, address, optional alternate phone number, and the map coordinates of your delivery location.',
+            'Devices: device identifier, device name, app and OS version, push-notification token, and notification settings.',
+            'Sign-in and security: one-time-password requests, session records (IP address, browser or app details), and failed sign-in attempts.',
+            'Deliveries and payments: delivery records, items, quantities, routes and shifts, and payments recorded between customers and suppliers, including amount, method, UPI ID, remarks and payment proof.',
+            'Support and feedback: support tickets, connection requests and messages, and supplier ratings and reviews.',
           ],
         },
         {
           heading: 'How we use it',
           body: [
-            'To provide the app: record deliveries, create bills, and show payment status.',
-            'To connect customers with suppliers when a customer asks to connect.',
-            'To respond to your enquiries and send service messages.',
-            'To fix bugs, keep the service secure, and improve it.',
-            'We do not sell your personal data and do not use it for advertising.',
+            'To sign you in, run daily delivery records, calculate monthly bills, record payments, send in-app and push notifications, answer support tickets, and protect accounts from misuse.',
+            'We do not sell personal data or use it for advertising.',
           ],
         },
         {
           heading: 'Who sees your data',
           body: [
-            'A supplier sees the customers and delivery records they add. A customer sees the supplier they connect with and their own delivery and bill history.',
-            'Service providers that host our servers, send messages, or provide analytics process data only on our instructions.',
-            'We may disclose data if the law requires it.',
+            'Your connected suppliers see the details they need to deliver to you and to bill you: your name, phone number, address, delivery records, and payments.',
+            'Supply Marg staff see account data to provide support and carry out approvals and audits.',
+            'Service providers process data for us: Razorpay for subscription payments, push-notification services, and cloud hosting [confirm providers].',
           ],
         },
         {
           heading: 'How long we keep it',
           body: [
-            'We keep account and delivery records while your account is active. When you delete your account, we delete or anonymise your personal data within [30] days, except records we must keep for tax, accounting or legal reasons.',
+            'While your account is active, we keep your data to run the service.',
+            'Financial, invoice, subscription and delivery history is kept after account deletion, for accounting, tax and dispute reasons, for [retention period].',
+            'Sign-in records and activity logs are kept for [retention period] for security.',
           ],
         },
         {
           heading: 'Your rights',
           body: [
-            'You can access, correct, or ask us to delete your personal data, and withdraw consent for optional uses. Under India\u2019s Digital Personal Data Protection Act, 2023, you can also raise a complaint with us first and then with the Data Protection Board.',
-            `To exercise these rights, email ${CONTACT_EMAIL} from your registered mobile number, or use the steps on the Account deletion page.`,
+            'You can view and correct your profile in the app, and you can delete your account (see the account deletion page).',
+            'You can turn off push notifications in your device settings at any time.',
+            `To exercise any other right, email ${CONTACT_EMAIL}. We respond within [number] days.`,
           ],
         },
         {
           heading: 'Children',
-          body: ['Supply Marg is not intended for children under 18. Do not create an account for a child.'],
+          body: ['Supply Marg is for adults who run or receive daily deliveries. We do not knowingly collect data from children under [age].'],
         },
         {
           heading: 'Security',
           body: [
-            'We use encryption in transit and access controls on our systems. No service is perfectly secure, so please keep your phone and login details protected.',
+            'Sign-in uses one-time passwords. Session tokens are stored only as hashes, expire, and can be revoked. Repeated failed sign-in attempts lock the account for a short period.',
+            'No system is perfectly secure. Tell us at once if you think your account is compromised.',
           ],
         },
         {
           heading: 'Changes to this policy',
-          body: ['We will post changes on this page and update the date above. Material changes will be notified in the app.'],
+          body: ['We will post changes on this page and update the date above. Material changes will be notified in the app before they take effect.'],
         },
       ],
     },
@@ -90,64 +95,66 @@ const PAGES = {
         {
           heading: 'हम कौन हैं',
           body: [
-            `सप्लाई मार्ग का संचालन ${OPERATOR} ("हम") करता है। यह नीति बताती है कि सप्लाई मार्ग ऐप और वेबसाइट कौन-सा व्यक्तिगत डेटा एकत्र करते हैं, क्यों करते हैं, और इस पर आपके क्या अधिकार हैं।`,
-            'पंजीकृत पता: [पंजीकृत पता लिखें]। शिकायत अधिकारी: [नाम, ईमेल, फ़ोन]।',
+            `सप्लाई मार्ग का संचालन ${OPERATOR} ("हम") करता है। यह नीति सप्लाई मार्ग ऐप और वेबसाइट पर लागू होती है।`,
+            `प्रश्न या अनुरोध: ${CONTACT_EMAIL}. शिकायत अधिकारी: [नाम, ईमेल, फ़ोन]. पंजीकृत पता: [पता].`,
           ],
         },
         {
           heading: 'हम कौन-सी जानकारी लेते हैं',
           body: [
-            'खाते की जानकारी: नाम, मोबाइल नंबर, शहर या इलाका, और व्यवसाय का प्रकार (सप्लायर और ग्राहकों के लिए)।',
-            'डिलीवरी रिकॉर्ड: सप्लायर और ग्राहक ऐप में जो उत्पाद, मात्रा, तारीख और दैनिक डिलीवरी की स्थिति दर्ज करते हैं।',
-            'बिलिंग विवरण: मासिक बिल की रकम, भुगतान की स्थिति, और वह UPI QR कोड जिसे सप्लायर साझा करना चुनें। सप्लाई मार्ग कार्ड या बैंक विवरण संसाधित या संग्रहीत नहीं करता।',
-            'पूछताछ का विवरण: इस वेबसाइट के संपर्क, कनेक्ट या सूचना फ़ॉर्म में आप जो भी लिखें।',
-            'डिवाइस और उपयोग डेटा: ऐप का संस्करण, डिवाइस का प्रकार और क्रैश रिपोर्ट, ऐप को चालू रखने के लिए।',
+            'खाता: मोबाइल नंबर (वन-टाइम पासवर्ड से साइन-इन के लिए), नाम, प्रोफ़ाइल फ़ोटो और पसंदीदा भाषा।',
+            'प्रोफ़ाइल और डिलीवरी: ईमेल, पता, वैकल्पिक दूसरा फ़ोन नंबर और डिलीवरी स्थान के मैप निर्देशांक।',
+            'डिवाइस: डिवाइस पहचानकर्ता, डिवाइस का नाम, ऐप और OS संस्करण, पुश-नोटिफ़िकेशन टोकन और नोटिफ़िकेशन सेटिंग्स।',
+            'साइन-इन और सुरक्षा: वन-टाइम पासवर्ड अनुरोध, सेशन रिकॉर्ड (IP पता, ब्राउज़र या ऐप की जानकारी) और विफल साइन-इन प्रयास।',
+            'डिलीवरी और भुगतान: डिलीवरी रिकॉर्ड, आइटम, मात्रा, रूट और शिफ्ट, तथा ग्राहक और सप्लायर के बीच दर्ज भुगतान, जिसमें राशि, तरीका, UPI ID, टिप्पणी और भुगतान का प्रमाण शामिल है।',
+            'सहायता और फ़ीडबैक: सहायता टिकट, कनेक्शन अनुरोध और संदेश, तथा सप्लायर की रेटिंग और समीक्षा।',
           ],
         },
         {
           heading: 'हम जानकारी का उपयोग कैसे करते हैं',
           body: [
-            'ऐप चलाने के लिए: डिलीवरी दर्ज करना, बिल बनाना और भुगतान की स्थिति दिखाना।',
-            'जब ग्राहक कनेक्ट करना चाहें, तब उन्हें सप्लायर से जोड़ना।',
-            'आपकी पूछताछ का जवाब देना और सेवा से जुड़े संदेश भेजना।',
-            'बग ठीक करना, सेवा को सुरक्षित रखना और उसे बेहतर बनाना।',
-            'हम आपका व्यक्तिगत डेटा नहीं बेचते और उसका विज्ञापन के लिए उपयोग नहीं करते।',
+            'साइन-इन करने, दैनिक डिलीवरी रिकॉर्ड रखने, मासिक बिल बनाने, भुगतान दर्ज करने, ऐप और पुश नोटिफ़िकेशन भेजने, सहायता टिकटों का जवाब देने और खातों को दुरुपयोग से बचाने के लिए।',
+            'हम व्यक्तिगत डेटा नहीं बेचते और विज्ञापन के लिए उपयोग नहीं करते।',
           ],
         },
         {
           heading: 'आपका डेटा कौन देखता है',
           body: [
-            'सप्लायर वे ग्राहक और डिलीवरी रिकॉर्ड देखते हैं जो वे जोड़ते हैं। ग्राहक वह सप्लायर देखते हैं जिससे वे जुड़े हैं, और अपना डिलीवरी व बिल इतिहास।',
-            'हमारे सर्वर होस्ट करने, संदेश भेजने या विश्लेषण देने वाली सेवा-प्रदाता कंपनियाँ केवल हमारे निर्देश पर डेटा संसाधित करती हैं।',
-            'कानून की ज़रूरत हो तो हम डेटा साझा कर सकते हैं।',
+            'आपसे जुड़े सप्लायर डिलीवरी और बिलिंग के लिए ज़रूरी विवरण देखते हैं: आपका नाम, फ़ोन नंबर, पता, डिलीवरी रिकॉर्ड और भुगतान।',
+            'सप्लाई मार्ग के कर्मचारी सहायता, स्वीकृति और ऑडिट के लिए खाता डेटा देखते हैं।',
+            'सेवा प्रदाता हमारे लिए डेटा संसाधित करते हैं: सब्सक्रिप्शन भुगतान के लिए Razorpay, पुश-नोटिफ़िकेशन सेवा और क्लाउड होस्टिंग [प्रदाता की पुष्टि करें]।',
           ],
         },
         {
           heading: 'हम डेटा कितने समय तक रखते हैं',
           body: [
-            'जब तक आपका खाता सक्रिय है, हम खाते और डिलीवरी रिकॉर्ड रखते हैं। खाता हटाने पर हम [30] दिनों के भीतर आपका व्यक्तिगत डेटा हटा या अनाम कर देते हैं, सिवाय उन रिकॉर्ड के जो कर, लेखा या कानूनी कारणों से रखने ज़रूरी हैं।',
+            'जब तक आपका खाता सक्रिय है, हम सेवा चलाने के लिए डेटा रखते हैं।',
+            'खाता हटाने के बाद भी वित्तीय, इनवॉइस, सब्सक्रिप्शन और डिलीवरी इतिहास लेखा, कर और विवाद के कारणों से [अवधि] तक रखा जाता है।',
+            'सुरक्षा के लिए साइन-इन रिकॉर्ड और गतिविधि लॉग [अवधि] तक रखे जाते हैं।',
           ],
         },
         {
           heading: 'आपके अधिकार',
           body: [
-            'आप अपने व्यक्तिगत डेटा को देख, सुधार या हटवा सकते हैं, और वैकल्पिक उपयोग की सहमति वापस ले सकते हैं। भारत के डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 के तहत आप पहले हमसे शिकायत कर सकते हैं और फिर डेटा संरक्षण बोर्ड के पास जा सकते हैं।',
-            `इन अधिकारों के लिए अपने पंजीकृत मोबाइल नंबर से ${CONTACT_EMAIL} पर ईमेल करें, या खाता हटाने वाले पृष्ठ के चरण देखें।`,
+            'आप ऐप में अपनी प्रोफ़ाइल देख और सुधार सकते हैं, और अपना खाता हटा सकते हैं (खाता हटाने वाला पृष्ठ देखें)।',
+            'आप किसी भी समय अपने डिवाइस सेटिंग्स में पुश नोटिफ़िकेशन बंद कर सकते हैं।',
+            `अन्य किसी भी अधिकार के लिए ${CONTACT_EMAIL} पर ईमेल करें। हम [संख्या] दिनों के भीतर जवाब देते हैं।`,
           ],
         },
         {
           heading: 'बच्चे',
-          body: ['सप्लाई मार्ग 18 वर्ष से कम आयु के बच्चों के लिए नहीं है। किसी बच्चे के लिए खाता न बनाएँ।'],
+          body: ['सप्लाई मार्ग उन वयस्कों के लिए है जो दैनिक डिलीवरी चलाते या प्राप्त करते हैं। हम [आयु] से कम उम्र के बच्चों का डेटा जानबूझकर नहीं लेते।'],
         },
         {
           heading: 'सुरक्षा',
           body: [
-            'हम डेटा के आदान-प्रदान में एन्क्रिप्शन और अपने सिस्टम पर पहुँच नियंत्रण रखते हैं। कोई भी सेवा पूरी तरह सुरक्षित नहीं होती, इसलिए अपने फ़ोन और लॉगिन विवरण सुरक्षित रखें।',
+            'साइन-इन वन-टाइम पासवर्ड से होता है। सेशन टोकन केवल हैश के रूप में संग्रहीत होते हैं, समाप्त होते हैं और रद्द किए जा सकते हैं। बार-बार विफल प्रयासों पर खाता कुछ समय के लिए लॉक हो जाता है।',
+            'कोई भी सिस्टम पूरी तरह सुरक्षित नहीं है। अगर आपको लगे कि खाता असुरक्षित है, तुरंत हमें बताएं।',
           ],
         },
         {
           heading: 'इस नीति में बदलाव',
-          body: ['बदलाव इस पृष्ठ पर प्रकाशित होंगे और ऊपर की तारीख अपडेट होगी। बड़े बदलावों की सूचना ऐप में दी जाएगी।'],
+          body: ['बदलाव इस पृष्ठ पर प्रकाशित होंगे और ऊपर की तारीख अपडेट होगी। महत्वपूर्ण बदलावों की सूचना लागू होने से पहले ऐप में दी जाएगी।'],
         },
       ],
     },
@@ -159,54 +166,58 @@ const PAGES = {
         {
           heading: 'Using Supply Marg',
           body: [
-            `By using the Supply Marg app or website, you agree to these terms. ${OPERATOR} provides the service.`,
-            'You must provide accurate information and keep your login details confidential. You are responsible for activity on your account.',
+            'Supply Marg helps suppliers of daily-delivery goods (such as milk, bread, dairy, fruit and flowers) run routes, deliveries and monthly bills, and lets customers follow their deliveries and bills.',
+            'You must provide accurate details and keep your sign-in private. You are responsible for activity on your account.',
           ],
         },
         {
           heading: 'Your content',
           body: [
-            'You are responsible for the delivery, billing and customer data you enter. Make sure you have the right to share customer information with us.',
-            'Do not use Supply Marg for unlawful activity, to send spam, or to interfere with the service.',
+            'You keep ownership of the data you enter, such as items, prices, customer records and reviews. You allow us to store and process it to run the service.',
+            'Do not post false, abusive or unlawful content. We may remove content and suspend accounts that break these terms.',
           ],
         },
         {
           heading: 'Payments between suppliers and customers',
           body: [
-            'Supply Marg helps record bills and payment status. Payments are made directly between customer and supplier, usually by UPI. We are not a party to those payments and do not guarantee them.',
+            'Customers pay suppliers directly, for example by UPI. Supply Marg records these payments and does not hold the money.',
+            'Each supplier is responsible for its prices, delivery and refunds to its customers.',
           ],
         },
         {
           heading: 'Plans and free use',
           body: [
-            'Customers use Supply Marg free of charge. Supplier plans, limits and prices are shown on the pricing section and may change with notice. Trial terms are shown at the point of sign-up.',
+            'Customers use Supply Marg free of charge.',
+            'Suppliers choose a plan (trial, monthly or yearly). Plan prices, customer and staff limits, and features are shown in the app and on the pricing section. Subscriptions are billed through Razorpay and invoices are available in the app.',
+            'Prices may change with notice. Changes do not affect a plan that has already been paid for the current period.',
           ],
         },
         {
-          heading: 'Sample listings',
+          heading: 'Listings and catalogue',
           body: [
-            'Supplier listings and prices shown on the website may be samples for preview only. They are not offers from those businesses.',
+            'Catalogue items and plans shown on the website come from our live system. Listing a supplier or item is not an endorsement of that business.',
           ],
         },
         {
           heading: 'Availability and liability',
           body: [
-            'We work to keep the service available but do not guarantee uninterrupted access. To the extent permitted by law, our liability is limited to the fees you paid us in the 12 months before a claim.',
+            'We work to keep Supply Marg available, but we do not guarantee uninterrupted service.',
+            'To the extent allowed by law, our liability is limited to the fees you paid us in the [period] before the claim. We are not liable for losses from a supplier’s goods, delivery or pricing.',
           ],
         },
         {
           heading: 'Ending use',
           body: [
-            'You can stop using Supply Marg at any time and delete your account using the Account deletion page. We may suspend accounts that break these terms.',
+            'You can stop using Supply Marg and delete your account at any time (see the account deletion page). We can suspend or close accounts that break these terms.',
           ],
         },
         {
           heading: 'Governing law',
-          body: ['These terms are governed by the laws of India. Courts at [city] have jurisdiction.'],
+          body: ['These terms are governed by the laws of India. Courts at [city] have exclusive jurisdiction.'],
         },
         {
           heading: 'Contact',
-          body: [`Questions about these terms: ${CONTACT_EMAIL}.`],
+          body: [`${OPERATOR}, [address]. Email ${CONTACT_EMAIL}.`],
         },
       ],
     },
@@ -216,54 +227,54 @@ const PAGES = {
         {
           heading: 'सप्लाई मार्ग का उपयोग',
           body: [
-            `सप्लाई मार्ग ऐप या वेबसाइट का उपयोग करके आप इन शर्तों से सहमत होते हैं। सेवा ${OPERATOR} प्रदान करता है।`,
-            'आपको सही जानकारी देनी होगी और अपना लॉगिन विवरण गोपनीय रखना होगा। आपके खाते की गतिविधि की ज़िम्मेदारी आपकी है।',
+            'सप्लाई मार्ग दैनिक डिलीवरी वाले सामान (जैसे दूध, ब्रेड, डेयरी, फल और फूल) के सप्लायरों को रूट, डिलीवरी और मासिक बिल चलाने में मदद करता है, और ग्राहकों को अपनी डिलीवरी और बिल देखने देता है।',
+            'आपको सही जानकारी देनी होगी और अपना साइन-इन गोपनीय रखना होगा। अपने खाते की गतिविधि की ज़िम्मेदारी आपकी है।',
           ],
         },
         {
           heading: 'आपकी सामग्री',
           body: [
-            'आप जो डिलीवरी, बिलिंग और ग्राहक डेटा दर्ज करते हैं, उसकी ज़िम्मेदारी आपकी है। सुनिश्चित करें कि ग्राहक की जानकारी हमारे साथ साझा करने का आपको अधिकार है।',
-            'सप्लाई मार्ग का उपयोग गैरकानूनी गतिविधि, स्पैम भेजने, या सेवा में बाधा डालने के लिए न करें।',
+            'आप अपनी दर्ज की गई जानकारी के मालिक रहते हैं, जैसे आइटम, कीमतें, ग्राहक रिकॉर्ड और समीक्षाएं। सेवा चलाने के लिए आप हमें इसे संग्रहीत और संसाधित करने की अनुमति देते हैं।',
+            'झूठी, अपमानजनक या गैरकानूनी सामग्री पोस्ट न करें। इन शर्तों के उल्लंघन पर हम सामग्री हटा सकते हैं और खाते निलंबित कर सकते हैं।',
           ],
         },
         {
           heading: 'सप्लायर और ग्राहकों के बीच भुगतान',
           body: [
-            'सप्लाई मार्ग बिल और भुगतान की स्थिति दर्ज करने में मदद करता है। भुगतान सीधे ग्राहक और सप्लायर के बीच होता है, आमतौर पर UPI से। हम उन भुगतानों के पक्षकार नहीं हैं और उनकी गारंटी नहीं देते।',
+            'ग्राहक सप्लायर को सीधे भुगतान करते हैं, जैसे UPI से। सप्लाई मार्ग इन भुगतानों को दर्ज करता है, पर पैसा अपने पास नहीं रखता।',
+            'हर सप्लायर अपनी कीमतों, डिलीवरी और अपने ग्राहकों के रिफ़ंड के लिए ज़िम्मेदार है।',
           ],
         },
         {
           heading: 'प्लान और निःशुल्क उपयोग',
           body: [
-            'ग्राहक सप्लाई मार्ग निःशुल्क उपयोग करते हैं। सप्लायर के प्लान, सीमाएँ और कीमतें मूल्य निर्धारण अनुभाग में दिखाई जाती हैं और सूचना देकर बदल सकती हैं। ट्रायल की शर्तें साइन-अप के समय दिखाई जाती हैं।',
+            'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं।',
+            'सप्लायर ट्रायल, मासिक या वार्षिक प्लान चुनते हैं। प्लान की कीमतें, ग्राहक और स्टाफ़ की सीमाएं और सुविधाएं ऐप और कीमत वाले भाग में दिखाई जाती हैं। सब्सक्रिप्शन का बिल Razorpay से बनता है और इनवॉइस ऐप में उपलब्ध हैं।',
+            'कीमतें सूचना देकर बदली जा सकती हैं। बदलाव उस प्लान पर लागू नहीं होते जिसका वर्तमान अवधि का भुगतान हो चुका है।',
           ],
         },
         {
-          heading: 'नमूना सूची',
-          body: [
-            'वेबसाइट पर दिखाई गई सप्लायर सूचियाँ और कीमतें केवल पूर्वावलोकन के लिए नमूना हो सकती हैं। वे उन व्यवसायों की ओर से प्रस्ताव नहीं हैं।',
-          ],
+          heading: 'सूची और कैटलॉग',
+          body: ['वेबसाइट पर दिखाए गए कैटलॉग आइटम और प्लान हमारे लाइव सिस्टम से आते हैं। किसी सप्लायर या आइटम को सूची में दिखाना उस व्यवसाय का समर्थन नहीं है।'],
         },
         {
           heading: 'उपलब्धता और दायित्व',
           body: [
-            'हम सेवा उपलब्ध रखने का प्रयास करते हैं, पर निर्बाध पहुँच की गारंटी नहीं देते। कानून की अनुमति के अनुसार, हमारी देनदारी दावे से पहले के 12 महीनों में आपके द्वारा दिए गए शुल्क तक सीमित है।',
+            'हम सप्लाई मार्ग को उपलब्ध रखने का प्रयास करते हैं, पर निरंतर सेवा की गारंटी नहीं देते।',
+            'कानून की अनुमति की सीमा तक, हमारी देनदारी दावे से पहले [अवधि] में आपके द्वारा दिए गए शुल्क तक सीमित है। सप्लायर के सामान, डिलीवरी या कीमत से होने वाले नुकसान के लिए हम ज़िम्मेदार नहीं हैं।',
           ],
         },
         {
           heading: 'उपयोग बंद करना',
-          body: [
-            'आप कभी भी सप्लाई मार्ग का उपयोग बंद कर सकते हैं और खाता हटाने वाले पृष्ठ से अपना खाता हटा सकते हैं। ये शर्तें तोड़ने वाले खाते हम निलंबित कर सकते हैं।',
-          ],
+          body: ['आप कभी भी सप्लाई मार्ग का उपयोग बंद कर सकते हैं और अपना खाता हटा सकते हैं (खाता हटाने वाला पृष्ठ देखें)। इन शर्तों के उल्लंघन पर हम खाते निलंबित या बंद कर सकते हैं।'],
         },
         {
           heading: 'लागू कानून',
-          body: ['ये शर्तें भारत के कानूनों के अधीन हैं। क्षेत्राधिकार [शहर] की अदालतों का होगा।'],
+          body: ['ये शर्तें भारत के कानूनों से शासित हैं। [शहर] की अदालतों का विशेष क्षेत्राधिकार होगा।'],
         },
         {
           heading: 'संपर्क',
-          body: [`इन शर्तों के बारे में प्रश्न: ${CONTACT_EMAIL}।`],
+          body: [`${OPERATOR}, [पता]। ईमेल ${CONTACT_EMAIL}।`],
         },
       ],
     },
@@ -274,34 +285,35 @@ const PAGES = {
       sections: [
         {
           heading: 'Delete from the app',
-          body: [
-            'Open the Supply Marg app, go to [Profile > Settings > Delete account], and confirm. [Confirm the exact menu path with the app team before launch.]',
-          ],
+          body: ['Open the app, go to your profile, and choose Delete account. You will confirm with a one-time password sent to your registered number.'],
         },
         {
           heading: 'Request by email',
           body: [
-            `If you cannot open the app, email ${CONTACT_EMAIL}. Send the email from any address, and include the mobile number linked to your Supply Marg account in the message, along with your name and city. Use the subject line "Delete my Supply Marg account".`,
-            'We will verify the mobile number with a one-time code before we delete anything.',
+            `If you cannot open the app, email ${CONTACT_EMAIL} from the address you use with us, or write to us with the mobile number on your account and the reason for deletion (optional).`,
+            'For security, we may ask you to verify the request before we act on it.',
           ],
         },
         {
           heading: 'What gets deleted',
           body: [
-            'Your profile, mobile number, city and business details are deleted or anonymised.',
-            'Delivery and bill records linked to your account are deleted, except records we must keep for tax, accounting or legal reasons. Those records are kept only for the period the law requires.',
+            'Removed: your profile (email, address, alternate number, map location), devices and push tokens, sign-in sessions, notifications, connection requests and leads, supplier reviews you wrote, and support tickets for the role you are leaving.',
+            'Released: your mobile number is detached from the account so it can be used for a new account later.',
+            'Kept for legal and accounting reasons: payment, invoice, subscription, and delivery history, and any records other parties need to settle bills. These are kept for [retention period].',
           ],
         },
         {
           heading: 'How long it takes',
           body: [
-            'We complete deletion within [30] days of a verified request and confirm by email once it is done.',
+            'We review requests within [number] working days. Once approved, the removal runs as one batch and cannot be undone.',
+            '[Confirm before launch: whether outstanding bills must be settled before deletion.] Download your bill records before you request deletion.',
           ],
         },
         {
           heading: 'If you are a supplier',
           body: [
-            'Customers linked to your account will lose access to their delivery and bill history in Supply Marg. Export or settle any outstanding bills before you delete your account.',
+            'Deleting a supplier account also removes your business settings, payment (UPI) details, items, routes, staff assignments and reviews.',
+            'Your customers keep their delivery and bill history, and any unpaid bills must be settled before deletion. Supplier plan invoices are kept for accounting.',
           ],
         },
       ],
@@ -311,37 +323,54 @@ const PAGES = {
       sections: [
         {
           heading: 'ऐप से हटाएँ',
-          body: [
-            'सप्लाई मार्ग ऐप खोलें, [प्रोफ़ाइल > सेटिंग्स > खाता हटाएँ] पर जाएँ, और पुष्टि करें। [लॉन्च से पहले ऐप टीम से सटीक मेन्यू पथ की पुष्टि करें।]',
-          ],
+          body: ['ऐप खोलें, प्रोफ़ाइल पर जाएं और "खाता हटाएं" चुनें। पंजीकृत नंबर पर भेजे गए वन-टाइम पासवर्ड से पुष्टि करें।'],
         },
         {
           heading: 'ईमेल से अनुरोध करें',
           body: [
-            `यदि आप ऐप नहीं खोल सकते, तो ${CONTACT_EMAIL} पर ईमेल करें। ईमेल किसी भी पते से भेजें, और संदेश में अपने सप्लाई मार्ग खाते से जुड़ा मोबाइल नंबर, अपना नाम और शहर लिखें। विषय में लिखें "Delete my Supply Marg account"।`,
-            'कुछ भी हटाने से पहले हम एक बार के कोड से मोबाइल नंबर सत्यापित करेंगे।',
+            `अगर ऐप नहीं खुल रहा, तो जिस ईमेल से आप हमारे साथ हैं उससे ${CONTACT_EMAIL} पर लिखें, या अपने खाते के मोबाइल नंबर और (वैकल्पिक) कारण के साथ संदेश भेजें।`,
+            'सुरक्षा के लिए, कार्रवाई से पहले हम अनुरोध की पुष्टि मांग सकते हैं।',
           ],
         },
         {
           heading: 'क्या हटाया जाएगा',
           body: [
-            'आपकी प्रोफ़ाइल, मोबाइल नंबर, शहर और व्यवसाय का विवरण हटा या अनाम कर दिया जाएगा।',
-            'आपके खाते से जुड़े डिलीवरी और बिल रिकॉर्ड हटा दिए जाएँगे, सिवाय उन रिकॉर्ड के जो कर, लेखा या कानूनी कारणों से रखने ज़रूरी हैं। वे रिकॉर्ड केवल उतनी अवधि तक रखे जाएँगे जितनी कानून माँगता है।',
+            'हटाया जाएगा: आपकी प्रोफ़ाइल (ईमेल, पता, दूसरा नंबर, मैप स्थान), डिवाइस और पुश टोकन, साइन-इन सेशन, नोटिफ़िकेशन, कनेक्शन अनुरोध और लीड, आपकी लिखी सप्लायर समीक्षाएं, और जिस भूमिका को छोड़ रहे हैं उसके सहायता टिकट।',
+            'मुक्त किया जाएगा: आपका मोबाइल नंबर खाते से अलग कर दिया जाएगा, ताकि भविष्य में नए खाते के लिए उपलब्ध हो।',
+            'कानूनी और लेखा कारणों से रखा जाएगा: भुगतान, इनवॉइस, सब्सक्रिप्शन और डिलीवरी इतिहास, और बिल निपटाने के लिए ज़रूरी रिकॉर्ड। ये [अवधि] तक रखे जाएंगे।',
           ],
         },
         {
           heading: 'इसमें कितना समय लगता है',
-          body: ['सत्यापित अनुरोध के [30] दिनों के भीतर हम हटाने की प्रक्रिया पूरी करते हैं और पूरा होने पर ईमेल से पुष्टि करते हैं।'],
+          body: [
+            'हम [संख्या] कार्यदिवसों में अनुरोध की समीक्षा करते हैं। स्वीकृति के बाद हटाने की प्रक्रिया एक साथ होती है और इसे पूर्ववत नहीं किया जा सकता।',
+            '[पुष्टि करें: बकाया बिल चुकाने अनिवार्य हैं या नहीं।] अनुरोध से पहले अपने बिल रिकॉर्ड डाउनलोड कर लें।',
+          ],
         },
         {
           heading: 'यदि आप सप्लायर हैं',
           body: [
-            'आपके खाते से जुड़े ग्राहक सप्लाई मार्ग पर अपना डिलीवरी और बिल इतिहास खो देंगे। खाता हटाने से पहले बकाया बिल निर्यात करें या चुकता करें।',
+            'सप्लायर खाता हटाने पर आपकी व्यवसाय सेटिंग्स, भुगतान (UPI) विवरण, आइटम, रूट, स्टाफ़ असाइनमेंट और समीक्षाएं भी हट जाती हैं।',
+            'आपके ग्राहकों के पास डिलीवरी और बिल इतिहास रहेगा। [पुष्टि करें: हटाने से पहले बकाया बिल चुकाने अनिवार्य हैं या नहीं।] सप्लायर प्लान के इनवॉइस लेखा के लिए रखे जाएंगे।',
           ],
         },
       ],
     },
   },
+}
+
+const LANG_STORAGE_KEY = 'sm-lang'
+
+// ?lang= wins, then the language saved on the landing page, then the device language.
+function resolveLanguage() {
+  const param = new URLSearchParams(window.location.search).get('lang')
+  if (param === 'en' || param === 'hi') return param
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY)
+    if (saved === 'en' || saved === 'hi') return saved
+  } catch { /* storage unavailable */ }
+  const preferred = (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase()
+  return preferred.startsWith('hi') ? 'hi' : 'en'
 }
 
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
@@ -350,10 +379,10 @@ export function LegalPage({ path }) {
   const pages = PAGES[path]
   if (!pages) return null
 
-  const params = new URLSearchParams(window.location.search)
-  const lang = params.get('lang') === 'hi' ? 'hi' : 'en'
+  const lang = resolveLanguage()
   const page = pages[lang]
   const otherLang = lang === 'en' ? 'hi' : 'en'
+  const t = UI[lang]
 
   return (
     <div lang={lang} className="min-h-screen bg-background text-foreground">
@@ -364,7 +393,7 @@ export function LegalPage({ path }) {
             className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            <span>{lang === 'hi' ? 'सप्लाई मार्ग पर वापस' : 'Back to Supply Marg'}</span>
+            <span>{t.back}</span>
           </a>
 
           <a
@@ -372,12 +401,12 @@ export function LegalPage({ path }) {
             hrefLang={otherLang}
             lang={otherLang}
             className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label={lang === 'hi' ? 'Switch to English' : 'हिन्दी में देखें'}
+            aria-label={t.switchLabel}
           >
-            {lang === 'hi' ? 'English' : 'हिन्दी'}
+            {t.switchTo}
           </a>
         </div>
-        <nav aria-label={LANG_LABEL[lang]} className="page-container flex flex-wrap gap-x-5 gap-y-2 pb-3 text-sm font-medium text-muted-foreground">
+        <nav aria-label={t.nav} className="page-container flex flex-wrap gap-x-5 gap-y-2 pb-3 text-sm font-medium text-muted-foreground">
           {LEGAL_PAGE_PATHS.map((p) => (
             <a
               key={p}
