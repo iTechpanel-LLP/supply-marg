@@ -123,10 +123,11 @@ const CONTRAST_PAIRS = [
   },
   {
     label: 'White on Orange',
-    ratio: '3.7:1',
-    grade: 'AA Large',
-    boxClass: 'bg-[#E9570D] text-white',
+    ratio: '4.9:1',
+    grade: 'AA',
+    boxClass: 'bg-[#C44708] text-white',
     sample: 'Track Order',
+    sampleClass: 'text-xl',
   },
   {
     label: 'Orange Dark on Soft',
@@ -210,7 +211,7 @@ const TYPE_SCALE = [
     spec: 'JetBrains Mono · 13px · 500',
     className:
       'font-mono text-xs sm:text-sm font-medium bg-muted px-2.5 py-1.5 rounded-md inline-block max-w-full break-all sm:break-normal',
-    sample: '--primary: #04295A; --accent: #E9570D;',
+    sample: '--primary: #04295A; --accent: #C44708;',
   },
 ]
 
@@ -232,10 +233,15 @@ const NAV_SECTIONS = [
 function ColorSwatchCard({ color }) {
   const [copied, setCopied] = useState(false)
 
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(color.hex)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1400)
+  const handleCopy = async () => {
+    if (!navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(color.hex)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1400)
+    } catch {
+      // Keep the swatch in its uncopied state.
+    }
   }
 
   return (
@@ -440,7 +446,7 @@ export default function App() {
                     key={pair.label}
                     className={`flex flex-col justify-between gap-2 rounded-lg p-3 ${pair.boxClass}`}
                   >
-                    <p className="font-display text-sm font-bold leading-tight">
+                    <p className={`font-display font-bold leading-tight ${pair.sampleClass ?? 'text-sm'}`}>
                       {pair.sample}
                     </p>
                     <div className="flex items-center justify-between gap-1 text-[10px] font-medium opacity-90">

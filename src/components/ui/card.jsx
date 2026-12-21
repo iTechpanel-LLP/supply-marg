@@ -24,9 +24,9 @@ function CardHeader({ className, ...props }) {
   )
 }
 
-function CardTitle({ className, ...props }) {
+function CardTitle({ className, as: Comp = 'h3', ...props }) {
   return (
-    <div
+    <Comp
       data-slot="card-title"
       className={cn('font-display text-lg leading-none font-bold tracking-tight', className)}
       {...props}

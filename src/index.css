@@ -75,7 +75,7 @@
   --muted: #f4f6fa;
   --muted-foreground: #4c5f7a;
 
-  --accent: #e9570d;
+  --accent: #c44708;
   --accent-foreground: #ffffff;
 
   --destructive: #c82e1d;
@@ -104,7 +104,7 @@
   --popover: #0b1e38;
   --popover-foreground: #f4f7fb;
 
-  --primary: #e9570d;
+  --primary: #c44708;
   --primary-foreground: #ffffff;
 
   --secondary: #122a4b;
@@ -136,7 +136,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -152,5 +151,11 @@
   h5,
   h6 {
     @apply font-display tracking-tight;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
