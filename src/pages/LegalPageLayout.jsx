@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Globe,
   Home,
   Mail,
@@ -93,21 +91,32 @@ export function LegalPageLayout({
   const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
   const [canScrollLeft, setCanScrollLeft] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState({ width: 100, left: 0 })
   const sliderRef = useRef(null)
   const pillRefs = useRef({})
+  const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 })
 
   useEffect(() => {
     document.title = `${pageCopy.title} — Supply Marg`
   }, [pageCopy.title])
 
-  // Track horizontal scroll overflow to show/hide slider arrow buttons and edge fades.
+  // Track horizontal scroll position for soft edge fades & subtle slider track.
   useEffect(() => {
     const el = sliderRef.current
     if (!el) return undefined
 
     const updateScrollState = () => {
+      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
       setCanScrollLeft(el.scrollLeft > 4)
-      setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+      setCanScrollRight(el.scrollLeft < maxScroll - 4)
+
+      if (el.scrollWidth > 0 && maxScroll > 0) {
+        const widthPct = Math.max(20, (el.clientWidth / el.scrollWidth) * 100)
+        const leftPct = (el.scrollLeft / maxScroll) * (100 - widthPct)
+        setScrollProgress({ width: widthPct, left: leftPct })
+      } else {
+        setScrollProgress({ width: 100, left: 0 })
+      }
     }
 
     updateScrollState()
@@ -153,10 +162,21 @@ export function LegalPageLayout({
     container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
   }, [activeId])
 
-  const scrollSlider = (direction) => {
+  const handlePointerDown = (e) => {
     const el = sliderRef.current
-    if (!el) return
-    el.scrollBy({ left: direction * 260, behavior: 'smooth' })
+    if (!el || e.pointerType === 'touch') return
+    dragState.current = { active: true, startX: e.clientX, scrollLeft: el.scrollLeft }
+  }
+
+  const handlePointerMove = (e) => {
+    const el = sliderRef.current
+    if (!el || !dragState.current.active) return
+    const delta = e.clientX - dragState.current.startX
+    el.scrollLeft = dragState.current.scrollLeft - delta
+  }
+
+  const handlePointerUp = () => {
+    dragState.current.active = false
   }
 
   return (
@@ -337,72 +357,80 @@ export function LegalPageLayout({
       {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
-          {/* Creative Section Slider with Active Highlight, Fade Edges & Arrow Controls */}
-          <div className="relative rounded-2xl border border-border bg-card p-1.5 shadow-brand">
-            {/* Left fade + arrow button */}
-            {canScrollLeft && (
-              <div className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 z-10 flex items-center bg-gradient-to-r from-card via-card/90 to-transparent pr-5">
-                <button
-                  type="button"
-                  onClick={() => scrollSlider(-1)}
-                  aria-label="Scroll sections left"
-                  className="pointer-events-auto inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground shadow-brand transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <ChevronLeft className="size-4" aria-hidden="true" />
-                </button>
-              </div>
-            )}
+          {/* Buttonless Draggable Section Slider with Fade Edges & Subtle Scroll Track */}
+          <div className="rounded-2xl border border-border bg-card p-1.5 shadow-brand">
+            <div className="relative">
+              {/* Soft left edge fade */}
+              {canScrollLeft && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-10 bg-gradient-to-r from-card to-transparent"
+                />
+              )}
 
-            <nav
-              ref={sliderRef}
-              aria-label={ui.jumpAria}
-              className="flex gap-1.5 overflow-x-auto scroll-smooth px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {pageCopy.sections.map((sec) => {
-                const isActive = activeId === sec.id
-                return (
-                  <a
-                    key={sec.id}
-                    ref={(node) => {
-                      pillRefs.current[sec.id] = node
-                    }}
-                    href={`#${sec.id}`}
-                    onClick={() => setActiveId(sec.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={cn(
-                      'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',
-                      isActive
-                        ? 'bg-primary text-primary-foreground shadow-brand'
-                        : 'text-foreground/80 hover:bg-secondary hover:text-foreground',
-                    )}
-                  >
-                    <span
+              <nav
+                ref={sliderRef}
+                aria-label={ui.jumpAria}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerLeave={handlePointerUp}
+                className="flex cursor-grab gap-1.5 overflow-x-auto scroll-smooth px-1 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {pageCopy.sections.map((sec) => {
+                  const isActive = activeId === sec.id
+                  return (
+                    <a
+                      key={sec.id}
+                      ref={(node) => {
+                        pillRefs.current[sec.id] = node
+                      }}
+                      href={`#${sec.id}`}
+                      draggable={false}
+                      onClick={() => setActiveId(sec.id)}
+                      aria-current={isActive ? 'location' : undefined}
                       className={cn(
-                        'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 font-mono text-[11px] font-bold',
+                        'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',
                         isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light',
+                          ? 'bg-primary text-primary-foreground shadow-brand'
+                          : 'text-foreground/80 hover:bg-secondary hover:text-foreground',
                       )}
                     >
-                      {sec.num}
-                    </span>
-                    <span>{sec.heading}</span>
-                  </a>
-                )
-              })}
-            </nav>
+                      <span
+                        className={cn(
+                          'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 font-mono text-[11px] font-bold',
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light',
+                        )}
+                      >
+                        {sec.num}
+                      </span>
+                      <span>{sec.heading}</span>
+                    </a>
+                  )
+                })}
+              </nav>
 
-            {/* Right fade + arrow button */}
-            {canScrollRight && (
-              <div className="pointer-events-none absolute top-1.5 right-1.5 bottom-1.5 z-10 flex items-center justify-end bg-gradient-to-l from-card via-card/90 to-transparent pl-5">
-                <button
-                  type="button"
-                  onClick={() => scrollSlider(1)}
-                  aria-label="Scroll sections right"
-                  className="pointer-events-auto inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground shadow-brand transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <ChevronRight className="size-4" aria-hidden="true" />
-                </button>
+              {/* Soft right edge fade signals more items to slide */}
+              {canScrollRight && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-12 bg-gradient-to-l from-card via-card/85 to-transparent"
+                />
+              )}
+            </div>
+
+            {/* Subtle sliding progress track */}
+            {scrollProgress.width < 100 && (
+              <div className="mx-3 mt-1.5 mb-0.5 h-1 overflow-hidden rounded-full bg-border/60" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-brand-orange-dark transition-[left,width] duration-150 ease-out"
+                  style={{
+                    width: `${scrollProgress.width}%`,
+                    marginLeft: `${scrollProgress.left}%`,
+                  }}
+                />
               </div>
             )}
           </div>
