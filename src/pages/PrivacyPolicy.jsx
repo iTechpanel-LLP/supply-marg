@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import {
   CheckCircle2,
+  CreditCard,
   Globe,
   Home,
   Mail,
   Moon,
+  ShieldCheck,
   Sun,
   Trash2,
 } from 'lucide-react'
@@ -25,10 +27,14 @@ const LEGAL_NAV_LABELS = {
   '/account-deletion': { en: 'Account deletion', hi: 'खाता हटाएँ' },
 }
 
+const TRUST_ICONS = [ShieldCheck, CreditCard, Trash2]
+
 const POLICY_COPY = {
   en: {
+    homeBtn: 'Home',
     homeLabel: 'Go to home page',
     navAria: 'Legal pages',
+    jumpAria: 'Jump to section',
     switchTo: 'हिन्दी',
     switchLabel: 'Switch to Hindi',
     lightLabel: 'Switch to light mode',
@@ -36,17 +42,19 @@ const POLICY_COPY = {
     eyebrow: 'Privacy & Data Protection',
     title: 'Privacy Policy',
     subtitle:
-      'How Supply Marg collects, uses, and protects your information when you use our app and website.',
+      'Clear, honest details on what Supply Marg collects, how we use and protect it, and the control you have over your account.',
     updated: 'Last updated: [add date before launch]',
+    trustPills: ['We never sell data', 'Direct UPI payments', 'Delete account anytime'],
     draftBadge: 'Draft',
     draftNote:
-      'Pending legal review. Items in [square brackets] must be completed before publishing.',
-    contactHeading: 'Questions or privacy requests?',
-    contactBody: `Write to ${CONTACT_EMAIL} or visit our account deletion page.`,
+      'Pending legal review. Complete items in [square brackets] before publishing.',
+    ctaHeading: 'Questions about your privacy?',
+    ctaBody: `Email our team at ${CONTACT_EMAIL}, go back to the home page, or manage account deletion.`,
     emailBtn: 'Email us',
     deleteBtn: 'Account deletion',
     sections: [
       {
+        id: 'who-we-are',
         num: '01',
         heading: 'Who we are',
         body: [
@@ -55,6 +63,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'what-we-collect',
         num: '02',
         heading: 'What we collect',
         items: [
@@ -67,14 +76,16 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'how-we-use-it',
         num: '03',
         heading: 'How we use it',
         body: [
           'We use your information to sign you in, run daily delivery records, calculate monthly bills, record payments, send in-app and push notifications, answer support tickets, and protect accounts from misuse.',
-          'We do not sell personal data or use it for advertising.',
         ],
+        callout: 'We do not sell personal data or use it for third-party advertising.',
       },
       {
+        id: 'who-sees-your-data',
         num: '04',
         heading: 'Who sees your data',
         items: [
@@ -84,6 +95,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'retention',
         num: '05',
         heading: 'How long we keep it',
         items: [
@@ -93,6 +105,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'your-rights',
         num: '06',
         heading: 'Your rights',
         items: [
@@ -102,6 +115,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'children',
         num: '07',
         heading: 'Children',
         body: [
@@ -109,6 +123,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'security',
         num: '08',
         heading: 'Security',
         body: [
@@ -117,6 +132,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'changes',
         num: '09',
         heading: 'Changes to this policy',
         body: [
@@ -126,8 +142,10 @@ const POLICY_COPY = {
     ],
   },
   hi: {
+    homeBtn: 'होम',
     homeLabel: 'होम पेज पर जाएँ',
     navAria: 'कानूनी पृष्ठ',
+    jumpAria: 'अनुभाग पर जाएँ',
     switchTo: 'English',
     switchLabel: 'Switch to English',
     lightLabel: 'लाइट मोड चालू करें',
@@ -135,17 +153,19 @@ const POLICY_COPY = {
     eyebrow: 'गोपनीयता और डेटा सुरक्षा',
     title: 'गोपनीयता नीति',
     subtitle:
-      'जब आप सप्लाई मार्ग ऐप और वेबसाइट का उपयोग करते हैं, तो हम आपकी जानकारी कैसे लेते, उपयोग करते और सुरक्षित रखते हैं।',
+      'सप्लाई मार्ग कौन-सी जानकारी लेता है, उसका उपयोग और सुरक्षा कैसे करता है, और आपके खाते पर आपके अधिकार क्या हैं।',
     updated: 'अंतिम अपडेट: [लॉन्च से पहले तारीख जोड़ें]',
+    trustPills: ['डेटा कभी नहीं बेचते', 'सीधा UPI भुगतान', 'कभी भी खाता हटाएँ'],
     draftBadge: 'ड्राफ्ट',
     draftNote:
       'यह ड्राफ्ट कानूनी समीक्षा के अधीन है। प्रकाशित करने से पहले [कोष्ठक] वाले विवरण भरें।',
-    contactHeading: 'गोपनीयता से जुड़ा कोई सवाल?',
-    contactBody: `${CONTACT_EMAIL} पर ईमेल करें या खाता हटाएँ पृष्ठ देखें।`,
+    ctaHeading: 'गोपनीयता से जुड़ा कोई सवाल?',
+    ctaBody: `${CONTACT_EMAIL} पर ईमेल करें, होम पेज पर वापस जाएँ या खाता हटाएँ पृष्ठ देखें।`,
     emailBtn: 'ईमेल करें',
     deleteBtn: 'खाता हटाएँ',
     sections: [
       {
+        id: 'who-we-are',
         num: '01',
         heading: 'हम कौन हैं',
         body: [
@@ -154,6 +174,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'what-we-collect',
         num: '02',
         heading: 'हम कौन-सी जानकारी लेते हैं',
         items: [
@@ -166,14 +187,16 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'how-we-use-it',
         num: '03',
         heading: 'हम जानकारी का उपयोग कैसे करते हैं',
         body: [
           'साइन-इन करने, दैनिक डिलीवरी रिकॉर्ड रखने, मासिक बिल बनाने, भुगतान दर्ज करने, ऐप और पुश नोटिफ़िकेशन भेजने, सहायता टिकटों का जवाब देने और खातों को दुरुपयोग से बचाने के लिए।',
-          'हम व्यक्तिगत डेटा नहीं बेचते और विज्ञापन के लिए उपयोग नहीं करते।',
         ],
+        callout: 'हम व्यक्तिगत डेटा नहीं बेचते और विज्ञापन के लिए उपयोग नहीं करते।',
       },
       {
+        id: 'who-sees-your-data',
         num: '04',
         heading: 'आपका डेटा कौन देखता है',
         items: [
@@ -183,6 +206,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'retention',
         num: '05',
         heading: 'हम डेटा कितने समय तक रखते हैं',
         items: [
@@ -192,6 +216,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'your-rights',
         num: '06',
         heading: 'आपके अधिकार',
         items: [
@@ -201,6 +226,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'children',
         num: '07',
         heading: 'बच्चे',
         body: [
@@ -208,6 +234,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'security',
         num: '08',
         heading: 'सुरक्षा',
         body: [
@@ -216,6 +243,7 @@ const POLICY_COPY = {
         ],
       },
       {
+        id: 'changes',
         num: '09',
         heading: 'इस नीति में बदलाव',
         body: [
@@ -255,7 +283,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
 
   return (
     <div lang={lang} className="min-h-screen bg-background text-foreground">
-      {/* Simple, modern single-row header matching the home page */}
+      {/* Clean Sticky Header matching the home page */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px] lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           {/* Logo */}
@@ -275,7 +303,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
             </a>
           </div>
 
-          {/* Center Legal Nav (desktop) */}
+          {/* Center Legal Navigation (desktop) */}
           <nav
             aria-label={copy.navAria}
             className="hidden items-center justify-center gap-1 lg:flex"
@@ -300,16 +328,17 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
             })}
           </nav>
 
-          {/* Right Controls: Home icon + Language + Theme */}
+          {/* Right Controls: Home Button + Language + Theme */}
           <div className="flex items-center justify-end gap-2">
             <Button
               asChild
               variant="outline"
-              size="icon"
-              className="size-10 sm:size-9"
+              size="sm"
+              className="h-10 gap-1.5 px-3 font-semibold sm:h-9"
             >
-              <a href={homeHref} aria-label={copy.homeLabel} title={copy.homeLabel}>
-                <Home className="size-4 text-foreground" aria-hidden="true" />
+              <a href={homeHref} aria-label={copy.homeLabel}>
+                <Home className="size-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{copy.homeBtn}</span>
               </a>
             </Button>
 
@@ -343,7 +372,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
           </div>
         </div>
 
-        {/* Legal Nav (mobile) */}
+        {/* Legal Navigation (mobile) */}
         <nav
           aria-label={copy.navAria}
           className="page-container flex gap-1.5 overflow-x-auto border-t border-border/60 py-2 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -369,37 +398,108 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
         </nav>
       </header>
 
-      {/* Main Content */}
-      <main id="main-content" tabIndex={-1} className="page-container py-12 outline-none sm:py-16">
-        <div className="mx-auto max-w-4xl space-y-8">
-          {/* Clean Hero Header */}
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-orange-soft px-3 py-1 text-xs font-semibold text-brand-navy dark:bg-secondary dark:text-foreground">
-              <span className="size-1.5 rounded-full bg-brand-orange" aria-hidden="true" />
+      {/* Immersive Hero Band (matches home page aesthetic) */}
+      <section className="relative overflow-hidden border-b border-border bg-muted/35 py-12 sm:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+          style={{
+            backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-brand-orange-soft/80 blur-3xl dark:bg-brand-orange/10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-0 size-72 rounded-full bg-brand-navy-soft blur-3xl dark:bg-brand-navy-light/15"
+        />
+
+        <div className="page-container relative">
+          <div className="mx-auto max-w-4xl space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-orange-soft px-3.5 py-1 text-xs font-semibold text-brand-navy shadow-brand dark:bg-secondary dark:text-foreground">
+              <span className="size-2 rounded-full bg-brand-orange" aria-hidden="true" />
               <span>{copy.eyebrow}</span>
             </div>
 
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              {copy.title}
-            </h1>
+            <div className="space-y-3">
+              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                {copy.title}
+              </h1>
+              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {copy.subtitle}
+              </p>
+            </div>
 
-            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-              {copy.subtitle}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground sm:text-sm">
+            {/* Metadata + Trust Pills */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
               <span>{renderText(copy.updated)}</span>
               <span aria-hidden="true">·</span>
               <span>{OPERATOR}</span>
+              <span aria-hidden="true">·</span>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-semibold text-brand-orange-dark underline-offset-4 hover:underline dark:text-brand-orange-light"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {copy.trustPills.map((label, idx) => {
+                const Icon = TRUST_ICONS[idx] ?? ShieldCheck
+                return (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-xs font-semibold text-foreground shadow-brand"
+                  >
+                    <Icon
+                      className="size-3.5 text-brand-orange-dark dark:text-brand-orange-light"
+                      aria-hidden="true"
+                    />
+                    <span>{label}</span>
+                  </span>
+                )
+              })}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Single Clean, Airy Policy Card */}
+      {/* Main Content */}
+      <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
+        <div className="mx-auto max-w-4xl space-y-6">
+          {/* Simple Quick Jump Pills */}
+          <nav
+            aria-label={copy.jumpAria}
+            className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {copy.sections.map((sec) => (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand-navy/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="font-mono text-[11px] text-brand-orange-dark dark:text-brand-orange-light">
+                  {sec.num}
+                </span>
+                <span>{sec.heading}</span>
+              </a>
+            ))}
+          </nav>
+
+          {/* Single Clean, Editorial Policy Card */}
           <Card className="divide-y divide-border overflow-hidden border-border bg-card shadow-brand">
             {copy.sections.map((section) => (
-              <section key={section.num} className="space-y-3 p-6 sm:p-8">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs font-semibold text-brand-orange-dark dark:text-brand-orange-light">
+              <section
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-24 space-y-3.5 p-6 transition-colors hover:bg-muted/20 sm:p-8"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-brand-orange-soft px-1.5 font-mono text-xs font-bold text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
                     {section.num}
                   </span>
                   <h2 className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
@@ -407,7 +507,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                   </h2>
                 </div>
 
-                <div className="space-y-3 sm:pl-7">
+                <div className="space-y-3 sm:pl-10">
                   {section.body?.map((paragraph) => (
                     <p
                       key={paragraph}
@@ -433,38 +533,68 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                       ))}
                     </ul>
                   )}
+
+                  {section.callout && (
+                    <div className="mt-2 flex items-center gap-2.5 rounded-lg border border-border bg-brand-orange-soft px-4 py-3 text-sm font-semibold text-brand-navy dark:bg-secondary dark:text-foreground">
+                      <ShieldCheck
+                        className="size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
+                        aria-hidden="true"
+                      />
+                      <span>{section.callout}</span>
+                    </div>
+                  )}
                 </div>
               </section>
             ))}
           </Card>
 
-          {/* Compact Contact Row */}
-          <div className="flex flex-col gap-4 rounded-xl border border-border bg-muted/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div className="space-y-1">
-              <p className="font-display text-base font-bold text-foreground">
-                {copy.contactHeading}
-              </p>
-              <p className="text-sm text-muted-foreground">{copy.contactBody}</p>
+          {/* Polished Brand Action Card (matches DownloadSection style) */}
+          <Card className="overflow-hidden border-border bg-brand-navy p-6 text-white shadow-brand dark:bg-secondary dark:text-foreground sm:p-8">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-lg space-y-2">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-1 w-8 rounded-full bg-white/80 dark:bg-foreground/60" />
+                  <span className="h-1 w-3 rounded-full bg-brand-orange" />
+                </div>
+                <h2 className="font-display text-xl font-bold">{copy.ctaHeading}</h2>
+                <p className="text-sm leading-relaxed text-white/80 dark:text-muted-foreground">
+                  {copy.ctaBody}
+                </p>
+              </div>
+
+              <div className="flex shrink-0 flex-wrap gap-2.5">
+                <Button
+                  asChild
+                  className="bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90"
+                >
+                  <a href={homeHref}>
+                    <Home className="size-4" aria-hidden="true" />
+                    <span>{copy.homeBtn}</span>
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-white/25 bg-transparent text-white hover:bg-white/10 dark:border-border dark:text-foreground dark:hover:bg-background"
+                >
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    <Mail className="size-4" aria-hidden="true" />
+                    <span>{copy.emailBtn}</span>
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-white/25 bg-transparent text-white hover:bg-white/10 dark:border-border dark:text-foreground dark:hover:bg-background"
+                >
+                  <a href={getPageHref('/account-deletion')}>
+                    <Trash2 className="size-4" aria-hidden="true" />
+                    <span>{copy.deleteBtn}</span>
+                  </a>
+                </Button>
+              </div>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-2">
-              <Button
-                asChild
-                size="sm"
-                className="min-h-10 bg-brand-orange-dark px-4 text-white hover:bg-brand-orange-dark/90 sm:min-h-9"
-              >
-                <a href={`mailto:${CONTACT_EMAIL}`}>
-                  <Mail className="size-4" aria-hidden="true" />
-                  <span>{copy.emailBtn}</span>
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="sm" className="min-h-10 px-4 sm:min-h-9">
-                <a href={getPageHref('/account-deletion')}>
-                  <Trash2 className="size-4" aria-hidden="true" />
-                  <span>{copy.deleteBtn}</span>
-                </a>
-              </Button>
-            </div>
-          </div>
+          </Card>
 
           {/* Subtle Draft Note */}
           <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
