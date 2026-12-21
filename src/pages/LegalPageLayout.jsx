@@ -89,8 +89,6 @@ export function LegalPageLayout({
   const getPageHref = (p) => `${p}?lang=${lang}`
 
   const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(false)
   const [scrollProgress, setScrollProgress] = useState({ width: 100, left: 0 })
   const sliderRef = useRef(null)
   const pillRefs = useRef({})
@@ -100,18 +98,16 @@ export function LegalPageLayout({
     document.title = `${pageCopy.title} — Supply Marg`
   }, [pageCopy.title])
 
-  // Track horizontal scroll position for soft edge fades & subtle slider track.
+  // Track horizontal scroll position for the clean sliding track beneath the pills.
   useEffect(() => {
     const el = sliderRef.current
     if (!el) return undefined
 
     const updateScrollState = () => {
       const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
-      setCanScrollLeft(el.scrollLeft > 4)
-      setCanScrollRight(el.scrollLeft < maxScroll - 4)
 
       if (el.scrollWidth > 0 && maxScroll > 0) {
-        const widthPct = Math.max(20, (el.clientWidth / el.scrollWidth) * 100)
+        const widthPct = Math.max(18, (el.clientWidth / el.scrollWidth) * 100)
         const leftPct = (el.scrollLeft / maxScroll) * (100 - widthPct)
         setScrollProgress({ width: widthPct, left: leftPct })
       } else {
@@ -357,75 +353,60 @@ export function LegalPageLayout({
       {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
-          {/* Buttonless Draggable Section Slider with Fade Edges & Subtle Scroll Track */}
-          <div className="rounded-2xl border border-border bg-card p-1.5 shadow-brand">
-            <div className="relative">
-              {/* Soft left edge fade */}
-              {canScrollLeft && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-10 bg-gradient-to-r from-card to-transparent"
-                />
-              )}
-
-              <nav
-                ref={sliderRef}
-                aria-label={ui.jumpAria}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerLeave={handlePointerUp}
-                className="flex cursor-grab gap-1.5 overflow-x-auto scroll-smooth px-1 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {pageCopy.sections.map((sec) => {
-                  const isActive = activeId === sec.id
-                  return (
-                    <a
-                      key={sec.id}
-                      ref={(node) => {
-                        pillRefs.current[sec.id] = node
-                      }}
-                      href={`#${sec.id}`}
-                      draggable={false}
-                      onClick={() => setActiveId(sec.id)}
-                      aria-current={isActive ? 'location' : undefined}
+          {/* Crisp, Blur-Free Draggable Section Slider with Snap & Sliding Track */}
+          <div className="rounded-2xl border border-border bg-card p-2 shadow-brand">
+            <nav
+              ref={sliderRef}
+              aria-label={ui.jumpAria}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+              className="flex cursor-grab snap-x snap-proximity gap-2 overflow-x-auto scroll-smooth px-0.5 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {pageCopy.sections.map((sec) => {
+                const isActive = activeId === sec.id
+                return (
+                  <a
+                    key={sec.id}
+                    ref={(node) => {
+                      pillRefs.current[sec.id] = node
+                    }}
+                    href={`#${sec.id}`}
+                    draggable={false}
+                    onClick={() => setActiveId(sec.id)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={cn(
+                      'inline-flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',
+                      isActive
+                        ? 'border-primary bg-primary text-primary-foreground shadow-brand'
+                        : 'border-border/60 bg-muted/50 text-foreground hover:border-border hover:bg-secondary',
+                    )}
+                  >
+                    <span
                       className={cn(
-                        'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',
+                        'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 font-mono text-[11px] font-bold',
                         isActive
-                          ? 'bg-primary text-primary-foreground shadow-brand'
-                          : 'text-foreground/80 hover:bg-secondary hover:text-foreground',
+                          ? 'bg-white/20 text-white'
+                          : 'bg-brand-orange-soft text-brand-navy dark:bg-background dark:text-brand-orange-light',
                       )}
                     >
-                      <span
-                        className={cn(
-                          'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 font-mono text-[11px] font-bold',
-                          isActive
-                            ? 'bg-white/20 text-white'
-                            : 'bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light',
-                        )}
-                      >
-                        {sec.num}
-                      </span>
-                      <span>{sec.heading}</span>
-                    </a>
-                  )
-                })}
-              </nav>
+                      {sec.num}
+                    </span>
+                    <span>{sec.heading}</span>
+                  </a>
+                )
+              })}
+            </nav>
 
-              {/* Soft right edge fade signals more items to slide */}
-              {canScrollRight && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-12 bg-gradient-to-l from-card via-card/85 to-transparent"
-                />
-              )}
-            </div>
-
-            {/* Subtle sliding progress track */}
+            {/* Clean sliding progress track */}
             {scrollProgress.width < 100 && (
-              <div className="mx-3 mt-1.5 mb-0.5 h-1 overflow-hidden rounded-full bg-border/60" aria-hidden="true">
+              <div
+                className="mx-2 mt-2 mb-0.5 h-1.5 overflow-hidden rounded-full bg-muted"
+                aria-hidden="true"
+              >
                 <div
-                  className="h-full rounded-full bg-brand-orange-dark transition-[left,width] duration-150 ease-out"
+                  className="h-full rounded-full bg-brand-orange-dark transition-[margin-left,width] duration-150 ease-out"
                   style={{
                     width: `${scrollProgress.width}%`,
                     marginLeft: `${scrollProgress.left}%`,
