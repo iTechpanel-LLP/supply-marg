@@ -89,7 +89,6 @@ export function LegalPageLayout({
   const getPageHref = (p) => `${p}?lang=${lang}`
 
   const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
-  const [scrollProgress, setScrollProgress] = useState({ width: 100, left: 0 })
   const sliderRef = useRef(null)
   const pillRefs = useRef({})
   const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 })
@@ -97,32 +96,6 @@ export function LegalPageLayout({
   useEffect(() => {
     document.title = `${pageCopy.title} — Supply Marg`
   }, [pageCopy.title])
-
-  // Track horizontal scroll position for the clean sliding track beneath the pills.
-  useEffect(() => {
-    const el = sliderRef.current
-    if (!el) return undefined
-
-    const updateScrollState = () => {
-      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
-
-      if (el.scrollWidth > 0 && maxScroll > 0) {
-        const widthPct = Math.max(18, (el.clientWidth / el.scrollWidth) * 100)
-        const leftPct = (el.scrollLeft / maxScroll) * (100 - widthPct)
-        setScrollProgress({ width: widthPct, left: leftPct })
-      } else {
-        setScrollProgress({ width: 100, left: 0 })
-      }
-    }
-
-    updateScrollState()
-    el.addEventListener('scroll', updateScrollState, { passive: true })
-    window.addEventListener('resize', updateScrollState)
-    return () => {
-      el.removeEventListener('scroll', updateScrollState)
-      window.removeEventListener('resize', updateScrollState)
-    }
-  }, [pageCopy.sections])
 
   // Scroll-spy for the active section pill.
   useEffect(() => {
@@ -398,22 +371,6 @@ export function LegalPageLayout({
                 )
               })}
             </nav>
-
-            {/* Clean sliding progress track */}
-            {scrollProgress.width < 100 && (
-              <div
-                className="mx-2 mt-2 mb-0.5 h-1.5 overflow-hidden rounded-full bg-muted"
-                aria-hidden="true"
-              >
-                <div
-                  className="h-full rounded-full bg-brand-orange-dark transition-[margin-left,width] duration-150 ease-out"
-                  style={{
-                    width: `${scrollProgress.width}%`,
-                    marginLeft: `${scrollProgress.left}%`,
-                  }}
-                />
-              </div>
-            )}
           </div>
 
           {/* Single Clean, Editorial Card */}
