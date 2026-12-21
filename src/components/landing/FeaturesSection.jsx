@@ -1,101 +1,62 @@
-import { useState } from 'react'
-import {
-  BarChart3,
-  Bell,
-  Building2,
-  CalendarCheck2,
-  ClipboardList,
-  CreditCard,
-  FileText,
-  LifeBuoy,
-  MapPin,
-  MessageSquareHeart,
-  Package,
-  PlayCircle,
-  ReceiptIndianRupee,
-  RefreshCcw,
-  Route,
-  Search,
-  UserPlus,
-  Users,
-} from 'lucide-react'
+import { useRef, useState } from 'react'
+import { CheckCircle2, ClipboardList, MapPin, Receipt, Route, Users, Wallet, Bell } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
-const TAB_ICONS = {
-  suppliers: [Users, UserPlus, Package, CalendarCheck2, Route, ReceiptIndianRupee],
-  customers: [Search, ClipboardList, FileText, CreditCard, RefreshCcw, Bell],
-  staff: [Route, CalendarCheck2, MapPin, PlayCircle, ClipboardList],
-}
-
-const MORE_SUPPLIER_ICONS = [Users, BarChart3, MessageSquareHeart, Building2, LifeBuoy]
+const CARD_ICONS = [ClipboardList, Users, Receipt, Wallet, Route, Bell, MapPin, CheckCircle2]
 
 export function FeaturesSection({ copy }) {
   const { features } = copy
-  const [activeTab, setActiveTab] = useState('suppliers')
+  const tabs = features.tabs
+  const [activeId, setActiveId] = useState(tabs[0].id)
+  const tabRefs = useRef({})
+  const cards = features.cards[activeId] ?? []
 
-  const currentCards = features.cards[activeTab] ?? features.cards.suppliers
-  const currentIcons = TAB_ICONS[activeTab] ?? TAB_ICONS.suppliers
+  const focusTab = (index) => {
+    const next = tabs[(index + tabs.length) % tabs.length]
+    setActiveId(next.id)
+    tabRefs.current[next.id]?.focus()
+  }
+
+  const onTabKeyDown = (event, index) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      focusTab(index + 1)
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      focusTab(index - 1)
+    }
+  }
 
   return (
-    <section
-      id="features"
-      aria-labelledby="features-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-16 sm:py-20"
-    >
-      {/* Anchor alias so #suppliers link scrolls straight to the supplier features */}
-      <span id="suppliers" className="scroll-mt-24" aria-hidden="true" />
-
-      <div className="page-container space-y-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <h2
-              id="features-heading"
-              className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
-            >
+    <section id="features" aria-labelledby="features-heading" className="scroll-mt-24 border-b border-border bg-muted/50 py-16 sm:py-20">
+      <div className="page-container space-y-10">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-2xl space-y-3">
+            <h2 id="features-heading" className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl lg:text-4xl">
               {features.heading}
             </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {features.subtitle}
-            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{features.subtitle}</p>
           </div>
 
-          {/* Accessible Tab List */}
-          <div
-            role="tablist"
-            aria-label={features.heading}
-            onKeyDown={(event) => {
-              const ids = features.tabs.map((t) => t.id)
-              const index = ids.indexOf(activeTab)
-              let next = null
-              if (event.key === 'ArrowRight') next = ids[(index + 1) % ids.length]
-              if (event.key === 'ArrowLeft') next = ids[(index - 1 + ids.length) % ids.length]
-              if (event.key === 'Home') next = ids[0]
-              if (event.key === 'End') next = ids[ids.length - 1]
-              if (!next) return
-              event.preventDefault()
-              setActiveTab(next)
-              document.getElementById(`tab-${next}`)?.focus()
-            }}
-            className="inline-flex w-full overflow-x-auto rounded-lg border border-border bg-muted p-1 sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {features.tabs.map((tab) => {
-              const selected = activeTab === tab.id
+          <div role="tablist" aria-label={features.heading} className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
+            {tabs.map((tab, index) => {
+              const selected = tab.id === activeId
               return (
                 <button
                   key={tab.id}
+                  ref={(el) => (tabRefs.current[tab.id] = el)}
                   id={`tab-${tab.id}`}
-                  role="tab"
                   type="button"
+                  role="tab"
                   aria-selected={selected}
-                  aria-controls={selected ? `panel-${tab.id}` : undefined}
+                  aria-controls={`panel-${tab.id}`}
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => setActiveId(tab.id)}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
                   className={cn(
-                    'min-h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
-                    selected
-                      ? 'bg-primary text-primary-foreground shadow-brand'
-                      : 'text-muted-foreground hover:text-foreground',
+                    'min-h-10 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    selected ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {tab.label}
@@ -105,61 +66,38 @@ export function FeaturesSection({ copy }) {
           </div>
         </div>
 
-        {/* Active Tab Panel */}
-        <div
-          id={`panel-${activeTab}`}
-          role="tabpanel"
-          tabIndex={0}
-          aria-labelledby={`tab-${activeTab}`}
-          className="space-y-8"
-        >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:gap-6 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
-            {currentCards.map((card, index) => {
-              const Icon = currentIcons[index] ?? ClipboardList
+        <div role="tabpanel" id={`panel-${activeId}`} aria-labelledby={`tab-${activeId}`} className="space-y-8">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {cards.map((card, index) => {
+              const Icon = CARD_ICONS[index % CARD_ICONS.length]
               return (
-                <Card
-                  key={card.title}
-                  className="flex flex-col gap-3.5 border-border bg-card p-5 shadow-brand transition-colors duration-150 ease-out hover:border-brand-navy/30 motion-reduce:transition-none sm:p-6 dark:hover:border-foreground/25"
-                >
-                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-secondary text-brand-navy dark:text-brand-orange-light">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-foreground">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {card.description}
-                  </p>
-                </Card>
+                <li key={card.title}>
+                  <Card className="h-full p-6 transition-shadow hover:shadow-lift">
+                    <div className="mb-4 inline-flex size-11 items-center justify-center rounded-xl bg-brand-orange-soft text-primary dark:bg-secondary">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display text-base font-bold text-foreground">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{card.description}</p>
+                  </Card>
+                </li>
               )
             })}
-          </div>
+          </ul>
 
-          {/* "More for suppliers" strip */}
-          {activeTab === 'suppliers' && (
-            <div className="rounded-xl border border-border bg-muted/50 p-5 sm:p-6">
-              <p className="mb-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                {features.moreSuppliersLabel}
-              </p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
-                {features.moreSuppliers.map((item, idx) => {
-                  const Icon = MORE_SUPPLIER_ICONS[idx] ?? Users
-                  return (
-                    <div key={item.title} className="space-y-1.5">
-                      <div className="flex items-center gap-2 text-foreground">
-                        <Icon
-                          className="size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
-                          aria-hidden="true"
-                        />
-                        <p className="font-display text-sm font-bold">{item.title}</p>
-                      </div>
-                      <p className="text-xs leading-relaxed text-muted-foreground">
-                        {item.description}
-                      </p>
+          {activeId === 'suppliers' && features.moreSuppliers?.length > 0 && (
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <p className="kicker">{features.moreSuppliersLabel}</p>
+              <ul className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                {features.moreSuppliers.map((item) => (
+                  <li key={item.title} className="flex gap-3">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-status-delivered dark:text-brand-orange-light" aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{item.title}</p>
+                      <p className="text-sm text-muted-foreground">{item.description}</p>
                     </div>
-                  )
-                })}
-              </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>
@@ -167,4 +105,3 @@ export function FeaturesSection({ copy }) {
     </section>
   )
 }
-
