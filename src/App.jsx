@@ -52,6 +52,18 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language
     try { window.localStorage.setItem('sm-lang', language) } catch { /* ignore */ }
+    try {
+      const url = new URL(window.location.href)
+      if (language === 'hi') {
+        url.searchParams.set('lang', 'hi')
+      } else {
+        url.searchParams.delete('lang')
+      }
+      const next = `${url.pathname}${url.search}${url.hash}`
+      if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+        window.history.replaceState(null, '', next)
+      }
+    } catch { /* history unavailable */ }
   }, [language])
 
   useEffect(() => {
