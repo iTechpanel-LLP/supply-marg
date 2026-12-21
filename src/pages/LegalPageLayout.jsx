@@ -91,7 +91,13 @@ export function LegalPageLayout({
   const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
   const sliderRef = useRef(null)
   const pillRefs = useRef({})
-  const dragState = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 })
+  const dragState = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0, resetTimer: null })
+
+  useEffect(() => () => {
+    if (dragState.current.resetTimer) {
+      clearTimeout(dragState.current.resetTimer)
+    }
+  }, [])
 
   useEffect(() => {
     document.title = `${pageCopy.title} — Supply Marg`
@@ -134,7 +140,16 @@ export function LegalPageLayout({
   const handlePointerDown = (e) => {
     const el = sliderRef.current
     if (!el || e.pointerType === 'touch') return
-    dragState.current = { active: true, moved: false, startX: e.clientX, scrollLeft: el.scrollLeft }
+    if (dragState.current.resetTimer) {
+      clearTimeout(dragState.current.resetTimer)
+    }
+    dragState.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      scrollLeft: el.scrollLeft,
+      resetTimer: null,
+    }
   }
 
   const handlePointerMove = (e) => {
@@ -148,13 +163,29 @@ export function LegalPageLayout({
   }
 
   const handlePointerUp = () => {
+    if (!dragState.current.active) return
     dragState.current.active = false
+    if (dragState.current.moved) {
+      // Allow the immediate click from a drag release to be suppressed,
+      // then reset so subsequent normal clicks are never blocked.
+      if (dragState.current.resetTimer) {
+        clearTimeout(dragState.current.resetTimer)
+      }
+      dragState.current.resetTimer = setTimeout(() => {
+        dragState.current.moved = false
+        dragState.current.resetTimer = null
+      }, 0)
+    }
   }
 
   const handlePillClick = (e, sectionId) => {
     if (dragState.current.moved) {
       e.preventDefault()
       e.stopPropagation()
+      if (dragState.current.resetTimer) {
+        clearTimeout(dragState.current.resetTimer)
+        dragState.current.resetTimer = null
+      }
       dragState.current.moved = false
       return
     }
@@ -347,6 +378,7 @@ export function LegalPageLayout({
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
               onPointerLeave={handlePointerUp}
               className="flex cursor-grab snap-x snap-proximity gap-2 overflow-x-auto px-0.5 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
