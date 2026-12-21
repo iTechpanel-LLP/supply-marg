@@ -4,8 +4,8 @@
 
 @theme inline {
   /* Fonts */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Supply Marg Brand Palette (extracted from logo.svg) */
@@ -46,11 +46,28 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
+  /* Status Tokens (DESIGN_SPEC.md §2.2) */
+  --color-status-delivered: var(--status-delivered);
+  --color-status-delivered-foreground: var(--status-delivered-foreground);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-foreground: var(--status-pending-foreground);
+  --color-status-skipped: var(--status-skipped);
+  --color-status-skipped-foreground: var(--status-skipped-foreground);
+  --color-status-denied: var(--status-denied);
+  --color-status-denied-foreground: var(--status-denied-foreground);
+
   /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Elevation (DESIGN_SPEC.md §2.4: single subtle brand shadow) */
+  --shadow-brand: 0 1px 2px rgba(4, 41, 90, 0.06);
+}
+
+@utility page-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px];
 }
 
 :root {
@@ -83,7 +100,7 @@
 
   --border: #d7e0ec;
   --input: #c9d5e4;
-  --ring: #e9570d;
+  --ring: #c44708;
 
   /* Chart Palette derived from brand colors */
   --chart-1: #04295a;
@@ -91,6 +108,16 @@
   --chart-3: #1b5396;
   --chart-4: #f27536;
   --chart-5: #6c82a3;
+
+  /* Status Tokens — Light */
+  --status-delivered: #04295a;
+  --status-delivered-foreground: #ffffff;
+  --status-pending: #c44708;
+  --status-pending-foreground: #ffffff;
+  --status-skipped: #eaf0f7;
+  --status-skipped-foreground: #04295a;
+  --status-denied: #c82e1d;
+  --status-denied-foreground: #ffffff;
 }
 
 .dark {
@@ -128,6 +155,16 @@
   --chart-3: #7fb0f0;
   --chart-4: #e9570d;
   --chart-5: #96aac6;
+
+  /* Status Tokens — Dark */
+  --status-delivered: #1a4b8c;
+  --status-delivered-foreground: #f4f7fb;
+  --status-pending: #c44708;
+  --status-pending-foreground: #ffffff;
+  --status-skipped: #122a4b;
+  --status-skipped-foreground: #e6eef8;
+  --status-denied: #c82e1d;
+  --status-denied-foreground: #ffffff;
 }
 
 @layer base {
