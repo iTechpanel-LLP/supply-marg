@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Globe,
   Home,
   Mail,
@@ -88,9 +90,74 @@ export function LegalPageLayout({
   const homeHref = lang === 'hi' ? '/?lang=hi' : '/'
   const getPageHref = (p) => `${p}?lang=${lang}`
 
+  const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(false)
+  const sliderRef = useRef(null)
+  const pillRefs = useRef({})
+
   useEffect(() => {
     document.title = `${pageCopy.title} — Supply Marg`
   }, [pageCopy.title])
+
+  // Track horizontal scroll overflow to show/hide slider arrow buttons and edge fades.
+  useEffect(() => {
+    const el = sliderRef.current
+    if (!el) return undefined
+
+    const updateScrollState = () => {
+      setCanScrollLeft(el.scrollLeft > 4)
+      setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+    }
+
+    updateScrollState()
+    el.addEventListener('scroll', updateScrollState, { passive: true })
+    window.addEventListener('resize', updateScrollState)
+    return () => {
+      el.removeEventListener('scroll', updateScrollState)
+      window.removeEventListener('resize', updateScrollState)
+    }
+  }, [pageCopy.sections])
+
+  // Scroll-spy for the active section pill.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id)
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: [0.1, 0.4] },
+    )
+
+    for (const sec of pageCopy.sections) {
+      const target = document.getElementById(sec.id)
+      if (target) observer.observe(target)
+    }
+
+    return () => observer.disconnect()
+  }, [pageCopy.sections])
+
+  // Keep active pill comfortably scrolled into view inside the slider.
+  useEffect(() => {
+    const activePill = pillRefs.current[activeId]
+    const container = sliderRef.current
+    if (!activePill || !container) return
+    const targetLeft =
+      activePill.offsetLeft - container.clientWidth / 2 + activePill.clientWidth / 2
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+  }, [activeId])
+
+  const scrollSlider = (direction) => {
+    const el = sliderRef.current
+    if (!el) return
+    el.scrollBy({ left: direction * 260, behavior: 'smooth' })
+  }
 
   return (
     <div lang={lang} className="min-h-screen bg-background text-foreground">
@@ -139,20 +206,8 @@ export function LegalPageLayout({
             })}
           </nav>
 
-          {/* Right Controls: Home Button + Language + Theme */}
+          {/* Right Controls: Language + Theme */}
           <div className="flex items-center justify-end gap-2">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="h-10 gap-1.5 px-3 font-semibold sm:h-9"
-            >
-              <a href={homeHref} aria-label={ui.homeLabel}>
-                <Home className="size-4" aria-hidden="true" />
-                <span className="hidden sm:inline">{ui.homeBtn}</span>
-              </a>
-            </Button>
-
             <a
               href={switchLangHref ?? `${activePath}?lang=${otherLang}`}
               hrefLang={otherLang}
@@ -282,24 +337,75 @@ export function LegalPageLayout({
       {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
-          {/* Quick Jump Pills */}
-          <nav
-            aria-label={ui.jumpAria}
-            className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {pageCopy.sections.map((sec) => (
-              <a
-                key={sec.id}
-                href={`#${sec.id}`}
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground/85 transition-colors hover:border-brand-navy/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="font-mono text-xs font-bold text-brand-orange-dark dark:text-brand-orange-light">
-                  {sec.num}
-                </span>
-                <span>{sec.heading}</span>
-              </a>
-            ))}
-          </nav>
+          {/* Creative Section Slider with Active Highlight, Fade Edges & Arrow Controls */}
+          <div className="relative rounded-2xl border border-border bg-card p-1.5 shadow-brand">
+            {/* Left fade + arrow button */}
+            {canScrollLeft && (
+              <div className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 z-10 flex items-center bg-gradient-to-r from-card via-card/90 to-transparent pr-5">
+                <button
+                  type="button"
+                  onClick={() => scrollSlider(-1)}
+                  aria-label="Scroll sections left"
+                  className="pointer-events-auto inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground shadow-brand transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <ChevronLeft className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            <nav
+              ref={sliderRef}
+              aria-label={ui.jumpAria}
+              className="flex gap-1.5 overflow-x-auto scroll-smooth px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {pageCopy.sections.map((sec) => {
+                const isActive = activeId === sec.id
+                return (
+                  <a
+                    key={sec.id}
+                    ref={(node) => {
+                      pillRefs.current[sec.id] = node
+                    }}
+                    href={`#${sec.id}`}
+                    onClick={() => setActiveId(sec.id)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={cn(
+                      'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',
+                      isActive
+                        ? 'bg-primary text-primary-foreground shadow-brand'
+                        : 'text-foreground/80 hover:bg-secondary hover:text-foreground',
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 font-mono text-[11px] font-bold',
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light',
+                      )}
+                    >
+                      {sec.num}
+                    </span>
+                    <span>{sec.heading}</span>
+                  </a>
+                )
+              })}
+            </nav>
+
+            {/* Right fade + arrow button */}
+            {canScrollRight && (
+              <div className="pointer-events-none absolute top-1.5 right-1.5 bottom-1.5 z-10 flex items-center justify-end bg-gradient-to-l from-card via-card/90 to-transparent pl-5">
+                <button
+                  type="button"
+                  onClick={() => scrollSlider(1)}
+                  aria-label="Scroll sections right"
+                  className="pointer-events-auto inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground shadow-brand transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* Single Clean, Editorial Card */}
           <Card className="divide-y divide-border overflow-hidden border-border bg-card shadow-brand">
