@@ -83,7 +83,13 @@ export default function App() {
   // Legal pages are served from their own paths (/privacy, /terms, /account-deletion).
   const pathname = window.location.pathname.replace(/\/+$/, '')
   if (LEGAL_PAGE_PATHS.includes(pathname)) {
-    return <LegalPage path={pathname} />
+    return (
+      <LegalPage
+        path={pathname}
+        dark={dark}
+        onToggleDark={() => setDark((d) => !d)}
+      />
+    )
   }
 
   return (

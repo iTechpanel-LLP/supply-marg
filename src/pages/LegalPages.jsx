@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
+import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
@@ -375,7 +376,7 @@ function resolveLanguage() {
 
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
-export function LegalPage({ path }) {
+export function LegalPage({ path, dark = false, onToggleDark }) {
   const pages = PAGES[path]
   if (!pages) return null
 
@@ -383,6 +384,17 @@ export function LegalPage({ path }) {
   const page = pages[lang]
   const otherLang = lang === 'en' ? 'hi' : 'en'
   const t = UI[lang]
+
+  if (path === '/privacy') {
+    return (
+      <PrivacyPolicy
+        lang={lang}
+        switchLangHref={SWITCH_LANG_HREF(path, otherLang)}
+        dark={dark}
+        onToggleDark={onToggleDark}
+      />
+    )
+  }
 
   return (
     <div lang={lang} className="min-h-screen bg-background text-foreground">
