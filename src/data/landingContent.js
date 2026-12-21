@@ -477,6 +477,8 @@ export const LANDING_COPY = {
       qrNote: 'Store links are placeholders until the official Google Play and App Store listings go live.',
     },
     faq: {
+      supplierTab: 'For suppliers',
+      customerTab: 'For customers',
       loading: 'Loading questions…',
       loadError: 'We could not load questions right now. Please try again later.',
       empty: 'No questions published yet.',
@@ -842,6 +844,8 @@ export const LANDING_COPY = {
       qrNote: 'आधिकारिक स्टोर लिस्टिंग लाइव होने तक ये लिंक प्लेसहोल्डर हैं।',
     },
     faq: {
+      supplierTab: 'सप्लायर के लिए',
+      customerTab: 'ग्राहकों के लिए',
       loading: 'प्रश्न लोड हो रहे हैं…',
       loadError: 'अभी प्रश्न लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
       empty: 'अभी कोई प्रश्न प्रकाशित नहीं है।',

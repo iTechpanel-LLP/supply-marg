@@ -16,8 +16,10 @@ async function fetchPublic(path, lang, signal) {
   return body.data
 }
 
-export async function fetchPublicFaqs(lang, signal) {
-  const data = await fetchPublic('/public/faqs?role=supplier', lang, signal)
+// key is "<role>|<lang>", e.g. "supplier|en"
+export async function fetchPublicFaqs(key, signal) {
+  const [role, lang] = key.split('|')
+  const data = await fetchPublic(`/public/faqs?role=${role}`, lang, signal)
   return Array.isArray(data?.faqs) ? data.faqs : []
 }
 
