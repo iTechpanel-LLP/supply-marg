@@ -575,7 +575,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/25 bg-transparent text-white hover:bg-white/10 dark:border-border dark:text-foreground dark:hover:bg-background"
+                  className="border-white/30 bg-transparent text-white hover:bg-white/15 hover:text-white dark:border-border dark:text-foreground dark:hover:bg-background dark:hover:text-foreground"
                 >
                   <a href={`mailto:${CONTACT_EMAIL}`}>
                     <Mail className="size-4" aria-hidden="true" />
@@ -585,7 +585,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/25 bg-transparent text-white hover:bg-white/10 dark:border-border dark:text-foreground dark:hover:bg-background"
+                  className="border-white/30 bg-transparent text-white hover:bg-white/15 hover:text-white dark:border-border dark:text-foreground dark:hover:bg-background dark:hover:text-foreground"
                 >
                   <a href={getPageHref('/account-deletion')}>
                     <Trash2 className="size-4" aria-hidden="true" />
