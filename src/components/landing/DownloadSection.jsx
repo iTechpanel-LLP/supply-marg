@@ -11,15 +11,15 @@ export function DownloadSection({ copy }) {
             {download.heading}
           </h2>
           <p className="max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">{download.subtitle}</p>
-          <div className="flex flex-wrap gap-3">
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-5 py-3.5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-5 py-3.5 sm:w-auto">
               <Smartphone className="size-6 text-white" aria-hidden="true" />
               <div>
                 <p className="text-[11px] font-medium text-white/70">{download.googlePlaySub}</p>
                 <p className="font-display text-base font-bold text-white">{download.googlePlay}</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-5 py-3.5">
+            <div className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-5 py-3.5 sm:w-auto">
               <Smartphone className="size-6 text-white" aria-hidden="true" />
               <div>
                 <p className="text-[11px] font-medium text-white/70">{download.appStoreSub}</p>
@@ -29,7 +29,7 @@ export function DownloadSection({ copy }) {
           </div>
         </div>
 
-        <Card className="flex w-full max-w-xs flex-col items-center gap-3 border-white/15 bg-white p-6 text-center text-foreground lg:w-72">
+        <Card className="hidden w-full max-w-xs flex-col items-center gap-3 border-white/15 bg-white p-6 text-center text-foreground md:flex lg:w-72">
           <div className="flex size-36 items-center justify-center rounded-xl border-2 border-dashed border-border text-muted-foreground">
             <QrCode className="size-12" aria-hidden="true" />
           </div>

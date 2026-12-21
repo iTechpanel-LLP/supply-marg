@@ -45,11 +45,12 @@ const NAV_COPY = {
 const focusRing =
   'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
-export function Header({ language = 'en', onLanguageChange, dark = false, onToggleDark, activeSection = '' }) {
+export function Header({ language = 'en', onLanguageChange, dark = false, onToggleDark, activeSection = '', role = 'supplier' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const menuToggleRef = useRef(null)
   const copy = NAV_COPY[language] ?? NAV_COPY.en
+  const visibleLinks = copy.links.filter((link) => role === 'supplier' || (link.id !== 'features' && link.id !== 'pricing'))
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -99,7 +100,7 @@ export function Header({ language = 'en', onLanguageChange, dark = false, onTogg
         </a>
 
         <nav aria-label={copy.navAriaLabel} className="hidden items-center gap-1 lg:flex">
-          {copy.links.map((link) => {
+          {visibleLinks.map((link) => {
             const isActive = activeSection === link.id
             return (
               <a
@@ -174,7 +175,7 @@ export function Header({ language = 'en', onLanguageChange, dark = false, onTogg
           className="page-container border-t border-border bg-background pb-5 pt-3 lg:hidden"
         >
           <ul className="grid gap-1">
-            {copy.links.map((link) => (
+            {visibleLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={link.href}

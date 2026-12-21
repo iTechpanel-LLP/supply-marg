@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -9,9 +8,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 const ROLE_TABS = ['supplier', 'customer']
 
 // Answers use native <details>, so they open without JavaScript and stay accessible.
-export function FaqSection({ copy, language }) {
+export function FaqSection({ copy, language, role = 'supplier', onRoleChange }) {
   const f = copy.faq
-  const [role, setRole] = useState('supplier')
   const tabLabel = { supplier: f.supplierTab, customer: f.customerTab }
   const current = usePublicData(fetchPublicFaqs, `${role}|${language}`)
 
@@ -34,7 +32,7 @@ export function FaqSection({ copy, language }) {
                 id={`faq-tab-${tab}`}
                 aria-selected={role === tab}
                 aria-controls="faq-panel"
-                onClick={() => setRole(tab)}
+                onClick={() => onRoleChange?.(tab)}
                 className={cn(
                   'min-h-9 rounded-full px-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   role === tab ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',

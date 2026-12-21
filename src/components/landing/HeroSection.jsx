@@ -49,13 +49,30 @@ function AppMockup({ mockup }) {
   )
 }
 
-export function HeroSection({ copy }) {
-  const { hero } = copy
+export function HeroSection({ copy, role = 'supplier', onRoleChange }) {
+  const hero = role === 'customer' && copy.hero.customer ? { ...copy.hero, ...copy.hero.customer } : copy.hero
 
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-border bg-background">
       <div className="page-container grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="space-y-6 lg:col-span-6">
+          <div role="group" aria-label={copy.roleSwitch.label} className="inline-flex rounded-full border border-border bg-card p-1 text-sm font-semibold">
+            {['supplier', 'customer'].map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={role === id}
+                onClick={() => onRoleChange?.(id)}
+                className={cn(
+                  'min-h-9 rounded-full px-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  role === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {copy.roleSwitch[id]}
+              </button>
+            ))}
+          </div>
+
           <Badge variant="soft" className="gap-2 px-3.5 py-1.5 text-xs">
             <span className="size-2 rounded-full bg-status-delivered" aria-hidden="true" />
             {hero.badge}

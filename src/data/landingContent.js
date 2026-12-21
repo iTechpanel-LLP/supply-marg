@@ -44,6 +44,7 @@ export const LAUNCH_CATEGORIES = [
 export const LANDING_COPY = {
   en: {
     stickyAppCta: 'Get the app',
+    roleSwitch: { label: 'Choose your view', supplier: 'For suppliers', customer: 'For customers' },
     hero: {
       badge: 'Multi-category daily delivery',
       title: 'Daily deliveries, billed and tracked in one app.',
@@ -51,6 +52,12 @@ export const LANDING_COPY = {
         'Suppliers of milk, bread, dairy, fruit, flowers and more can record every delivery, send monthly bills, and track payments without a notebook.',
       primaryCta: 'Start as a supplier',
       secondaryCta: 'Join as a customer',
+      customer: {
+        title: 'Get your daily deliveries, tracked and billed in one app.',
+        subtitle: 'Find your milk, bread, dairy, fruit or flower supplier, see every delivery in the app, and pay your monthly bill by UPI.',
+        primaryCta: 'Join as a customer',
+        secondaryCta: 'See how it works',
+      },
       trustLine:
         'Built for milk, bread, dairy, fruit, flowers and daily-delivery businesses in India.',
       mockup: {
@@ -414,6 +421,7 @@ export const LANDING_COPY = {
   },
   hi: {
     stickyAppCta: 'ऐप डाउनलोड करें',
+    roleSwitch: { label: 'अपना व्यू चुनें', supplier: 'सप्लायर के लिए', customer: 'ग्राहकों के लिए' },
     hero: {
       badge: 'मल्टी-कैटेगरी दैनिक डिलीवरी',
       title: 'दैनिक डिलीवरी, बिल और पेमेंट अब एक ही ऐप में।',
@@ -421,6 +429,12 @@ export const LANDING_COPY = {
         'दूध, ब्रेड, डेयरी, फल, फूल और अन्य रोज़ाना सामान के सप्लायर बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
       primaryCta: 'सप्लायर के रूप में जुड़ें',
       secondaryCta: 'ग्राहक के रूप में जुड़ें',
+      customer: {
+        title: 'रोज़ की डिलीवरी पाएं, ट्रैक करें और एक ही ऐप में बिल पाएं।',
+        subtitle: 'दूध, ब्रेड, डेयरी, फल या फूल के अपने सप्लायर को खोजें, ऐप में हर डिलीवरी देखें और मासिक बिल UPI से चुकाएं।',
+        primaryCta: 'ग्राहक के रूप में जुड़ें',
+        secondaryCta: 'देखें कैसे काम करता है',
+      },
       trustLine:
         'भारत के दूध, ब्रेड, डेयरी, फल, फूल और दैनिक डिलीवरी व्यवसायों के लिए बनाया गया।',
       mockup: {

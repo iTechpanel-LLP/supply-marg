@@ -39,6 +39,7 @@ export default function App() {
   const [dark, setDark] = useState(getInitialDark)
   const [language, setLanguage] = useState(getInitialLanguage)
   const [activeSection, setActiveSection] = useState('')
+  const [role, setRole] = useState('supplier')
 
   const copy = LANDING_COPY[language] ?? LANDING_COPY.en
 
@@ -85,17 +86,18 @@ export default function App() {
         dark={dark}
         onToggleDark={() => setDark((value) => !value)}
         activeSection={activeSection}
+        role={role}
       />
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <HeroSection copy={copy} />
+        <HeroSection copy={copy} role={role} onRoleChange={setRole} />
         <ProblemStrip copy={copy} />
-        <FeaturesSection copy={copy} />
+        {role === 'supplier' && <FeaturesSection copy={copy} />}
         <HowItWorksSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />
-        <PricingSection copy={copy} language={language} />
+        {role === 'supplier' && <PricingSection copy={copy} language={language} />}
         <TrustSection copy={copy} />
         <DownloadSection copy={copy} />
-        <FaqSection copy={copy} language={language} />
+        <FaqSection copy={copy} language={language} role={role} onRoleChange={setRole} />
       </main>
       <Footer copy={copy} />
       <MobileStickyCta copy={copy} />
