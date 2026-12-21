@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { fetchPublicPlans } from '@/lib/publicApi'
 import { usePublicData } from '@/hooks/usePublicData'
+import { Skeleton } from '@/components/ui/skeleton'
 
 function formatInr(amount) {
   return new Intl.NumberFormat('en-IN', {
@@ -18,7 +19,7 @@ function formatInr(amount) {
 export function PricingSection({ copy, language }) {
   const { pricing } = copy
   const [billingCycle, setBillingCycle] = useState('monthly')
-  const { status, data } = usePublicData(fetchPublicPlans, language)
+  const { status, data, retry } = usePublicData(fetchPublicPlans, language)
   const plans = (data ?? []).filter((plan) => plan.billingCycle === billingCycle)
 
   return (
@@ -83,10 +84,28 @@ export function PricingSection({ copy, language }) {
         </div>
 
         {status === 'loading' && (
-          <p role="status" className="text-sm text-muted-foreground">{pricing.loading}</p>
+          <div role="status" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <span className="sr-only">{pricing.loading}</span>
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="space-y-5 rounded-xl border border-border bg-card p-6 sm:p-8">
+                <Skeleton className="h-6 w-1/2" />
+                <Skeleton className="h-4 w-4/5" />
+                <Skeleton className="h-10 w-2/5" />
+                <Skeleton className="h-24 w-full" />
+                <div className="space-y-2.5">
+                  <Skeleton className="h-3.5 w-full" />
+                  <Skeleton className="h-3.5 w-11/12" />
+                  <Skeleton className="h-3.5 w-4/5" />
+                </div>
+              </div>
+            ))}
+          </div>
         )}
         {status === 'error' && (
-          <p role="alert" className="text-sm text-destructive">{pricing.loadError}</p>
+          <div role="alert" className="flex flex-wrap items-center gap-3 text-sm">
+            <p className="text-destructive">{pricing.loadError}</p>
+            <Button type="button" variant="outline" size="sm" onClick={retry}>{pricing.retry}</Button>
+          </div>
         )}
         {status === 'ready' && plans.length === 0 && (
           <p className="text-sm text-muted-foreground">{pricing.empty}</p>

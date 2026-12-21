@@ -3,6 +3,8 @@ import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { fetchPublicFaqs } from '@/lib/publicApi'
 import { usePublicData } from '@/hooks/usePublicData'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Button } from '@/components/ui/button'
 
 const ROLE_TABS = ['supplier', 'customer']
 
@@ -10,7 +12,7 @@ export function FaqSection({ copy, language }) {
   const { faq } = copy
   const [role, setRole] = useState('supplier')
   const [openIndex, setOpenIndex] = useState(0)
-  const { status, data: faqs } = usePublicData(fetchPublicFaqs, `${role}|${language}`)
+  const { status, data: faqs, retry } = usePublicData(fetchPublicFaqs, `${role}|${language}`)
 
   const tabLabel = { supplier: faq.supplierTab, customer: faq.customerTab }
 
@@ -69,10 +71,20 @@ export function FaqSection({ copy, language }) {
 
           <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-brand lg:col-span-8">
             {status === 'loading' && (
-              <p role="status" className="px-5 py-6 text-sm text-muted-foreground sm:px-6">{faq.loading}</p>
+              <div className="space-y-px" role="status">
+                <span className="sr-only">{faq.loading}</span>
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="flex min-h-14 items-center px-5 py-4 sm:px-6">
+                    <Skeleton className="h-4 w-3/4" />
+                  </div>
+                ))}
+              </div>
             )}
             {status === 'error' && (
-              <p role="alert" className="px-5 py-6 text-sm text-destructive sm:px-6">{faq.loadError}</p>
+              <div role="alert" className="flex flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm sm:px-6">
+                <p className="text-destructive">{faq.loadError}</p>
+                <Button type="button" variant="outline" size="sm" onClick={retry}>{faq.retry}</Button>
+              </div>
             )}
             {status === 'ready' && faqs.length === 0 && (
               <p className="px-5 py-6 text-sm text-muted-foreground sm:px-6">{faq.empty}</p>

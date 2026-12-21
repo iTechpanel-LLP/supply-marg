@@ -1,10 +1,14 @@
 import { Card } from '@/components/ui/card'
-import { useDeliverableItems } from '@/hooks/useDeliverableItems'
+import { usePublicData } from '@/hooks/usePublicData'
+import { fetchPublicItems } from '@/lib/publicApi'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Button } from '@/components/ui/button'
 import { ProductRequestForm } from '@/components/landing/ProductRequestForm'
 
-export function CategoriesSection({ copy }) {
+export function CategoriesSection({ copy, language }) {
   const { categories } = copy
-  const { status, items } = useDeliverableItems()
+  const { status, data, retry } = usePublicData(fetchPublicItems, language)
+  const items = data ?? []
 
   return (
     <section
@@ -33,15 +37,23 @@ export function CategoriesSection({ copy }) {
           </div>
 
           {status === 'loading' && (
-            <p role="status" className="px-5 py-6 text-sm text-muted-foreground sm:px-6">
-              {categories.loading}
-            </p>
+            <div role="status" className="divide-y divide-border">
+              <span className="sr-only">{categories.loading}</span>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex items-center gap-3 px-5 py-3.5 sm:px-6">
+                  <Skeleton className="size-10 shrink-0 rounded-md" />
+                  <Skeleton className="h-4 w-1/2" />
+                  <Skeleton className="ml-auto h-4 w-12" />
+                </div>
+              ))}
+            </div>
           )}
 
           {status === 'error' && (
-            <p role="alert" className="px-5 py-6 text-sm text-destructive sm:px-6">
-              {categories.loadError}
-            </p>
+            <div role="alert" className="flex flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm sm:px-6">
+              <p className="text-destructive">{categories.loadError}</p>
+              <Button type="button" variant="outline" size="sm" onClick={retry}>{categories.retry}</Button>
+            </div>
           )}
 
           {status === 'ready' && items.length === 0 && (

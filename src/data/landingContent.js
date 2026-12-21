@@ -403,6 +403,7 @@ export const LANDING_COPY = {
       ],
     },
     categories: {
+      retry: 'Try again',
       heading: 'Launch categories & deliverable items',
       subtitle:
         'One supplier can deliver milk, bread, dairy, fruit, flowers and more to the same customer. Items load live from the catalogue.',
@@ -423,6 +424,7 @@ export const LANDING_COPY = {
       itemColumn: 'Item',
     },
     pricing: {
+      retry: 'Try again',
       loading: 'Loading plans…',
       loadError: 'We could not load plans right now. Please try again later.',
       empty: 'No plans available for this billing cycle yet.',
@@ -477,6 +479,7 @@ export const LANDING_COPY = {
       qrNote: 'Store links are placeholders until the official Google Play and App Store listings go live.',
     },
     faq: {
+      retry: 'Try again',
       supplierTab: 'For suppliers',
       customerTab: 'For customers',
       loading: 'Loading questions…',
@@ -770,6 +773,7 @@ export const LANDING_COPY = {
       ],
     },
     categories: {
+      retry: 'फिर से कोशिश करें',
       heading: 'लॉन्च कैटेगरी और उपलब्ध आइटम',
       subtitle:
         'एक ही सप्लायर दूध, ब्रेड, डेयरी, फल, फूल और अन्य सामान एक ही ग्राहक को पहुँचा सकता है। आइटम सीधे कैटलॉग से लाइव लोड होते हैं।',
@@ -790,6 +794,7 @@ export const LANDING_COPY = {
       itemColumn: 'आइटम',
     },
     pricing: {
+      retry: 'फिर से कोशिश करें',
       loading: 'प्लान लोड हो रहे हैं…',
       loadError: 'अभी प्लान लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
       empty: 'इस बिलिंग साइकिल के लिए अभी कोई प्लान उपलब्ध नहीं है।',
@@ -844,6 +849,7 @@ export const LANDING_COPY = {
       qrNote: 'आधिकारिक स्टोर लिस्टिंग लाइव होने तक ये लिंक प्लेसहोल्डर हैं।',
     },
     faq: {
+      retry: 'फिर से कोशिश करें',
       supplierTab: 'सप्लायर के लिए',
       customerTab: 'ग्राहकों के लिए',
       loading: 'प्रश्न लोड हो रहे हैं…',

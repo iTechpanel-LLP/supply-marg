@@ -18,9 +18,27 @@ import { LEGAL_PAGE_PATHS, LegalPage } from '@/pages/LegalPages'
 
 const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'customers', 'pricing', 'faq', 'contact']
 
+// Saved choice wins; otherwise follow the device language and colour scheme.
+function getInitialLanguage() {
+  try {
+    const saved = window.localStorage.getItem('sm-lang')
+    if (saved === 'en' || saved === 'hi') return saved
+  } catch { /* storage unavailable */ }
+  const preferred = (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase()
+  return preferred.startsWith('hi') ? 'hi' : 'en'
+}
+
+function getInitialDark() {
+  try {
+    const saved = window.localStorage.getItem('sm-theme')
+    if (saved === 'dark' || saved === 'light') return saved === 'dark'
+  } catch { /* storage unavailable */ }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+}
+
 export default function App() {
-  const [dark, setDark] = useState(false)
-  const [language, setLanguage] = useState('en')
+  const [dark, setDark] = useState(getInitialDark)
+  const [language, setLanguage] = useState(getInitialLanguage)
   const [activeSection, setActiveSection] = useState('')
 
   const copy = LANDING_COPY[language] ?? LANDING_COPY.en
@@ -31,7 +49,12 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language
+    try { window.localStorage.setItem('sm-lang', language) } catch { /* ignore */ }
   }, [language])
+
+  useEffect(() => {
+    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
+  }, [dark])
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined
