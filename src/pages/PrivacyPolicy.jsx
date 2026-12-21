@@ -606,7 +606,7 @@ export function PrivacyPolicy({ lang = 'en', switchLangHref, onToggleDark, dark 
         </div>
       </main>
 
-      <Footer copy={LANDING_COPY[lang] ?? LANDING_COPY.en} language={lang} />
+      <Footer copy={LANDING_COPY[lang] ?? LANDING_COPY.en} language={lang} isSubpage />
     </div>
   )
 }

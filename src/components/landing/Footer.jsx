@@ -17,10 +17,14 @@ const PRODUCT_LINKS = {
   ],
 }
 
-export function Footer({ copy, language }) {
+export function Footer({ copy, language, isSubpage = false }) {
   const { footer } = copy
   const productLinks = PRODUCT_LINKS[language] ?? PRODUCT_LINKS.en
   const legalHref = (path) => (language === 'hi' ? `${path}?lang=hi` : path)
+  const homeAnchor = (hash) => {
+    if (!isSubpage) return hash
+    return language === 'hi' ? `/?lang=hi${hash}` : `/${hash}`
+  }
 
   return (
     <footer className="border-t border-border bg-brand-navy text-white dark:bg-card dark:text-foreground">
@@ -56,7 +60,7 @@ export function Footer({ copy, language }) {
               {productLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={homeAnchor(link.href)}
                     className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy dark:hover:text-foreground"
                   >
                     {link.label}
@@ -98,7 +102,7 @@ export function Footer({ copy, language }) {
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href={homeAnchor('#contact')}
                   className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.support}
