@@ -3,16 +3,16 @@ const SUPPORT_EMAIL = 'support@supplymarg.com'
 const PRODUCT_LINKS = {
   en: [
     { href: '#features', label: 'Features' },
-    { href: '#suppliers', label: 'For Suppliers' },
-    { href: '#customers', label: 'Find a Supplier' },
+    { href: '#how', label: 'How it works' },
     { href: '#pricing', label: 'Pricing' },
+    { href: '#faq', label: 'FAQ' },
     { href: '#download', label: 'Get the app' },
   ],
   hi: [
     { href: '#features', label: 'विशेषताएँ' },
-    { href: '#suppliers', label: 'सप्लायर्स के लिए' },
-    { href: '#customers', label: 'सप्लायर खोजें' },
+    { href: '#how', label: 'यह कैसे काम करता है' },
     { href: '#pricing', label: 'प्लान व कीमत' },
+    { href: '#faq', label: 'सवाल-जवाब' },
     { href: '#download', label: 'ऐप डाउनलोड करें' },
   ],
 }
@@ -80,7 +80,7 @@ export function Footer({ copy, language = 'en', isSubpage = false }) {
                 </a>
               </li>
               <li>
-                <a href={homeAnchor('#contact')} className={linkClass}>
+                <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
                   {f.support}
                 </a>
               </li>
