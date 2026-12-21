@@ -91,7 +91,7 @@ export function LegalPageLayout({
   const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
   const sliderRef = useRef(null)
   const pillRefs = useRef({})
-  const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 })
+  const dragState = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 })
 
   useEffect(() => {
     document.title = `${pageCopy.title} — Supply Marg`
@@ -134,18 +134,31 @@ export function LegalPageLayout({
   const handlePointerDown = (e) => {
     const el = sliderRef.current
     if (!el || e.pointerType === 'touch') return
-    dragState.current = { active: true, startX: e.clientX, scrollLeft: el.scrollLeft }
+    dragState.current = { active: true, moved: false, startX: e.clientX, scrollLeft: el.scrollLeft }
   }
 
   const handlePointerMove = (e) => {
     const el = sliderRef.current
     if (!el || !dragState.current.active) return
     const delta = e.clientX - dragState.current.startX
+    if (Math.abs(delta) > 5) {
+      dragState.current.moved = true
+    }
     el.scrollLeft = dragState.current.scrollLeft - delta
   }
 
   const handlePointerUp = () => {
     dragState.current.active = false
+  }
+
+  const handlePillClick = (e, sectionId) => {
+    if (dragState.current.moved) {
+      e.preventDefault()
+      e.stopPropagation()
+      dragState.current.moved = false
+      return
+    }
+    setActiveId(sectionId)
   }
 
   return (
@@ -326,7 +339,7 @@ export function LegalPageLayout({
       {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
-          {/* Crisp, Blur-Free Draggable Section Slider with Snap & Sliding Track */}
+          {/* Crisp, Blur-Free Draggable Section Slider with Snap */}
           <div className="rounded-2xl border border-border bg-card p-2 shadow-brand">
             <nav
               ref={sliderRef}
@@ -335,7 +348,7 @@ export function LegalPageLayout({
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerLeave={handlePointerUp}
-              className="flex cursor-grab snap-x snap-proximity gap-2 overflow-x-auto scroll-smooth px-0.5 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex cursor-grab snap-x snap-proximity gap-2 overflow-x-auto px-0.5 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {pageCopy.sections.map((sec) => {
                 const isActive = activeId === sec.id
@@ -347,7 +360,7 @@ export function LegalPageLayout({
                     }}
                     href={`#${sec.id}`}
                     draggable={false}
-                    onClick={() => setActiveId(sec.id)}
+                    onClick={(e) => handlePillClick(e, sec.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
                       'inline-flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',

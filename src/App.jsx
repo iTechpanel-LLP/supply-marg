@@ -19,8 +19,10 @@ import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
 
 const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'customers', 'pricing', 'faq', 'contact']
 
-// Saved choice wins; otherwise follow the device language and colour scheme.
+// ?lang= wins, then saved choice, then device language.
 function getInitialLanguage() {
+  const param = new URLSearchParams(window.location.search).get('lang')
+  if (param === 'en' || param === 'hi') return param
   try {
     const saved = window.localStorage.getItem('sm-lang')
     if (saved === 'en' || saved === 'hi') return saved
@@ -51,6 +53,18 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language
     try { window.localStorage.setItem('sm-lang', language) } catch { /* ignore */ }
+    try {
+      const url = new URL(window.location.href)
+      if (language === 'hi') {
+        url.searchParams.set('lang', 'hi')
+      } else {
+        url.searchParams.delete('lang')
+      }
+      const next = `${url.pathname}${url.search}${url.hash}`
+      if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+        window.history.replaceState(null, '', next)
+      }
+    } catch { /* history unavailable */ }
   }, [language])
 
   useEffect(() => {
