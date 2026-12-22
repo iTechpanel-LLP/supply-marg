@@ -40,16 +40,17 @@ export function SupplierDiscoverySection({ copy, language }) {
   const dialogRef = useRef(null)
   const openerRef = useRef(null)
   const modalSupplierIdRef = useRef(null)
+  const notifyRequestIdRef = useRef(0)
 
   useEffect(() => {
     modalSupplierIdRef.current = modalSupplier?.id ?? null
   }, [modalSupplier])
 
-  // The "notify" confirmation describes the search it was sent for, so clear it when the search changes.
-  useEffect(() => {
+  const resetNotifyState = () => {
+    notifyRequestIdRef.current += 1
     setNotifySubmitted(false)
     setNotifyError(null)
-  }, [query, selectedCategory])
+  }
 
   // Dialog keyboard handling: Escape closes, Tab stays inside the dialog,
   // and focus returns to the button that opened it when it closes.
@@ -172,6 +173,8 @@ export function SupplierDiscoverySection({ copy, language }) {
       return
     }
 
+    const requestId = notifyRequestIdRef.current + 1
+    notifyRequestIdRef.current = requestId
     setSending(true)
     setNotifyError(null)
     try {
@@ -180,11 +183,17 @@ export function SupplierDiscoverySection({ copy, language }) {
         category: selectedCategory,
         phone,
       })
-      setNotifySubmitted(true)
+      if (notifyRequestIdRef.current === requestId) {
+        setNotifySubmitted(true)
+      }
     } catch (error) {
-      setNotifyError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
+      if (notifyRequestIdRef.current === requestId) {
+        setNotifyError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
+      }
     } finally {
-      setSending(false)
+      if (notifyRequestIdRef.current === requestId) {
+        setSending(false)
+      }
     }
   }
 
@@ -242,7 +251,10 @@ export function SupplierDiscoverySection({ copy, language }) {
                 id="supplier-search"
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  resetNotifyState()
+                }}
                 placeholder={discovery.searchPlaceholder}
                 className="h-11 bg-background pl-9"
               />
@@ -252,7 +264,10 @@ export function SupplierDiscoverySection({ copy, language }) {
           <div className="flex flex-wrap gap-2" role="group" aria-label={discovery.heading}>
             <button
               type="button"
-              onClick={() => setSelectedCategory('all')}
+              onClick={() => {
+                setSelectedCategory('all')
+                resetNotifyState()
+              }}
               aria-pressed={selectedCategory === 'all'}
               className={cn(
                 'min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
@@ -269,7 +284,10 @@ export function SupplierDiscoverySection({ copy, language }) {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => {
+                    setSelectedCategory(cat.id)
+                    resetNotifyState()
+                  }}
                   aria-pressed={selected}
                   className={cn(
                     'min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
@@ -408,11 +426,9 @@ export function SupplierDiscoverySection({ copy, language }) {
                 {notifyError && (
                   <div role="alert" className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-foreground">
                     <p>{discovery.sendFailed}</p>
-                    {notifyError === 'not-configured' && (
-                      <a href={notifyFallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
-                        {discovery.modal.emailInstead}
-                      </a>
-                    )}
+                    <a href={notifyFallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
+                      {discovery.modal.emailInstead}
+                    </a>
                   </div>
                 )}
 
@@ -532,11 +548,9 @@ export function SupplierDiscoverySection({ copy, language }) {
               {modalError && (
                 <div role="alert" className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-foreground">
                   <p>{discovery.sendFailed}</p>
-                  {modalError === 'not-configured' && (
-                    <a href={modalFallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
-                      {discovery.modal.emailInstead}
-                    </a>
-                  )}
+                  <a href={modalFallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
+                    {discovery.modal.emailInstead}
+                  </a>
                 </div>
               )}
             </form>

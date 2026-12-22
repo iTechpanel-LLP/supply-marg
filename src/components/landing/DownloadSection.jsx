@@ -3,31 +3,29 @@ import { Card } from '@/components/ui/card'
 
 function PlayStoreBadge({ sub, label }) {
   return (
-    <a
-      href="#download"
-      className="inline-flex min-h-14 items-center gap-3 rounded-lg bg-brand-navy px-5 py-2.5 text-white outline-none transition-opacity duration-150 ease-out hover:opacity-90 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border dark:border-border dark:bg-secondary dark:text-foreground"
+    <div
+      className="inline-flex min-h-14 items-center gap-3 rounded-lg bg-brand-navy px-5 py-2.5 text-white dark:border dark:border-border dark:bg-secondary dark:text-foreground"
     >
       <Smartphone className="size-6 shrink-0" aria-hidden="true" />
       <span className="text-left leading-tight">
         <span className="block text-xs font-medium opacity-85">{sub}</span>
         <span className="block font-display text-base font-bold">{label}</span>
       </span>
-    </a>
+    </div>
   )
 }
 
 function AppStoreBadge({ sub, label }) {
   return (
-    <a
-      href="#download"
-      className="inline-flex min-h-14 items-center gap-3 rounded-lg border border-border bg-background px-5 py-2.5 text-foreground outline-none transition-colors duration-150 ease-out hover:bg-secondary motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    <div
+      className="inline-flex min-h-14 items-center gap-3 rounded-lg border border-border bg-background px-5 py-2.5 text-foreground"
     >
       <Smartphone className="size-6 shrink-0" aria-hidden="true" />
       <span className="text-left leading-tight">
         <span className="block text-xs font-medium text-muted-foreground">{sub}</span>
         <span className="block font-display text-base font-bold">{label}</span>
       </span>
-    </a>
+    </div>
   )
 }
 

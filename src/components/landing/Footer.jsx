@@ -25,6 +25,7 @@ export function Footer({ copy, language, isSubpage = false }) {
     if (!isSubpage) return hash
     return language === 'hi' ? `/?lang=hi${hash}` : `/${hash}`
   }
+  const logoHref = isSubpage ? (language === 'hi' ? '/?lang=hi' : '/') : '#top'
 
   return (
     <footer className="border-t border-border bg-brand-navy text-white dark:bg-card dark:text-foreground">
@@ -32,13 +33,16 @@ export function Footer({ copy, language, isSubpage = false }) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-5">
-            <div className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5">
+            <a
+              href={logoHref}
+              className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+            >
               <img
                 src="/logo.svg"
                 alt="Supply Marg — Deliver Ease"
                 className="h-9 w-auto object-contain"
               />
-            </div>
+            </a>
             <p className="max-w-sm text-sm leading-relaxed text-white/80 dark:text-muted-foreground">
               {footer.description}
             </p>
@@ -52,7 +56,7 @@ export function Footer({ copy, language, isSubpage = false }) {
           </div>
 
           {/* Product Links */}
-          <div className="space-y-3 lg:col-span-3">
+          <nav aria-label={footer.productHeading} className="space-y-3 lg:col-span-3">
             <h3 className="font-display text-sm font-bold text-white dark:text-foreground">
               {footer.productHeading}
             </h3>
@@ -68,10 +72,10 @@ export function Footer({ copy, language, isSubpage = false }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Support & Legal Links */}
-          <div className="space-y-3 lg:col-span-2">
+          <nav aria-label={footer.supportHeading} className="space-y-3 lg:col-span-2">
             <h3 className="font-display text-sm font-bold text-white dark:text-foreground">
               {footer.supportHeading}
             </h3>
@@ -109,7 +113,7 @@ export function Footer({ copy, language, isSubpage = false }) {
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Connect / Socials */}
           <div className="space-y-3 lg:col-span-2">

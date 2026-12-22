@@ -45,8 +45,9 @@ export function HowItWorksSection({ copy }) {
 
   return (
     <section
+      id="how"
       aria-labelledby="how-it-works-heading"
-      className="border-b border-border bg-background py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-background py-16 sm:py-20"
     >
       <div className="page-container space-y-10">
         <div className="max-w-2xl space-y-2">

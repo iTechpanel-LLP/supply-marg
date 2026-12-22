@@ -24,25 +24,26 @@ export function TrustSection({ copy }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {trust.points.map((point, index) => {
             const Icon = TRUST_ICONS[index] ?? ShieldCheck
             return (
-              <Card
-                key={point.title}
-                className="space-y-3 border-border bg-card p-5 shadow-brand sm:p-6"
-              >
-                <div className="inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
-                  <Icon className="size-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-display text-base font-bold text-foreground">{point.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {point.description}
-                </p>
-              </Card>
+              <li key={point.title} className="flex">
+                <Card
+                  className="w-full space-y-3 border-border bg-card p-5 shadow-brand sm:p-6"
+                >
+                  <div className="inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-bold text-foreground">{point.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {point.description}
+                  </p>
+                </Card>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </div>
     </section>
   )

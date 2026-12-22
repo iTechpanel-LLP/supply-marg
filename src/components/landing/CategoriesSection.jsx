@@ -31,7 +31,7 @@ export function CategoriesSection({ copy, language }) {
         {/* Live Deliverable Items (from API, no prices shown) */}
         <Card className="gap-0 overflow-hidden border-border bg-card py-0 shadow-brand">
           <div className="border-b border-border px-5 py-4 sm:px-6">
-            <h3 className="font-display text-lg font-bold text-foreground">
+            <h3 id="catalogue-heading" className="font-display text-lg font-bold text-foreground">
               {categories.catalogueHeading}
             </h3>
           </div>
@@ -62,7 +62,7 @@ export function CategoriesSection({ copy, language }) {
 
           {status === 'ready' && items.length > 0 && (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table aria-labelledby="catalogue-heading" className="w-full text-left text-sm">
                 <thead className="border-b border-border bg-muted/70 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                   <tr>
                     <th className="px-5 py-3 sm:px-6">{categories.itemColumn}</th>

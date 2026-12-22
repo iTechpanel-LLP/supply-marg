@@ -47,7 +47,13 @@ export function ContactSection({ copy }) {
     setSendError(null)
     try {
       // Show success only once the enquiry is actually saved.
-      await submitLead('contact', { ...form, phone: digits })
+      await submitLead('contact', {
+        ...form,
+        name: form.name.trim(),
+        city: form.city.trim(),
+        message: form.message.trim(),
+        phone: digits,
+      })
       setSubmitted(true)
     } catch (error) {
       setSendError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
@@ -119,7 +125,7 @@ export function ContactSection({ copy }) {
           <div className="lg:col-span-7">
             <Card className="border-border bg-card p-6 shadow-brand sm:p-8">
               {submitted ? (
-                <div className="space-y-4 py-6 text-center">
+                <div role="status" className="space-y-4 py-6 text-center">
                   <div className="mx-auto inline-flex size-12 items-center justify-center rounded-full bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
                     <CheckCircle2 className="size-6" aria-hidden="true" />
                   </div>

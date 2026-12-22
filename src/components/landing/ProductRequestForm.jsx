@@ -72,6 +72,7 @@ export function ProductRequestForm({ copy }) {
               id="request-item-name"
               value={form.name}
               onChange={handleChange('name')}
+              disabled={sending}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'request-item-name-error' : undefined}
             />
@@ -86,7 +87,12 @@ export function ProductRequestForm({ copy }) {
             <label htmlFor="request-item-unit" className="text-sm font-medium text-foreground">
               {categories.requestUnit}
             </label>
-            <Input id="request-item-unit" value={form.unit} onChange={handleChange('unit')} />
+            <Input
+              id="request-item-unit"
+              value={form.unit}
+              onChange={handleChange('unit')}
+              disabled={sending}
+            />
           </div>
 
           <div className="flex items-end">

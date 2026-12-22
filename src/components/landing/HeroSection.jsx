@@ -36,6 +36,7 @@ export function HeroSection({ copy, language = 'en' }) {
   return (
     <section
       id="hero"
+      aria-labelledby="hero-heading"
       className="relative overflow-hidden border-b border-border bg-background py-14 sm:py-20 lg:py-24"
     >
       {/* Subtle architectural dot pattern */}
@@ -66,7 +67,10 @@ export function HeroSection({ copy, language = 'en' }) {
             <span>{hero.badge}</span>
           </div>
 
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+          <h1
+            id="hero-heading"
+            className="font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+          >
             {hero.title}
           </h1>
 

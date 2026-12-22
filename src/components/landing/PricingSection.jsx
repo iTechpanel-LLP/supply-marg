@@ -7,14 +7,7 @@ import { cn } from '@/lib/utils'
 import { fetchPublicPlans } from '@/lib/publicApi'
 import { usePublicData } from '@/hooks/usePublicData'
 import { Skeleton } from '@/components/ui/skeleton'
-
-function formatInr(amount) {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(amount)
-}
+import { formatInr } from '@/lib/format'
 
 export function PricingSection({ copy, language }) {
   const { pricing } = copy
@@ -112,21 +105,21 @@ export function PricingSection({ copy, language }) {
         )}
 
         {/* Plan Cards (live from API) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {plans.map((plan) => {
             const priceSuffix = billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth
             const hasSaving = plan.saveAmount > 0 && plan.regularPrice > plan.salePrice
 
             return (
-              <Card
-                key={plan.id}
-                className={cn(
-                  'relative flex flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-colors duration-150 ease-out motion-reduce:transition-none sm:p-8',
-                  plan.recommended
-                    ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
-                    : 'border-border hover:border-brand-navy/30 dark:hover:border-foreground/25',
-                )}
-              >
+              <li key={plan.id} className="flex">
+                <Card
+                  className={cn(
+                    'relative flex w-full flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-colors duration-150 ease-out motion-reduce:transition-none sm:p-8',
+                    plan.recommended
+                      ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
+                      : 'border-border hover:border-brand-navy/30 dark:hover:border-foreground/25',
+                  )}
+                >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-xl font-bold text-foreground">{plan.name}</h3>
@@ -199,10 +192,11 @@ export function PricingSection({ copy, language }) {
                     {plan.isTrial ? pricing.trialCta : pricing.choosePlanCta}
                   </a>
                 </Button>
-              </Card>
+                </Card>
+              </li>
             )
           })}
-        </div>
+        </ul>
 
         <p className="text-xs text-muted-foreground">{pricing.apiNote}</p>
       </div>

@@ -29,32 +29,33 @@ export function ProblemStrip({ copy }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
           {problems.items.map((item) => {
             const Icon = PROBLEM_ICONS[item.id] ?? AlertCircle
             return (
-              <Card
-                key={item.id}
-                className="flex flex-col justify-between gap-5 border-border bg-card p-6 shadow-brand transition-colors duration-150 ease-out hover:border-brand-navy/30 motion-reduce:transition-none dark:hover:border-foreground/25"
-              >
-                <div className="space-y-3.5">
-                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
-                    <Icon className="size-5" aria-hidden="true" />
+              <li key={item.id} className="flex">
+                <Card
+                  className="flex w-full flex-col justify-between gap-5 border-border bg-card p-6 shadow-brand transition-colors duration-150 ease-out hover:border-brand-navy/30 motion-reduce:transition-none dark:hover:border-foreground/25"
+                >
+                  <div className="space-y-3.5">
+                    <div className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
+                  <p className="border-t border-border pt-3.5 text-xs font-semibold text-brand-orange-dark dark:text-brand-orange-light">
+                    {item.mapsTo}
                   </p>
-                </div>
-                <p className="border-t border-border pt-3.5 text-xs font-semibold text-brand-orange-dark dark:text-brand-orange-light">
-                  {item.mapsTo}
-                </p>
-              </Card>
+                </Card>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </div>
     </section>
   )
