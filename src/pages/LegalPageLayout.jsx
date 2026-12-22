@@ -54,6 +54,7 @@ const LEGAL_NAV_LABELS = {
   '/privacy': { en: 'Privacy Policy', hi: 'गोपनीयता नीति' },
   '/terms': { en: 'Terms of Use', hi: 'उपयोग की शर्तें' },
   '/account-deletion': { en: 'Account deletion', hi: 'खाता हटाएँ' },
+  '/support': { en: 'Support', hi: 'सहायता' },
 }
 
 // Subtle highlight for [bracketed placeholders] pending legal review.

@@ -548,6 +548,166 @@ const PAGES = {
       ],
     },
   },
+  '/support': {
+    en: {
+      eyebrow: 'Help & Support',
+      title: 'Support',
+      subtitle:
+        'Get help with sign-in, daily deliveries, monthly bills, UPI payments, supplier plans, or your Supply Marg account.',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'In-app support tickets' },
+        { Icon: Smartphone, label: 'English & Hindi help' },
+        { Icon: CreditCard, label: 'Direct UPI billing guidance' },
+      ],
+      cta: {
+        heading: 'Still need help?',
+        body: `Email ${CONTACT_EMAIL} with your registered mobile number and a short description of your issue.`,
+        secondary: { path: '/account-deletion', label: 'Account deletion', Icon: Trash2 },
+      },
+      sections: [
+        {
+          id: 'contact-support',
+          num: '01',
+          heading: 'Contact our team',
+          body: [
+            `Reach Supply Marg support by email at ${CONTACT_EMAIL}, or raise a support ticket directly inside the app.`,
+            'To help us resolve your issue faster, include your registered mobile number, your role (supplier, customer, or delivery staff), and a brief summary or screenshot of the issue.',
+          ],
+        },
+        {
+          id: 'account-signin',
+          num: '02',
+          heading: 'Account & sign-in help',
+          items: [
+            'OTP sign-in: make sure your 10-digit mobile number is entered correctly and your phone has network coverage to receive SMS.',
+            'Temporary lock: after repeated failed sign-in attempts, your account locks briefly for security. Wait a few minutes before trying again.',
+            'Profile updates: update your name, address, preferred language, and delivery location anytime inside the app.',
+          ],
+        },
+        {
+          id: 'deliveries-routes',
+          num: '03',
+          heading: 'Deliveries, routes & staff',
+          items: [
+            'Missing or wrong entry: suppliers can correct daily delivery quantities and mark skipped days in the delivery log.',
+            'Routes and shifts: suppliers can assign morning or evening routes to delivery staff and track completed rounds.',
+            'Customer requests: new connection requests appear in the supplier dashboard for review and acceptance.',
+          ],
+        },
+        {
+          id: 'bills-payments',
+          num: '04',
+          heading: 'Bills & UPI payments',
+          items: [
+            'Direct payments: customers pay suppliers directly (for example via UPI). Supply Marg records these payments and does not hold the money.',
+            'Payment status: every recorded payment shows a clear status — pending, confirmed, or denied with a reason if denied.',
+            'Corrections: if a payment entry looks wrong, submit a payment correction request with remarks inside the app.',
+          ],
+          callout:
+            'For refunds, pricing, or delivery disputes, please contact your supplier directly.',
+        },
+        {
+          id: 'plans-invoices',
+          num: '05',
+          heading: 'Supplier plans & invoices',
+          items: [
+            'Customers use Supply Marg free of charge. Only suppliers subscribe to monthly or yearly plans.',
+            'Supplier plan payments are billed via Razorpay, and subscription invoices are available inside the app.',
+            'Questions about customer or staff limits on your plan can be raised through an in-app support ticket.',
+          ],
+        },
+        {
+          id: 'privacy-deletion',
+          num: '06',
+          heading: 'Privacy & account deletion',
+          items: [
+            'To permanently delete your account, open your profile in the app and choose Delete account (confirmed via OTP).',
+            'If you cannot access the app, review our Account deletion page or email your request from your registered address.',
+            `For privacy questions or data requests, email ${CONTACT_EMAIL}.`,
+          ],
+        },
+      ],
+    },
+    hi: {
+      eyebrow: 'मदद और सहायता',
+      title: 'सहायता',
+      subtitle:
+        'साइन-इन, दैनिक डिलीवरी, मासिक बिल, UPI भुगतान, सप्लायर प्लान या अपने सप्लाई मार्ग खाते से जुड़ी किसी भी मदद के लिए।',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'ऐप में सपोर्ट टिकट' },
+        { Icon: Smartphone, label: 'अंग्रेज़ी और हिन्दी सहायता' },
+        { Icon: CreditCard, label: 'सीधी UPI बिलिंग मदद' },
+      ],
+      cta: {
+        heading: 'अभी भी मदद चाहिए?',
+        body: `अपने पंजीकृत मोबाइल नंबर और समस्या के संक्षिप्त विवरण के साथ ${CONTACT_EMAIL} पर ईमेल करें।`,
+        secondary: { path: '/account-deletion', label: 'खाता हटाएँ', Icon: Trash2 },
+      },
+      sections: [
+        {
+          id: 'contact-support',
+          num: '01',
+          heading: 'हमारी टीम से संपर्क करें',
+          body: [
+            `सप्लाई मार्ग सहायता टीम से ${CONTACT_EMAIL} पर ईमेल द्वारा संपर्क करें, या सीधे ऐप के अंदर से सपोर्ट टिकट बनाएँ।`,
+            'जल्दी समाधान के लिए ईमेल में अपना पंजीकृत मोबाइल नंबर, अपनी भूमिका (सप्लायर, ग्राहक या डिलीवरी स्टाफ़) और समस्या का संक्षिप्त विवरण लिखें।',
+          ],
+        },
+        {
+          id: 'account-signin',
+          num: '02',
+          heading: 'खाता और साइन-इन सहायता',
+          items: [
+            'OTP साइन-इन: जांचें कि आपका 10-अंकों का मोबाइल नंबर सही है और SMS प्राप्त करने के लिए नेटवर्क उपलब्ध है।',
+            'अस्थायी लॉक: बार-बार विफल प्रयासों के बाद सुरक्षा के लिए खाता थोड़ी देर के लिए लॉक हो जाता है। कुछ मिनट बाद पुनः प्रयास करें।',
+            'प्रोफ़ाइल अपडेट: आप ऐप में अपना नाम, पता, पसंदीदा भाषा और डिलीवरी लोकेशन कभी भी अपडेट कर सकते हैं।',
+          ],
+        },
+        {
+          id: 'deliveries-routes',
+          num: '03',
+          heading: 'डिलीवरी, रूट और स्टाफ़',
+          items: [
+            'गलत या छूटी हुई एंट्री: सप्लायर दैनिक डिलीवरी लॉग में मात्रा सुधार सकते हैं और स्किप किए गए दिन मार्क कर सकते हैं।',
+            'रूट और शिफ्ट: सप्लायर सुबह या शाम की शिफ्ट के रूट डिलीवरी स्टाफ़ को सौंप सकते हैं और राउंड ट्रैक कर सकते हैं।',
+            'कनेक्शन अनुरोध: ग्राहकों के नए अनुरोध सप्लायर डैशबोर्ड में दिखाई देते हैं।',
+          ],
+        },
+        {
+          id: 'bills-payments',
+          num: '04',
+          heading: 'बिल और UPI भुगतान',
+          items: [
+            'सीधा भुगतान: ग्राहक सीधे सप्लायर को भुगतान करते हैं (जैसे UPI से)। सप्लाई मार्ग पैसा अपने पास नहीं रखता।',
+            'भुगतान स्थिति: हर दर्ज भुगतान की स्पष्ट स्थिति दिखती है — पेंडिंग, कन्फर्म्ड या कारण के साथ अस्वीकृत।',
+            'सुधार अनुरोध: यदि कोई भुगतान एंट्री गलत लगे, तो ऐप में टिप्पणी के साथ सुधार का अनुरोध भेजें।',
+          ],
+          callout:
+            'रिफ़ंड, कीमत या डिलीवरी से जुड़े सवालों के लिए कृपया सीधे अपने सप्लायर से संपर्क करें।',
+        },
+        {
+          id: 'plans-invoices',
+          num: '05',
+          heading: 'सप्लायर प्लान और इनवॉइस',
+          items: [
+            'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं। केवल सप्लायर मासिक या वार्षिक प्लान लेते हैं।',
+            'सप्लायर प्लान का भुगतान Razorpay से होता है और सब्सक्रिप्शन इनवॉइस ऐप में उपलब्ध हैं।',
+            'प्लान में ग्राहक या स्टाफ़ की सीमा से जुड़े किसी भी सवाल के लिए ऐप में सपोर्ट टिकट बनाएँ।',
+          ],
+        },
+        {
+          id: 'privacy-deletion',
+          num: '06',
+          heading: 'गोपनीयता और खाता हटाना',
+          items: [
+            'खाता स्थायी रूप से हटाने के लिए ऐप में प्रोफ़ाइल खोलें और "खाता हटाएं" चुनें (OTP द्वारा पुष्टि)।',
+            'यदि ऐप नहीं खुल रहा है, तो खाता हटाएँ पृष्ठ देखें या अपने पंजीकृत ईमेल से अनुरोध भेजें।',
+            `गोपनीयता से जुड़े किसी भी सवाल के लिए ${CONTACT_EMAIL} पर ईमेल करें।`,
+          ],
+        },
+      ],
+    },
+  },
 }
 
 const LANG_STORAGE_KEY = 'sm-lang'
