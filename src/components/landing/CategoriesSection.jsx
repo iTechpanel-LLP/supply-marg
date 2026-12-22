@@ -115,6 +115,8 @@ export function CategoriesSection({ copy, language }) {
                 type="button"
                 variant="outline"
                 size="sm"
+                aria-expanded={showAll}
+                aria-controls="catalogue-items-list"
                 onClick={() => setShowAll((prev) => !prev)}
                 className="gap-1.5 font-semibold"
               >
@@ -174,6 +176,7 @@ export function CategoriesSection({ copy, language }) {
 
           {status === 'ready' && items.length > 0 && (
             <ul
+              id="catalogue-items-list"
               aria-labelledby="catalogue-heading"
               className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4"
             >

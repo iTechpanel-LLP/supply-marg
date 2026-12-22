@@ -40,6 +40,12 @@ export function ContactSection({ copy }) {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
+      const firstInvalidId = nextErrors.name
+        ? 'contact-name'
+        : nextErrors.phone
+          ? 'contact-phone'
+          : 'contact-city'
+      document.getElementById(firstInvalidId)?.focus()
       return
     }
 
@@ -143,6 +149,7 @@ export function ContactSection({ copy }) {
                     <div className="space-y-1.5">
                       <label htmlFor="contact-name" className="text-sm font-semibold text-foreground">
                         {contact.nameLabel}
+                        <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
                       </label>
                       <Input
                         id="contact-name"
@@ -162,6 +169,7 @@ export function ContactSection({ copy }) {
                     <div className="space-y-1.5">
                       <label htmlFor="contact-phone" className="text-sm font-semibold text-foreground">
                         {contact.phoneLabel}
+                        <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
                       </label>
                       <div className="flex">
                         <span className="inline-flex h-11 items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm font-semibold text-muted-foreground">
@@ -212,6 +220,7 @@ export function ContactSection({ copy }) {
                     <div className="space-y-1.5">
                       <label htmlFor="contact-city" className="text-sm font-semibold text-foreground">
                         {contact.cityLabel}
+                        <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
                       </label>
                       <Input
                         id="contact-city"

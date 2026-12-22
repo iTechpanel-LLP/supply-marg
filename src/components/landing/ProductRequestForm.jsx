@@ -58,10 +58,24 @@ export function ProductRequestForm({ copy }) {
       </div>
 
       {submitted ? (
-        <p role="status" className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <CheckCircle2 className="size-5" aria-hidden="true" />
-          {categories.requestSuccess}
-        </p>
+        <div role="status" className="flex flex-wrap items-center justify-between gap-3">
+          <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+            <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
+            {categories.requestSuccess}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setSubmitted(false)
+              setSendFailed(false)
+              setErrors({})
+            }}
+          >
+            {categories.requestAnother ?? 'Add another'}
+          </Button>
+        </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
           <div className="space-y-1">

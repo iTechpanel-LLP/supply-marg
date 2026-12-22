@@ -101,7 +101,10 @@ export function HeroSection({ copy }) {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none lg:pl-4">
+        <div
+          aria-hidden="true"
+          className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none lg:pl-4"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-8 top-6 bottom-2 rounded-[3rem] bg-brand-orange/10 blur-2xl"

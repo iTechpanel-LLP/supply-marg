@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   BarChart3,
   Bell,
@@ -33,6 +33,18 @@ const MORE_SUPPLIER_ICONS = [Users, BarChart3, MessageSquareHeart, Building2, Li
 export function FeaturesSection({ copy }) {
   const { features } = copy
   const [activeTab, setActiveTab] = useState('suppliers')
+
+  // When navigating to #suppliers via header/footer links, ensure the Suppliers tab is shown.
+  useEffect(() => {
+    const syncSupplierHash = () => {
+      if (window.location.hash === '#suppliers') {
+        setActiveTab('suppliers')
+      }
+    }
+    syncSupplierHash()
+    window.addEventListener('hashchange', syncSupplierHash)
+    return () => window.removeEventListener('hashchange', syncSupplierHash)
+  }, [])
 
   const currentCards = features.cards[activeTab] ?? features.cards.suppliers
   const currentIcons = TAB_ICONS[activeTab] ?? TAB_ICONS.suppliers
