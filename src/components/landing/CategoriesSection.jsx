@@ -133,7 +133,7 @@ export function CategoriesSection({ copy, language }) {
             >
               {visibleItems.map((item) => {
                 const photo = item?.image || null
-                const showPhoto = Boolean(photo && !failedImages.has(item.id))
+                const showPhoto = Boolean(photo && !failedImages.has(photo))
                 return (
                   <li
                     key={item.id}
@@ -147,9 +147,9 @@ export function CategoriesSection({ copy, language }) {
                           loading="lazy"
                           onError={() =>
                             setFailedImages((prev) => {
-                              if (prev.has(item.id)) return prev
+                              if (prev.has(photo)) return prev
                               const next = new Set(prev)
-                              next.add(item.id)
+                              next.add(photo)
                               return next
                             })
                           }
