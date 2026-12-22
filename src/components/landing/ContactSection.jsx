@@ -1,0 +1,295 @@
+import { useEffect, useRef, useState } from 'react'
+import { CheckCircle2, Mail, MapPin } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { buildFallbackMailto, LeadsNotConfiguredError, submitLead } from '@/lib/leads'
+
+export function ContactSection({ copy }) {
+  const { contact } = copy
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    businessType: 'dairy',
+    city: '',
+    message: '',
+  })
+  const [errors, setErrors] = useState({})
+  const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(null)
+  const pendingFocusIdRef = useRef(null)
+
+  useEffect(() => {
+    if (!pendingFocusIdRef.current) return
+    const target = document.getElementById(pendingFocusIdRef.current)
+    pendingFocusIdRef.current = null
+    target?.focus()
+  }, [errors])
+
+  const handleChange = (field) => (event) => {
+    const value = event.target.value
+    setForm((prev) => ({ ...prev, [field]: value }))
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }))
+    }
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    const nextErrors = {}
+
+    if (!form.name.trim()) nextErrors.name = contact.requiredError
+    if (!form.city.trim()) nextErrors.city = contact.requiredError
+    const digits = form.phone.replace(/\D/g, '')
+    if (digits.length !== 10) {
+      nextErrors.phone = contact.phoneError
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      pendingFocusIdRef.current = nextErrors.name
+        ? 'contact-name'
+        : nextErrors.phone
+          ? 'contact-phone'
+          : 'contact-city'
+      setErrors(nextErrors)
+      return
+    }
+
+    setSending(true)
+    setSendError(null)
+    try {
+      // Show success only once the enquiry is actually saved.
+      await submitLead('contact', {
+        ...form,
+        name: form.name.trim(),
+        city: form.city.trim(),
+        message: form.message.trim(),
+        phone: digits,
+      })
+      setSubmitted(true)
+    } catch (error) {
+      setSendError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
+    } finally {
+      setSending(false)
+    }
+  }
+
+  const handleReset = () => {
+    setSubmitted(false)
+    setErrors({})
+    setSendError(null)
+    setForm({ name: '', phone: '', businessType: 'dairy', city: '', message: '' })
+  }
+
+  const fallbackHref = buildFallbackMailto(contact.heading, [
+    `Name: ${form.name}`,
+    `Mobile: +91 ${form.phone}`,
+    `City: ${form.city}`,
+    `Business: ${form.businessType}`,
+    form.message,
+  ])
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-20 bg-background py-16 sm:py-20"
+    >
+      <div className="page-container">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Info */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="space-y-2">
+              <h2
+                id="contact-heading"
+                className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+              >
+                {contact.heading}
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {contact.subtitle}
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-2 text-sm text-muted-foreground">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
+                  <Mail className="size-4" aria-hidden="true" />
+                </span>
+                <a href="mailto:support@supplymarg.com" className="hover:text-foreground hover:underline underline-offset-4">
+                  support@supplymarg.com
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
+                  <MapPin className="size-4" aria-hidden="true" />
+                </span>
+                <span>India</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Lead Form */}
+          <div className="lg:col-span-7">
+            <Card className="border-border bg-card p-6 shadow-brand sm:p-8">
+              {submitted ? (
+                <div role="status" className="space-y-4 py-6 text-center">
+                  <div className="mx-auto inline-flex size-12 items-center justify-center rounded-full bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
+                    <CheckCircle2 className="size-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    {contact.successTitle}
+                  </h3>
+                  <p className="mx-auto max-w-md text-sm text-muted-foreground">
+                    {contact.successBody}
+                  </p>
+                  <div className="pt-2">
+                    <Button type="button" variant="outline" onClick={handleReset}>
+                      {contact.anotherBtn}
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-name" className="text-sm font-semibold text-foreground">
+                        {contact.nameLabel}
+                        <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
+                      </label>
+                      <Input
+                        id="contact-name"
+                        value={form.name}
+                        onChange={handleChange('name')}
+                        placeholder={contact.namePlaceholder}
+                        className="h-11"
+                        required
+                        aria-invalid={errors.name ? true : undefined}
+                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                      />
+                      {errors.name && (
+                        <p id="contact-name-error" className="text-xs font-medium text-destructive">{errors.name}</p>
+                      )}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-phone" className="text-sm font-semibold text-foreground">
+                        {contact.phoneLabel}
+                        <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
+                      </label>
+                      <div className="flex">
+                        <span className="inline-flex h-11 items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm font-semibold text-muted-foreground">
+                          +91
+                        </span>
+                        <Input
+                          id="contact-phone"
+                          type="tel"
+                          inputMode="tel"
+                          maxLength={10}
+                          value={form.phone}
+                          onChange={handleChange('phone')}
+                          placeholder={contact.phonePlaceholder}
+                          className="h-11 rounded-l-none font-mono"
+                          required
+                          aria-invalid={errors.phone ? true : undefined}
+                          aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                        />
+                      </div>
+                      {errors.phone && (
+                        <p id="contact-phone-error" className="text-xs font-medium text-destructive">{errors.phone}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-business"
+                        className="text-sm font-semibold text-foreground"
+                      >
+                        {contact.businessLabel}
+                      </label>
+                      <select
+                        id="contact-business"
+                        value={form.businessType}
+                        onChange={handleChange('businessType')}
+                        className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      >
+                        {contact.businessOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-city" className="text-sm font-semibold text-foreground">
+                        {contact.cityLabel}
+                        <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
+                      </label>
+                      <Input
+                        id="contact-city"
+                        value={form.city}
+                        onChange={handleChange('city')}
+                        placeholder={contact.cityPlaceholder}
+                        className="h-11"
+                        required
+                        aria-invalid={errors.city ? true : undefined}
+                        aria-describedby={errors.city ? 'contact-city-error' : undefined}
+                      />
+                      {errors.city && (
+                        <p id="contact-city-error" className="text-xs font-medium text-destructive">{errors.city}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-sm font-semibold text-foreground"
+                    >
+                      {contact.messageLabel}
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      value={form.message}
+                      onChange={handleChange('message')}
+                      placeholder={contact.messagePlaceholder}
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    />
+                  </div>
+
+                  <div className="space-y-3 pt-2">
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={sending}
+                      className="w-full bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90 sm:w-auto"
+                    >
+                      {sending ? contact.submitting : contact.submit}
+                    </Button>
+
+                    {sendError && (
+                      <div role="alert" className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-foreground">
+                        <p>{contact.sendFailed}</p>
+                        {sendError && (
+                          <a href={fallbackHref} className="inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4 dark:text-brand-orange-light">
+                            {contact.emailInstead}
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </form>
+              )}
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+

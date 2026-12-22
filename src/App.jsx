@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { HeroSection } from '@/components/landing/HeroSection'
-import { ProblemStrip } from '@/components/landing/ProblemStrip'
 import { FeaturesSection } from '@/components/landing/FeaturesSection'
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
 import { CategoriesSection } from '@/components/landing/CategoriesSection'
@@ -9,15 +8,16 @@ import { PricingSection } from '@/components/landing/PricingSection'
 import { TrustSection } from '@/components/landing/TrustSection'
 import { DownloadSection } from '@/components/landing/DownloadSection'
 import { FaqSection } from '@/components/landing/FaqSection'
+import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { MobileStickyCta } from '@/components/landing/MobileStickyCta'
 import { LANDING_COPY } from '@/data/landingContent'
 import { LegalPage } from '@/pages/LegalPages'
 import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
 
-const OBSERVED_SECTION_IDS = ['features', 'how', 'pricing', 'faq']
+const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'how', 'pricing', 'faq', 'contact']
 
-// ?lang= wins, then the saved choice, then the device language.
+// ?lang= wins, then saved choice, then device language.
 function getInitialLanguage() {
   const param = new URLSearchParams(window.location.search).get('lang')
   if (param === 'en' || param === 'hi') return param
@@ -46,7 +46,6 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
-    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
   }, [dark])
 
   useEffect(() => {
@@ -67,7 +66,12 @@ export default function App() {
   }, [language])
 
   useEffect(() => {
+    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
+  }, [dark])
+
+  useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -79,13 +83,16 @@ export default function App() {
       },
       { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
     )
+
     for (const id of OBSERVED_SECTION_IDS) {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     }
+
     return () => observer.disconnect()
   }, [])
 
+  // Legal pages are served from their own paths (/privacy, /terms, /account-deletion).
   const pathname = window.location.pathname.replace(/\/+$/, '')
   if (LEGAL_PAGE_PATHS.includes(pathname)) {
     return (
@@ -98,17 +105,20 @@ export default function App() {
   }
 
   return (
-    <div id="top" className="min-h-screen overflow-x-hidden bg-background pb-20 text-foreground md:pb-0">
+    <div
+      id="top"
+      className="min-h-screen overflow-x-hidden bg-background pb-20 text-foreground transition-colors md:pb-0"
+    >
       <Header
         language={language}
         onLanguageChange={setLanguage}
         dark={dark}
-        onToggleDark={() => setDark((value) => !value)}
+        onToggleDark={() => setDark((d) => !d)}
         activeSection={activeSection}
       />
+
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection copy={copy} />
-        <ProblemStrip copy={copy} />
         <FeaturesSection copy={copy} />
         <HowItWorksSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />
@@ -116,8 +126,10 @@ export default function App() {
         <TrustSection copy={copy} />
         <DownloadSection copy={copy} />
         <FaqSection copy={copy} language={language} />
+        <ContactSection copy={copy} />
       </main>
-      <Footer copy={copy} />
+
+      <Footer copy={copy} language={language} />
       <MobileStickyCta copy={copy} />
     </div>
   )

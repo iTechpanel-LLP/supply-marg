@@ -1,373 +1,602 @@
-import { ArrowLeft, Moon, Sun } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
-import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
+import {
+  CreditCard,
+  FileText,
+  Scale,
+  Shield,
+  ShieldCheck,
+  Smartphone,
+  Trash2,
+  UserCheck,
+} from 'lucide-react'
+import { LegalPageLayout } from '@/pages/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
 
-const DRAFT_NOTE = {
-  en: 'Draft pending legal review. Items in [square brackets] must be completed before publishing.',
-  hi: 'यह ड्राफ्ट कानूनी समीक्षा के अधीन है। प्रकाशित करने से पहले [कोष्ठक] वाले विवरण भरें।',
-}
-const LAST_UPDATED = {
-  en: 'Last updated: [add date before launch]',
-  hi: 'अंतिम अपडेट: [लॉन्च से पहले तारीख जोड़ें]',
-}
-const UI = {
-  en: {
-    back: 'Back to Supply Marg',
-    switchTo: 'हिन्दी',
-    switchLabel: 'Switch to Hindi',
-    nav: 'Legal pages',
-    lightLabel: 'Switch to light mode',
-    darkLabel: 'Switch to dark mode',
-  },
-  hi: {
-    back: 'सप्लाई मार्ग पर वापस',
-    switchTo: 'English',
-    switchLabel: 'Switch to English',
-    nav: 'कानूनी पृष्ठ',
-    lightLabel: 'लाइट मोड चालू करें',
-    darkLabel: 'डार्क मोड चालू करें',
-  },
-}
-
 const PAGES = {
   '/privacy': {
     en: {
+      eyebrow: 'Privacy & Data Protection',
       title: 'Privacy Policy',
+      subtitle:
+        'How Supply Marg collects, uses, and protects your information across our app and website.',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'We never sell data' },
+        { Icon: CreditCard, label: 'Direct UPI payments' },
+        { Icon: Trash2, label: 'Delete account anytime' },
+      ],
+      cta: {
+        heading: 'Questions about your privacy?',
+        body: `Email our team at ${CONTACT_EMAIL}, go back to the home page, or manage account deletion.`,
+        secondary: { path: '/account-deletion', label: 'Account deletion', Icon: Trash2 },
+      },
       sections: [
         {
+          id: 'who-we-are',
+          num: '01',
           heading: 'Who we are',
           body: [
-            `Supply Marg is operated by ${OPERATOR} ("we"). This policy covers the Supply Marg app and website.`,
-            `Questions or requests: ${CONTACT_EMAIL}. Grievance officer: [name, email, phone]. Registered address: [address].`,
+            `Supply Marg is operated by ${OPERATOR}. This policy covers the Supply Marg mobile app and website.`,
+            `For any privacy question or request, contact us at ${CONTACT_EMAIL}.`,
           ],
         },
         {
+          id: 'what-we-collect',
+          num: '02',
           heading: 'What we collect',
-          body: [
-            'Account: mobile number (used for one-time-password sign-in), name, profile photo, and preferred language.',
-            'Profile and delivery: email, address, optional alternate phone number, and the map coordinates of your delivery location.',
-            'Devices: device identifier, device name, app and OS version, push-notification token, and notification settings.',
-            'Sign-in and security: one-time-password requests, session records (IP address, browser or app details), and failed sign-in attempts.',
-            'Deliveries and payments: delivery records, items, quantities, routes and shifts, and payments recorded between customers and suppliers, including amount, method, UPI ID, remarks and payment proof.',
-            'Support and feedback: support tickets, connection requests and messages, and supplier ratings and reviews.',
+          items: [
+            'Account details: mobile number (for OTP sign-in), name, profile photo, and preferred language.',
+            'Delivery details: email, address, optional alternate phone number, and delivery location coordinates.',
+            'Device details: device identifier, app and OS version, and push-notification settings.',
+            'Sign-in and security: OTP requests, session records, and failed sign-in attempts.',
+            'Deliveries and payments: delivery logs, items, quantities, routes, shifts, and recorded payments (amount, method, UPI ID, remarks, and proof).',
+            'Support and feedback: support tickets, connection requests, and supplier reviews.',
+            'Website requests: item details submitted through the product request form (item name and unit), and enquiries sent through the contact form (name, mobile number, business type, city, and message).',
           ],
         },
         {
+          id: 'how-we-use-it',
+          num: '03',
           heading: 'How we use it',
           body: [
-            'To sign you in, run daily delivery records, calculate monthly bills, record payments, send in-app and push notifications, answer support tickets, and protect accounts from misuse.',
-            'We do not sell personal data or use it for advertising.',
+            'We use your information to sign you in, run daily delivery records, calculate monthly bills, record payments, send essential notifications, answer support tickets, and protect accounts from misuse.',
           ],
+          callout: 'We do not sell personal data or use it for third-party advertising.',
         },
         {
+          id: 'who-sees-your-data',
+          num: '04',
           heading: 'Who sees your data',
-          body: [
-            'Your connected suppliers see the details they need to deliver to you and to bill you: your name, phone number, address, delivery records, and payments.',
-            'Supply Marg staff see account data to provide support and carry out approvals and audits.',
-            'Service providers process data for us: Razorpay for subscription payments, push-notification services, and cloud hosting [confirm providers].',
+          items: [
+            'Connected suppliers see the details needed to deliver and bill you: your name, phone number, address, delivery records, and payments.',
+            'Supply Marg staff access account data only to provide support and maintain service quality.',
+            'Trusted service providers help us run payments, push notifications, and cloud hosting.',
           ],
         },
         {
+          id: 'retention',
+          num: '05',
           heading: 'How long we keep it',
-          body: [
+          items: [
             'While your account is active, we keep your data to run the service.',
-            'Financial, invoice, subscription and delivery history is kept after account deletion, for accounting, tax and dispute reasons, for [retention period].',
-            'Sign-in records and activity logs are kept for [retention period] for security.',
+            'Transaction, invoice, and delivery records may be retained as needed for accounting, tax, and dispute resolution.',
+            'Security and sign-in logs are kept only as long as needed to protect accounts.',
           ],
         },
         {
+          id: 'your-rights',
+          num: '06',
           heading: 'Your rights',
-          body: [
-            'You can view and correct your profile in the app, and you can delete your account (see the account deletion page).',
-            'You can turn off push notifications in your device settings at any time.',
-            `To exercise any other right, email ${CONTACT_EMAIL}. We respond within [number] days.`,
+          items: [
+            'View and update your profile directly in the app, and delete your account anytime.',
+            'Turn off push notifications in your device settings whenever you prefer.',
+            `Reach us at ${CONTACT_EMAIL} for any other privacy request.`,
           ],
         },
         {
-          heading: 'Children',
-          body: ['Supply Marg is for adults who run or receive daily deliveries. We do not knowingly collect data from children under [age].'],
-        },
-        {
+          id: 'security',
+          num: '07',
           heading: 'Security',
           body: [
-            'Sign-in uses one-time passwords. Session tokens are stored only as hashes, expire, and can be revoked. Repeated failed sign-in attempts lock the account for a short period.',
-            'No system is perfectly secure. Tell us at once if you think your account is compromised.',
+            'Sign-in uses one-time passwords (OTP). Session tokens are stored securely as hashes, expire automatically, and can be revoked. Repeated failed attempts temporarily lock the account.',
+            'If you suspect unauthorised access, please contact us right away.',
           ],
         },
         {
+          id: 'changes',
+          num: '08',
           heading: 'Changes to this policy',
-          body: ['We will post changes on this page and update the date above. Material changes will be notified in the app before they take effect.'],
+          body: [
+            'Updates will be posted on this page. Material changes will be notified inside the app before they take effect.',
+          ],
         },
       ],
     },
     hi: {
+      eyebrow: 'गोपनीयता और डेटा सुरक्षा',
       title: 'गोपनीयता नीति',
+      subtitle:
+        'सप्लाई मार्ग ऐप और वेबसाइट पर आपकी जानकारी कैसे एकत्र, उपयोग और सुरक्षित रखी जाती है।',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'डेटा कभी नहीं बेचते' },
+        { Icon: CreditCard, label: 'सीधा UPI भुगतान' },
+        { Icon: Trash2, label: 'कभी भी खाता हटाएँ' },
+      ],
+      cta: {
+        heading: 'गोपनीयता से जुड़ा कोई सवाल?',
+        body: `${CONTACT_EMAIL} पर ईमेल करें, होम पेज पर वापस जाएँ या खाता हटाएँ पृष्ठ देखें।`,
+        secondary: { path: '/account-deletion', label: 'खाता हटाएँ', Icon: Trash2 },
+      },
       sections: [
         {
+          id: 'who-we-are',
+          num: '01',
           heading: 'हम कौन हैं',
           body: [
-            `सप्लाई मार्ग का संचालन ${OPERATOR} ("हम") करता है। यह नीति सप्लाई मार्ग ऐप और वेबसाइट पर लागू होती है।`,
-            `प्रश्न या अनुरोध: ${CONTACT_EMAIL}. शिकायत अधिकारी: [नाम, ईमेल, फ़ोन]. पंजीकृत पता: [पता].`,
+            `सप्लाई मार्ग का संचालन ${OPERATOR} करता है। यह नीति सप्लाई मार्ग ऐप और वेबसाइट पर लागू होती है।`,
+            `किसी भी गोपनीयता प्रश्न या अनुरोध के लिए ${CONTACT_EMAIL} पर संपर्क करें।`,
           ],
         },
         {
+          id: 'what-we-collect',
+          num: '02',
           heading: 'हम कौन-सी जानकारी लेते हैं',
-          body: [
-            'खाता: मोबाइल नंबर (वन-टाइम पासवर्ड से साइन-इन के लिए), नाम, प्रोफ़ाइल फ़ोटो और पसंदीदा भाषा।',
-            'प्रोफ़ाइल और डिलीवरी: ईमेल, पता, वैकल्पिक दूसरा फ़ोन नंबर और डिलीवरी स्थान के मैप निर्देशांक।',
-            'डिवाइस: डिवाइस पहचानकर्ता, डिवाइस का नाम, ऐप और OS संस्करण, पुश-नोटिफ़िकेशन टोकन और नोटिफ़िकेशन सेटिंग्स।',
-            'साइन-इन और सुरक्षा: वन-टाइम पासवर्ड अनुरोध, सेशन रिकॉर्ड (IP पता, ब्राउज़र या ऐप की जानकारी) और विफल साइन-इन प्रयास।',
-            'डिलीवरी और भुगतान: डिलीवरी रिकॉर्ड, आइटम, मात्रा, रूट और शिफ्ट, तथा ग्राहक और सप्लायर के बीच दर्ज भुगतान, जिसमें राशि, तरीका, UPI ID, टिप्पणी और भुगतान का प्रमाण शामिल है।',
-            'सहायता और फ़ीडबैक: सहायता टिकट, कनेक्शन अनुरोध और संदेश, तथा सप्लायर की रेटिंग और समीक्षा।',
+          items: [
+            'खाता विवरण: मोबाइल नंबर (OTP साइन-इन के लिए), नाम, प्रोफ़ाइल फ़ोटो और पसंदीदा भाषा।',
+            'डिलीवरी विवरण: ईमेल, पता, वैकल्पिक दूसरा फ़ोन नंबर और डिलीवरी लोकेशन।',
+            'डिवाइस विवरण: डिवाइस पहचानकर्ता, ऐप और OS संस्करण, तथा पुश-नोटिफ़िकेशन सेटिंग्स।',
+            'साइन-इन और सुरक्षा: OTP अनुरोध, सेशन रिकॉर्ड और विफल साइन-इन प्रयास।',
+            'डिलीवरी और भुगतान: डिलीवरी लॉग, आइटम, मात्रा, रूट, शिफ्ट और दर्ज भुगतान (राशि, तरीका, UPI ID, टिप्पणी और प्रमाण)।',
+            'सहायता और फ़ीडबैक: सपोर्ट टिकट, कनेक्शन अनुरोध और सप्लायर समीक्षाएँ।',
+            'वेबसाइट अनुरोध: प्रोडक्ट अनुरोध फ़ॉर्म से भेजे गए विवरण (आइटम नाम और यूनिट), तथा संपर्क फ़ॉर्म की पूछताछ (नाम, मोबाइल नंबर, व्यवसाय प्रकार, शहर और संदेश)।',
           ],
         },
         {
+          id: 'how-we-use-it',
+          num: '03',
           heading: 'हम जानकारी का उपयोग कैसे करते हैं',
           body: [
-            'साइन-इन करने, दैनिक डिलीवरी रिकॉर्ड रखने, मासिक बिल बनाने, भुगतान दर्ज करने, ऐप और पुश नोटिफ़िकेशन भेजने, सहायता टिकटों का जवाब देने और खातों को दुरुपयोग से बचाने के लिए।',
-            'हम व्यक्तिगत डेटा नहीं बेचते और विज्ञापन के लिए उपयोग नहीं करते।',
+            'साइन-इन करने, दैनिक डिलीवरी रिकॉर्ड रखने, मासिक बिल बनाने, भुगतान दर्ज करने, ज़रूरी नोटिफ़िकेशन भेजने, सपोर्ट टिकटों का जवाब देने और खातों की सुरक्षा के लिए।',
           ],
+          callout: 'हम व्यक्तिगत डेटा नहीं बेचते और तृतीय-पक्ष विज्ञापन के लिए इसका उपयोग नहीं करते।',
         },
         {
+          id: 'who-sees-your-data',
+          num: '04',
           heading: 'आपका डेटा कौन देखता है',
-          body: [
-            'आपसे जुड़े सप्लायर डिलीवरी और बिलिंग के लिए ज़रूरी विवरण देखते हैं: आपका नाम, फ़ोन नंबर, पता, डिलीवरी रिकॉर्ड और भुगतान।',
-            'सप्लाई मार्ग के कर्मचारी सहायता, स्वीकृति और ऑडिट के लिए खाता डेटा देखते हैं।',
-            'सेवा प्रदाता हमारे लिए डेटा संसाधित करते हैं: सब्सक्रिप्शन भुगतान के लिए Razorpay, पुश-नोटिफ़िकेशन सेवा और क्लाउड होस्टिंग [प्रदाता की पुष्टि करें]।',
+          items: [
+            'आपसे जुड़े सप्लायर डिलीवरी और बिलिंग के लिए ज़रूरी विवरण देखते हैं: नाम, फ़ोन नंबर, पता, डिलीवरी रिकॉर्ड और भुगतान।',
+            'सप्लाई मार्ग के कर्मचारी केवल सहायता और सेवा गुणवत्ता के लिए खाता डेटा देखते हैं।',
+            'विश्वसनीय सेवा प्रदाता भुगतान, पुश नोटिफ़िकेशन और क्लाउड होस्टिंग में हमारी मदद करते हैं।',
           ],
         },
         {
+          id: 'retention',
+          num: '05',
           heading: 'हम डेटा कितने समय तक रखते हैं',
-          body: [
-            'जब तक आपका खाता सक्रिय है, हम सेवा चलाने के लिए डेटा रखते हैं।',
-            'खाता हटाने के बाद भी वित्तीय, इनवॉइस, सब्सक्रिप्शन और डिलीवरी इतिहास लेखा, कर और विवाद के कारणों से [अवधि] तक रखा जाता है।',
-            'सुरक्षा के लिए साइन-इन रिकॉर्ड और गतिविधि लॉग [अवधि] तक रखे जाते हैं।',
+          items: [
+            'जब तक आपका खाता सक्रिय है, सेवा चलाने के लिए आपका डेटा सुरक्षित रखा जाता है।',
+            'लेखा, कर और विवाद समाधान के लिए आवश्यक लेन-देन, इनवॉइस और डिलीवरी रिकॉर्ड रखे जा सकते हैं।',
+            'सुरक्षा और साइन-इन लॉग केवल खाते की सुरक्षा के लिए आवश्यक समय तक रखे जाते हैं।',
           ],
         },
         {
+          id: 'your-rights',
+          num: '06',
           heading: 'आपके अधिकार',
-          body: [
-            'आप ऐप में अपनी प्रोफ़ाइल देख और सुधार सकते हैं, और अपना खाता हटा सकते हैं (खाता हटाने वाला पृष्ठ देखें)।',
-            'आप किसी भी समय अपने डिवाइस सेटिंग्स में पुश नोटिफ़िकेशन बंद कर सकते हैं।',
-            `अन्य किसी भी अधिकार के लिए ${CONTACT_EMAIL} पर ईमेल करें। हम [संख्या] दिनों के भीतर जवाब देते हैं।`,
+          items: [
+            'आप ऐप में अपनी प्रोफ़ाइल कभी भी देख और अपडेट कर सकते हैं, और अपना खाता हटा सकते हैं।',
+            'आप डिवाइस सेटिंग्स से पुश नोटिफ़िकेशन कभी भी बंद कर सकते हैं।',
+            `किसी भी अन्य गोपनीयता अनुरोध के लिए ${CONTACT_EMAIL} पर ईमेल करें।`,
           ],
         },
         {
-          heading: 'बच्चे',
-          body: ['सप्लाई मार्ग उन वयस्कों के लिए है जो दैनिक डिलीवरी चलाते या प्राप्त करते हैं। हम [आयु] से कम उम्र के बच्चों का डेटा जानबूझकर नहीं लेते।'],
-        },
-        {
+          id: 'security',
+          num: '07',
           heading: 'सुरक्षा',
           body: [
-            'साइन-इन वन-टाइम पासवर्ड से होता है। सेशन टोकन केवल हैश के रूप में संग्रहीत होते हैं, समाप्त होते हैं और रद्द किए जा सकते हैं। बार-बार विफल प्रयासों पर खाता कुछ समय के लिए लॉक हो जाता है।',
-            'कोई भी सिस्टम पूरी तरह सुरक्षित नहीं है। अगर आपको लगे कि खाता असुरक्षित है, तुरंत हमें बताएं।',
+            'साइन-इन वन-टाइम पासवर्ड (OTP) से होता है। सेशन टोकन सुरक्षित हैश के रूप में संग्रहीत होते हैं, समय पर समाप्त होते हैं और रद्द किए जा सकते हैं। बार-बार विफल प्रयासों पर खाता कुछ समय के लिए लॉक हो जाता है।',
+            'यदि आपको लगे कि आपका खाता असुरक्षित है, तो तुरंत हमें बताएं।',
           ],
         },
         {
+          id: 'changes',
+          num: '08',
           heading: 'इस नीति में बदलाव',
-          body: ['बदलाव इस पृष्ठ पर प्रकाशित होंगे और ऊपर की तारीख अपडेट होगी। महत्वपूर्ण बदलावों की सूचना लागू होने से पहले ऐप में दी जाएगी।'],
+          body: [
+            'बदलाव इस पृष्ठ पर प्रकाशित होंगे। महत्वपूर्ण बदलावों की सूचना लागू होने से पहले ऐप में दी जाएगी।',
+          ],
         },
       ],
     },
   },
   '/terms': {
     en: {
+      eyebrow: 'Legal · Service Terms',
       title: 'Terms of Use',
+      subtitle:
+        'Simple, transparent rules for suppliers, delivery staff, and customers using Supply Marg.',
+      trustPills: [
+        { Icon: UserCheck, label: 'Free for customers' },
+        { Icon: CreditCard, label: 'Direct UPI billing' },
+        { Icon: Scale, label: 'Governed by Indian law' },
+      ],
+      cta: {
+        heading: 'Questions about our terms?',
+        body: `Reach us at ${CONTACT_EMAIL}, go back to the home page, or review our Privacy Policy.`,
+        secondary: { path: '/privacy', label: 'Privacy Policy', Icon: Shield },
+      },
       sections: [
         {
+          id: 'using-supply-marg',
+          num: '01',
           heading: 'Using Supply Marg',
           body: [
-            'Supply Marg helps suppliers of daily-delivery goods (such as milk, bread, dairy, fruit and flowers) run routes, deliveries and monthly bills, and lets customers follow their deliveries and bills.',
-            'You must provide accurate details and keep your sign-in private. You are responsible for activity on your account.',
+            'Supply Marg helps daily-delivery suppliers run routes, deliveries, and monthly bills, and lets customers track their deliveries and bills.',
+            'Please provide accurate details and keep your sign-in private. You are responsible for activity on your account.',
           ],
         },
         {
+          id: 'your-content',
+          num: '02',
           heading: 'Your content',
           body: [
-            'You keep ownership of the data you enter, such as items, prices, customer records and reviews. You allow us to store and process it to run the service.',
-            'Do not post false, abusive or unlawful content. We may remove content and suspend accounts that break these terms.',
+            'You retain ownership of the data you enter, such as items, customer records, and reviews. You allow us to store and process it to run the service.',
+            'Do not post false, abusive, or unlawful content. We may suspend accounts that violate these terms.',
           ],
         },
         {
+          id: 'payments',
+          num: '03',
           heading: 'Payments between suppliers and customers',
           body: [
-            'Customers pay suppliers directly, for example by UPI. Supply Marg records these payments and does not hold the money.',
-            'Each supplier is responsible for its prices, delivery and refunds to its customers.',
+            'Each supplier is responsible for its pricing, delivery, and refunds to its customers.',
           ],
+          callout:
+            'Customers pay suppliers directly (for example by UPI). Supply Marg records payments and does not hold the money.',
         },
         {
+          id: 'plans-and-free-use',
+          num: '04',
           heading: 'Plans and free use',
-          body: [
+          items: [
             'Customers use Supply Marg free of charge.',
-            'Suppliers choose a plan (trial, monthly or yearly). Plan prices, customer and staff limits, and features are shown in the app and on the pricing section. Subscriptions are billed through Razorpay and invoices are available in the app.',
-            'Prices may change with notice. Changes do not affect a plan that has already been paid for the current period.',
+            'Suppliers choose a trial, monthly, or yearly plan. Plan limits and features are shown inside the app and on our pricing section.',
+            'Subscriptions are billed through Razorpay with invoices available in the app.',
           ],
         },
         {
-          heading: 'Listings and catalogue',
+          id: 'availability',
+          num: '05',
+          heading: 'Availability',
           body: [
-            'Catalogue items and plans shown on the website come from our live system. Listing a supplier or item is not an endorsement of that business.',
+            'We work to keep Supply Marg reliable and available, though uninterrupted service cannot be guaranteed.',
+            'We are not liable for losses arising from a supplier’s goods, pricing, or delivery.',
           ],
         },
         {
-          heading: 'Availability and liability',
-          body: [
-            'We work to keep Supply Marg available, but we do not guarantee uninterrupted service.',
-            'To the extent allowed by law, our liability is limited to the fees you paid us in the [period] before the claim. We are not liable for losses from a supplier’s goods, delivery or pricing.',
-          ],
-        },
-        {
+          id: 'ending-use',
+          num: '06',
           heading: 'Ending use',
           body: [
-            'You can stop using Supply Marg and delete your account at any time (see the account deletion page). We can suspend or close accounts that break these terms.',
+            'You may stop using Supply Marg and delete your account at any time. We may suspend or close accounts that breach these terms.',
           ],
         },
         {
+          id: 'governing-law',
+          num: '07',
           heading: 'Governing law',
-          body: ['These terms are governed by the laws of India. Courts at [city] have exclusive jurisdiction.'],
-        },
-        {
-          heading: 'Contact',
-          body: [`${OPERATOR}, [address]. Email ${CONTACT_EMAIL}.`],
+          body: [
+            `These terms are governed by the laws of India. Questions may be directed to ${CONTACT_EMAIL}.`,
+          ],
         },
       ],
     },
     hi: {
+      eyebrow: 'कानूनी · सेवा की शर्तें',
       title: 'उपयोग की शर्तें',
+      subtitle:
+        'सप्लाई मार्ग का उपयोग करने वाले सप्लायर्स, डिलीवरी स्टाफ़ और ग्राहकों के लिए सरल और स्पष्ट नियम।',
+      trustPills: [
+        { Icon: UserCheck, label: 'ग्राहकों के लिए मुफ़्त' },
+        { Icon: CreditCard, label: 'सीधा UPI भुगतान' },
+        { Icon: Scale, label: 'भारतीय कानून लागू' },
+      ],
+      cta: {
+        heading: 'हमारी शर्तों से जुड़ा कोई सवाल?',
+        body: `${CONTACT_EMAIL} पर ईमेल करें, होम पेज पर वापस जाएँ या गोपनीयता नीति देखें।`,
+        secondary: { path: '/privacy', label: 'गोपनीयता नीति', Icon: Shield },
+      },
       sections: [
         {
+          id: 'using-supply-marg',
+          num: '01',
           heading: 'सप्लाई मार्ग का उपयोग',
           body: [
-            'सप्लाई मार्ग दैनिक डिलीवरी वाले सामान (जैसे दूध, ब्रेड, डेयरी, फल और फूल) के सप्लायरों को रूट, डिलीवरी और मासिक बिल चलाने में मदद करता है, और ग्राहकों को अपनी डिलीवरी और बिल देखने देता है।',
-            'आपको सही जानकारी देनी होगी और अपना साइन-इन गोपनीय रखना होगा। अपने खाते की गतिविधि की ज़िम्मेदारी आपकी है।',
+            'सप्लाई मार्ग दैनिक डिलीवरी सप्लायरों को रूट, डिलीवरी और मासिक बिल चलाने में मदद करता है, और ग्राहकों को अपनी डिलीवरी व बिल देखने देता है।',
+            'कृपया सही जानकारी दें और अपना साइन-इन गोपनीय रखें। अपने खाते की गतिविधि की ज़िम्मेदारी आपकी है।',
           ],
         },
         {
+          id: 'your-content',
+          num: '02',
           heading: 'आपकी सामग्री',
           body: [
-            'आप अपनी दर्ज की गई जानकारी के मालिक रहते हैं, जैसे आइटम, कीमतें, ग्राहक रिकॉर्ड और समीक्षाएं। सेवा चलाने के लिए आप हमें इसे संग्रहीत और संसाधित करने की अनुमति देते हैं।',
-            'झूठी, अपमानजनक या गैरकानूनी सामग्री पोस्ट न करें। इन शर्तों के उल्लंघन पर हम सामग्री हटा सकते हैं और खाते निलंबित कर सकते हैं।',
+            'आप अपनी दर्ज की गई जानकारी (आइटम, ग्राहक रिकॉर्ड और समीक्षाएँ) के मालिक रहते हैं। सेवा चलाने के लिए आप हमें इसे संसाधित करने की अनुमति देते हैं।',
+            'झूठी, अपमानजनक या गैरकानूनी सामग्री पोस्ट न करें। उल्लंघन करने वाले खाते निलंबित किए जा सकते हैं।',
           ],
         },
         {
+          id: 'payments',
+          num: '03',
           heading: 'सप्लायर और ग्राहकों के बीच भुगतान',
           body: [
-            'ग्राहक सप्लायर को सीधे भुगतान करते हैं, जैसे UPI से। सप्लाई मार्ग इन भुगतानों को दर्ज करता है, पर पैसा अपने पास नहीं रखता।',
             'हर सप्लायर अपनी कीमतों, डिलीवरी और अपने ग्राहकों के रिफ़ंड के लिए ज़िम्मेदार है।',
           ],
+          callout:
+            'ग्राहक सप्लायर को सीधे भुगतान करते हैं (जैसे UPI से)। सप्लाई मार्ग भुगतान दर्ज करता है, पैसा अपने पास नहीं रखता।',
         },
         {
+          id: 'plans-and-free-use',
+          num: '04',
           heading: 'प्लान और निःशुल्क उपयोग',
-          body: [
+          items: [
             'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं।',
-            'सप्लायर ट्रायल, मासिक या वार्षिक प्लान चुनते हैं। प्लान की कीमतें, ग्राहक और स्टाफ़ की सीमाएं और सुविधाएं ऐप और कीमत वाले भाग में दिखाई जाती हैं। सब्सक्रिप्शन का बिल Razorpay से बनता है और इनवॉइस ऐप में उपलब्ध हैं।',
-            'कीमतें सूचना देकर बदली जा सकती हैं। बदलाव उस प्लान पर लागू नहीं होते जिसका वर्तमान अवधि का भुगतान हो चुका है।',
+            'सप्लायर ट्रायल, मासिक या वार्षिक प्लान चुनते हैं। सीमाएँ और सुविधाएँ ऐप और कीमत वाले भाग में दिखाई जाती हैं।',
+            'सब्सक्रिप्शन का बिल Razorpay से बनता है और इनवॉइस ऐप में उपलब्ध हैं।',
           ],
         },
         {
-          heading: 'सूची और कैटलॉग',
-          body: ['वेबसाइट पर दिखाए गए कैटलॉग आइटम और प्लान हमारे लाइव सिस्टम से आते हैं। किसी सप्लायर या आइटम को सूची में दिखाना उस व्यवसाय का समर्थन नहीं है।'],
-        },
-        {
-          heading: 'उपलब्धता और दायित्व',
+          id: 'availability',
+          num: '05',
+          heading: 'उपलब्धता',
           body: [
-            'हम सप्लाई मार्ग को उपलब्ध रखने का प्रयास करते हैं, पर निरंतर सेवा की गारंटी नहीं देते।',
-            'कानून की अनुमति की सीमा तक, हमारी देनदारी दावे से पहले [अवधि] में आपके द्वारा दिए गए शुल्क तक सीमित है। सप्लायर के सामान, डिलीवरी या कीमत से होने वाले नुकसान के लिए हम ज़िम्मेदार नहीं हैं।',
+            'हम सप्लाई मार्ग को उपलब्ध और भरोसेमंद रखने का प्रयास करते हैं, पर निरंतर सेवा की गारंटी नहीं देते।',
+            'सप्लायर के सामान, कीमत या डिलीवरी से होने वाले नुकसान के लिए हम ज़िम्मेदार नहीं हैं।',
           ],
         },
         {
+          id: 'ending-use',
+          num: '06',
           heading: 'उपयोग बंद करना',
-          body: ['आप कभी भी सप्लाई मार्ग का उपयोग बंद कर सकते हैं और अपना खाता हटा सकते हैं (खाता हटाने वाला पृष्ठ देखें)। इन शर्तों के उल्लंघन पर हम खाते निलंबित या बंद कर सकते हैं।'],
+          body: [
+            'आप कभी भी सप्लाई मार्ग का उपयोग बंद कर सकते हैं और अपना खाता हटा सकते हैं। इन शर्तों के उल्लंघन पर खाते बंद किए जा सकते हैं।',
+          ],
         },
         {
+          id: 'governing-law',
+          num: '07',
           heading: 'लागू कानून',
-          body: ['ये शर्तें भारत के कानूनों से शासित हैं। [शहर] की अदालतों का विशेष क्षेत्राधिकार होगा।'],
-        },
-        {
-          heading: 'संपर्क',
-          body: [`${OPERATOR}, [पता]। ईमेल ${CONTACT_EMAIL}।`],
+          body: [
+            `ये शर्तें भारत के कानूनों से शासित हैं। किसी भी प्रश्न के लिए ${CONTACT_EMAIL} पर संपर्क करें।`,
+          ],
         },
       ],
     },
   },
   '/account-deletion': {
     en: {
+      eyebrow: 'Account & Data Controls',
       title: 'Delete your account',
+      subtitle:
+        'How to permanently delete your Supply Marg account and what happens to your data.',
+      trustPills: [
+        { Icon: Smartphone, label: 'Delete right in app' },
+        { Icon: Trash2, label: 'Clear data removal' },
+        { Icon: ShieldCheck, label: 'OTP verified request' },
+      ],
+      cta: {
+        heading: 'Need help deleting your account?',
+        body: `Email ${CONTACT_EMAIL} with your registered mobile number, go back to home, or review our Privacy Policy.`,
+        secondary: { path: '/privacy', label: 'Privacy Policy', Icon: FileText },
+      },
       sections: [
         {
+          id: 'delete-from-app',
+          num: '01',
           heading: 'Delete from the app',
-          body: ['Open the app, go to your profile, and choose Delete account. You will confirm with a one-time password sent to your registered number.'],
+          body: [
+            'Open the app, go to your profile, and select Delete account. Confirm using the one-time password (OTP) sent to your registered mobile number.',
+          ],
         },
         {
+          id: 'request-by-email',
+          num: '02',
           heading: 'Request by email',
           body: [
-            `If you cannot open the app, email ${CONTACT_EMAIL} from the address you use with us, or write to us with the mobile number on your account and the reason for deletion (optional).`,
-            'For security, we may ask you to verify the request before we act on it.',
+            `If you cannot open the app, email ${CONTACT_EMAIL} with your registered mobile number. We may verify the request for security before taking action.`,
           ],
         },
         {
+          id: 'what-gets-deleted',
+          num: '03',
           heading: 'What gets deleted',
-          body: [
-            'Removed: your profile (email, address, alternate number, map location), devices and push tokens, sign-in sessions, notifications, connection requests and leads, supplier reviews you wrote, and support tickets for the role you are leaving.',
-            'Released: your mobile number is detached from the account so it can be used for a new account later.',
-            'Kept for legal and accounting reasons: payment, invoice, subscription, and delivery history, and any records other parties need to settle bills. These are kept for [retention period].',
+          items: [
+            'Removed: profile details, devices, push tokens, sign-in sessions, notifications, connection requests, reviews, and support tickets for that role.',
+            'Released: your mobile number is detached so it can be used again later.',
+            'Retained: payment, invoice, subscription, and delivery history required for accounting and settling records.',
           ],
         },
         {
-          heading: 'How long it takes',
-          body: [
-            'We review requests within [number] working days. Once approved, the removal runs as one batch and cannot be undone.',
-            '[Confirm before launch: whether outstanding bills must be settled before deletion.] Download your bill records before you request deletion.',
-          ],
-        },
-        {
+          id: 'if-supplier',
+          num: '04',
           heading: 'If you are a supplier',
-          body: [
-            'Deleting a supplier account also removes your business settings, payment (UPI) details, items, routes, staff assignments and reviews.',
-            'Your customers keep their delivery and bill history, and any unpaid bills must be settled before deletion. Supplier plan invoices are kept for accounting.',
+          items: [
+            'Deleting a supplier account removes your business settings, UPI details, items, routes, and staff assignments.',
+            'Your customers keep their past delivery and bill history. Please download your records before submitting a deletion request.',
           ],
         },
       ],
     },
     hi: {
+      eyebrow: 'खाता और डेटा नियंत्रण',
       title: 'अपना खाता हटाएँ',
+      subtitle:
+        'अपना सप्लाई मार्ग खाता स्थायी रूप से कैसे हटाएँ और आपके डेटा के साथ क्या होता है।',
+      trustPills: [
+        { Icon: Smartphone, label: 'सीधे ऐप से हटाएँ' },
+        { Icon: Trash2, label: 'साफ़ डेटा निष्कासन' },
+        { Icon: ShieldCheck, label: 'OTP से सत्यापित अनुरोध' },
+      ],
+      cta: {
+        heading: 'खाता हटाने में मदद चाहिए?',
+        body: `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें, होम पर वापस जाएँ या गोपनीयता नीति देखें।`,
+        secondary: { path: '/privacy', label: 'गोपनीयता नीति', Icon: FileText },
+      },
       sections: [
         {
+          id: 'delete-from-app',
+          num: '01',
           heading: 'ऐप से हटाएँ',
-          body: ['ऐप खोलें, प्रोफ़ाइल पर जाएं और "खाता हटाएं" चुनें। पंजीकृत नंबर पर भेजे गए वन-टाइम पासवर्ड से पुष्टि करें।'],
+          body: [
+            'ऐप खोलें, प्रोफ़ाइल पर जाएँ और "खाता हटाएं" चुनें। अपने पंजीकृत मोबाइल नंबर पर भेजे गए OTP से पुष्टि करें।',
+          ],
         },
         {
+          id: 'request-by-email',
+          num: '02',
           heading: 'ईमेल से अनुरोध करें',
           body: [
-            `अगर ऐप नहीं खुल रहा, तो जिस ईमेल से आप हमारे साथ हैं उससे ${CONTACT_EMAIL} पर लिखें, या अपने खाते के मोबाइल नंबर और (वैकल्पिक) कारण के साथ संदेश भेजें।`,
-            'सुरक्षा के लिए, कार्रवाई से पहले हम अनुरोध की पुष्टि मांग सकते हैं।',
+            `यदि ऐप नहीं खुल रहा है, तो अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें। सुरक्षा के लिए हम कार्रवाई से पहले अनुरोध की पुष्टि कर सकते हैं।`,
           ],
         },
         {
+          id: 'what-gets-deleted',
+          num: '03',
           heading: 'क्या हटाया जाएगा',
-          body: [
-            'हटाया जाएगा: आपकी प्रोफ़ाइल (ईमेल, पता, दूसरा नंबर, मैप स्थान), डिवाइस और पुश टोकन, साइन-इन सेशन, नोटिफ़िकेशन, कनेक्शन अनुरोध और लीड, आपकी लिखी सप्लायर समीक्षाएं, और जिस भूमिका को छोड़ रहे हैं उसके सहायता टिकट।',
-            'मुक्त किया जाएगा: आपका मोबाइल नंबर खाते से अलग कर दिया जाएगा, ताकि भविष्य में नए खाते के लिए उपलब्ध हो।',
-            'कानूनी और लेखा कारणों से रखा जाएगा: भुगतान, इनवॉइस, सब्सक्रिप्शन और डिलीवरी इतिहास, और बिल निपटाने के लिए ज़रूरी रिकॉर्ड। ये [अवधि] तक रखे जाएंगे।',
+          items: [
+            'हटाया जाएगा: प्रोफ़ाइल विवरण, डिवाइस, पुश टोकन, साइन-इन सेशन, नोटिफ़िकेशन, कनेक्शन अनुरोध, समीक्षाएँ और सहायता टिकट।',
+            'मुक्त किया जाएगा: आपका मोबाइल नंबर खाते से अलग कर दिया जाएगा ताकि भविष्य में फिर उपयोग हो सके।',
+            'सुरक्षित रखा जाएगा: लेखा और बिल रिकॉर्ड के लिए आवश्यक भुगतान, इनवॉइस, सब्सक्रिप्शन और डिलीवरी इतिहास।',
           ],
         },
         {
-          heading: 'इसमें कितना समय लगता है',
-          body: [
-            'हम [संख्या] कार्यदिवसों में अनुरोध की समीक्षा करते हैं। स्वीकृति के बाद हटाने की प्रक्रिया एक साथ होती है और इसे पूर्ववत नहीं किया जा सकता।',
-            '[पुष्टि करें: बकाया बिल चुकाने अनिवार्य हैं या नहीं।] अनुरोध से पहले अपने बिल रिकॉर्ड डाउनलोड कर लें।',
-          ],
-        },
-        {
+          id: 'if-supplier',
+          num: '04',
           heading: 'यदि आप सप्लायर हैं',
+          items: [
+            'सप्लायर खाता हटाने पर व्यवसाय सेटिंग्स, UPI विवरण, आइटम, रूट और स्टाफ़ असाइनमेंट हट जाते हैं।',
+            'आपके ग्राहकों के पास पिछला डिलीवरी और बिल इतिहास सुरक्षित रहेगा। कृपया खाता हटाने से पहले अपने रिकॉर्ड डाउनलोड कर लें।',
+          ],
+        },
+      ],
+    },
+  },
+  '/support': {
+    en: {
+      eyebrow: 'Help & Support',
+      title: 'Support',
+      subtitle:
+        'Get help with sign-in, daily deliveries, monthly bills, UPI payments, supplier plans, or your account.',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'In-app support tickets' },
+        { Icon: Smartphone, label: 'English & Hindi help' },
+        { Icon: CreditCard, label: 'Direct UPI billing help' },
+      ],
+      cta: {
+        heading: 'Still need help?',
+        body: `Email ${CONTACT_EMAIL} with your registered mobile number and a short description of your issue.`,
+        secondary: { path: '/account-deletion', label: 'Account deletion', Icon: Trash2 },
+      },
+      sections: [
+        {
+          id: 'contact-support',
+          num: '01',
+          heading: 'Contact our team',
           body: [
-            'सप्लायर खाता हटाने पर आपकी व्यवसाय सेटिंग्स, भुगतान (UPI) विवरण, आइटम, रूट, स्टाफ़ असाइनमेंट और समीक्षाएं भी हट जाती हैं।',
-            'आपके ग्राहकों के पास डिलीवरी और बिल इतिहास रहेगा। [पुष्टि करें: हटाने से पहले बकाया बिल चुकाने अनिवार्य हैं या नहीं।] सप्लायर प्लान के इनवॉइस लेखा के लिए रखे जाएंगे।',
+            `Reach Supply Marg support at ${CONTACT_EMAIL}, or raise a support ticket directly inside the app.`,
+            'Include your registered mobile number and role (supplier, customer, or delivery staff) so we can help faster.',
+          ],
+        },
+        {
+          id: 'account-signin',
+          num: '02',
+          heading: 'Account & sign-in',
+          items: [
+            'OTP sign-in: check that your 10-digit mobile number is correct and SMS network is available.',
+            'Temporary lock: after repeated failed attempts, wait a few minutes before trying again.',
+            'Profile updates: edit your name, address, language, and delivery location anytime in the app.',
+          ],
+        },
+        {
+          id: 'bills-payments',
+          num: '03',
+          heading: 'Bills & UPI payments',
+          items: [
+            'Customers pay suppliers directly (for example via UPI). Supply Marg records these payments and does not hold the money.',
+            'Every payment shows its status: pending, confirmed, or denied with a reason.',
+            'For wrong entries, submit a payment correction request directly in the app.',
+          ],
+          callout:
+            'For refunds, pricing, or delivery disputes, please contact your supplier directly.',
+        },
+        {
+          id: 'plans-deletion',
+          num: '04',
+          heading: 'Plans & account deletion',
+          items: [
+            'Customers use Supply Marg free of charge. Only suppliers subscribe to monthly or yearly plans.',
+            'Supplier plan payments are billed via Razorpay with invoices available in the app.',
+            'To delete your account, open your profile in the app and choose Delete account (confirmed via OTP).',
+          ],
+        },
+      ],
+    },
+    hi: {
+      eyebrow: 'मदद और सहायता',
+      title: 'सहायता',
+      subtitle:
+        'साइन-इन, दैनिक डिलीवरी, मासिक बिल, UPI भुगतान, सप्लायर प्लान या अपने खाते से जुड़ी मदद के लिए।',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'ऐप में सपोर्ट टिकट' },
+        { Icon: Smartphone, label: 'अंग्रेज़ी और हिन्दी सहायता' },
+        { Icon: CreditCard, label: 'सीधी UPI बिलिंग मदद' },
+      ],
+      cta: {
+        heading: 'अभी भी मदद चाहिए?',
+        body: `अपने पंजीकृत मोबाइल नंबर और समस्या के संक्षिप्त विवरण के साथ ${CONTACT_EMAIL} पर ईमेल करें।`,
+        secondary: { path: '/account-deletion', label: 'खाता हटाएँ', Icon: Trash2 },
+      },
+      sections: [
+        {
+          id: 'contact-support',
+          num: '01',
+          heading: 'हमारी टीम से संपर्क करें',
+          body: [
+            `सप्लाई मार्ग सहायता टीम से ${CONTACT_EMAIL} पर संपर्क करें, या सीधे ऐप के अंदर से सपोर्ट टिकट बनाएँ।`,
+            'जल्दी समाधान के लिए अपना पंजीकृत मोबाइल नंबर और भूमिका (सप्लायर, ग्राहक या डिलीवरी स्टाफ़) लिखें।',
+          ],
+        },
+        {
+          id: 'account-signin',
+          num: '02',
+          heading: 'खाता और साइन-इन',
+          items: [
+            'OTP साइन-इन: जांचें कि आपका 10-अंकों का मोबाइल नंबर सही है और SMS नेटवर्क उपलब्ध है।',
+            'अस्थायी लॉक: बार-बार विफल प्रयासों के बाद कुछ मिनट रुककर पुनः प्रयास करें।',
+            'प्रोफ़ाइल अपडेट: ऐप में नाम, पता, भाषा और डिलीवरी लोकेशन कभी भी बदल सकते हैं।',
+          ],
+        },
+        {
+          id: 'bills-payments',
+          num: '03',
+          heading: 'बिल और UPI भुगतान',
+          items: [
+            'ग्राहक सीधे सप्लायर को भुगतान करते हैं (जैसे UPI से)। सप्लाई मार्ग पैसा अपने पास नहीं रखता।',
+            'हर भुगतान की स्थिति दिखती है: पेंडिंग, कन्फर्म्ड या कारण के साथ अस्वीकृत।',
+            'गलत एंट्री के लिए सीधे ऐप में सुधार अनुरोध भेजें।',
+          ],
+          callout:
+            'रिफ़ंड, कीमत या डिलीवरी से जुड़े सवालों के लिए कृपया सीधे अपने सप्लायर से संपर्क करें।',
+        },
+        {
+          id: 'plans-deletion',
+          num: '04',
+          heading: 'प्लान और खाता हटाना',
+          items: [
+            'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं। केवल सप्लायर मासिक या वार्षिक प्लान लेते हैं।',
+            'सप्लायर प्लान का भुगतान Razorpay से होता है और इनवॉइस ऐप में उपलब्ध हैं।',
+            'खाता हटाने के लिए ऐप में प्रोफ़ाइल खोलें और "खाता हटाएं" चुनें (OTP द्वारा पुष्टि)।',
           ],
         },
       ],
@@ -398,97 +627,17 @@ export function LegalPage({ path, dark = false, onToggleDark }) {
   const lang = resolveLanguage()
   const page = pages[lang]
   const otherLang = lang === 'en' ? 'hi' : 'en'
-  const t = UI[lang]
-
-  if (path === '/privacy') {
-    return (
-      <PrivacyPolicy
-        lang={lang}
-        switchLangHref={SWITCH_LANG_HREF(path, otherLang)}
-        dark={dark}
-        onToggleDark={onToggleDark}
-      />
-    )
-  }
 
   return (
-    <div lang={lang} className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-background">
-        <div className="page-container flex h-16 items-center justify-between gap-4">
-          <a
-            href={lang === 'hi' ? '/?lang=hi' : '/'}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            <span>{t.back}</span>
-          </a>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <a
-              href={SWITCH_LANG_HREF(path, otherLang)}
-              hrefLang={otherLang}
-              lang={otherLang}
-              className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-label={t.switchLabel}
-            >
-              {t.switchTo}
-            </a>
-
-            {onToggleDark && (
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                onClick={onToggleDark}
-                aria-label={dark ? t.lightLabel : t.darkLabel}
-                className="size-11"
-              >
-                {dark ? (
-                  <Sun className="size-4 text-brand-orange-light" aria-hidden="true" />
-                ) : (
-                  <Moon className="size-4 text-brand-navy" aria-hidden="true" />
-                )}
-              </Button>
-            )}
-          </div>
-        </div>
-        <nav aria-label={t.nav} className="page-container flex flex-wrap gap-x-5 gap-y-2 pb-3 text-sm font-medium text-muted-foreground">
-          {LEGAL_PAGE_PATHS.map((p) => (
-            <a
-              key={p}
-              href={SWITCH_LANG_HREF(p, lang)}
-              aria-current={p === path ? 'page' : undefined}
-              className={p === path ? 'font-semibold text-foreground underline underline-offset-4' : 'hover:text-foreground'}
-            >
-              {PAGES[p][lang].title}
-            </a>
-          ))}
-        </nav>
-      </header>
-
-      <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
-        <article className="mx-auto max-w-3xl space-y-8">
-          <div className="space-y-2">
-            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{page.title}</h1>
-            <p className="text-sm text-muted-foreground">{LAST_UPDATED[lang]}</p>
-          </div>
-
-          <Card className="gap-0 space-y-8 border-border bg-card p-6 shadow-brand sm:p-8">
-            {page.sections.map((section) => (
-              <section key={section.heading} className="space-y-3">
-                <h2 className="font-display text-lg font-bold text-foreground">{section.heading}</h2>
-                {section.body.map((paragraph) => (
-                  <p key={paragraph} className="text-sm leading-7 text-muted-foreground sm:text-base">
-                    {paragraph}
-                  </p>
-                ))}
-              </section>
-            ))}
-          </Card>
-
-          <p className="text-xs text-muted-foreground">{DRAFT_NOTE[lang]}</p>
-        </article>
-      </main>
-    </div>
+    <LegalPageLayout
+      activePath={path}
+      lang={lang}
+      switchLangHref={SWITCH_LANG_HREF(path, otherLang)}
+      dark={dark}
+      onToggleDark={onToggleDark}
+      pageCopy={page}
+      trustPills={page.trustPills}
+      cta={page.cta}
+    />
   )
 }

@@ -41,6 +41,160 @@ export const LAUNCH_CATEGORIES = [
 
 
 // Sample suppliers for public discovery preview (no phone numbers shown per spec §9.3)
+export const SAMPLE_SUPPLIERS = [
+  {
+    id: 'sharma-dairy',
+    shopName: { en: 'Sharma Daily Needs & Dairy', hi: 'शर्मा डेली नीड्स एंड डेयरी' },
+    categories: ['dairy', 'beverages', 'bakery'],
+    area: { en: 'Sector 18, Noida', hi: 'सेक्टर 18, नोएडा' },
+    pinCode: '201301',
+    description: {
+      en: 'Morning delivery before 7 AM. Full cream milk, paneer, pav, bread, lassi and chaas.',
+      hi: 'सुबह 7 बजे से पहले डिलीवरी। फुल क्रीम दूध, पनीर, पाव, ब्रेड, लस्सी और छाछ।',
+    },
+  },
+  {
+    id: 'gokul-fresh',
+    shopName: { en: 'Gokul Fresh Basket', hi: 'गोकुल फ्रेश बास्केट' },
+    categories: ['fruits', 'flowers', 'dairy'],
+    area: { en: 'Indiranagar, Bengaluru', hi: 'इंदिरानगर, बेंगलुरु' },
+    pinCode: '560038',
+    description: {
+      en: 'Daily puja flowers, tender coconut, bananas and farm-fresh milk delivered to apartments.',
+      hi: 'रोज़ाना पूजा के फूल, नारियल पानी, केले और ताज़ा दूध अपार्टमेंट तक।',
+    },
+  },
+  {
+    id: 'anand-bakers',
+    shopName: { en: 'Anand Morning Supply', hi: 'आनंद मॉर्निंग सप्लाई' },
+    categories: ['bakery', 'dairy'],
+    area: { en: 'Kothrud, Pune', hi: 'कोथरुड, पुणे' },
+    pinCode: '411038',
+    description: {
+      en: 'Fresh pav, multigrain bread, salted butter and daily milk routes across Kothrud.',
+      hi: 'कोथरुड में ताज़ा पाव, मल्टीग्रेन ब्रेड, मक्खन और रोज़ाना दूध की सप्लाई।',
+    },
+  },
+  {
+    id: 'kashi-puja',
+    shopName: { en: 'Kashi Pushp & Phal', hi: 'काशी पुष्प एवं फल' },
+    categories: ['flowers', 'fruits'],
+    area: { en: 'Vaishali Nagar, Jaipur', hi: 'वैशाली नगर, जयपुर' },
+    pinCode: '302021',
+    description: {
+      en: 'Morning puja flower packets, seasonal bananas and fresh tender coconuts every day.',
+      hi: 'हर सुबह पूजा के फूलों के पैकेट, ताज़े केले और नारियल पानी।',
+    },
+  },
+]
+
+// Sample subscription plans matching GET /subscription-plans shape (suppliers only).
+// Confirm actual launch pricing & trial terms before going live.
+export const SAMPLE_PLANS = [
+  {
+    id: 'trial',
+    isTrial: true,
+    isRecommended: false,
+    trialDays: 14,
+    maxCustomers: 30,
+    maxStaff: 1,
+    monthlyPrice: 0,
+    monthlySalePrice: null,
+    yearlyPrice: 0,
+    yearlySalePrice: null,
+    en: {
+      name: 'Starter Trial',
+      description: 'Try Supply Marg with your first route and customers before choosing a plan.',
+      features: [
+        'Up to 30 regular customers',
+        '1 delivery staff account',
+        'Daily delivery log & skips',
+        'Monthly bills & UPI QR sharing',
+        'English & Hindi app interface',
+      ],
+    },
+    hi: {
+      name: 'स्टार्टर ट्रायल',
+      description: 'प्लान चुनने से पहले अपने पहले रूट और ग्राहकों के साथ सप्लाई मार्ग आज़माएँ।',
+      features: [
+        'अधिकतम 30 नियमित ग्राहक',
+        '1 डिलीवरी स्टाफ अकाउंट',
+        'दैनिक डिलीवरी और स्किप रिकॉर्ड',
+        'मासिक बिल और UPI QR शेयरिंग',
+        'अंग्रेज़ी और हिन्दी ऐप',
+      ],
+    },
+  },
+  {
+    id: 'growth',
+    isTrial: false,
+    isRecommended: true,
+    trialDays: 0,
+    maxCustomers: 250,
+    maxStaff: 5,
+    monthlyPrice: 299,
+    monthlySalePrice: 399,
+    yearlyPrice: 2999,
+    yearlySalePrice: 4788,
+    en: {
+      name: 'Growth Supplier',
+      description: 'For growing milk, bakery, dairy, fruit and flowers businesses with daily routes.',
+      features: [
+        'Up to 250 regular customers',
+        'Up to 5 delivery staff accounts',
+        'Morning & evening routes and shifts',
+        'Payment confirmation & dues tracking',
+        'Customer discovery leads & reports',
+      ],
+    },
+    hi: {
+      name: 'ग्रोथ सप्लायर',
+      description: 'बढ़ते दूध, बेकरी, डेयरी, फल और फूल व्यवसाय के दैनिक रूट के लिए।',
+      features: [
+        'अधिकतम 250 नियमित ग्राहक',
+        'अधिकतम 5 डिलीवरी स्टाफ अकाउंट',
+        'सुबह और शाम के रूट व शिफ्ट',
+        'पेमेंट कन्फर्मेशन और बकाया ट्रैकिंग',
+        'ग्राहक लीड्स और रिपोर्ट्स',
+      ],
+    },
+  },
+  {
+    id: 'unlimited',
+    isTrial: false,
+    isRecommended: false,
+    trialDays: 0,
+    maxCustomers: null, // null = Unlimited
+    maxStaff: null,
+    monthlyPrice: 599,
+    monthlySalePrice: 799,
+    yearlyPrice: 5999,
+    yearlySalePrice: 9588,
+    en: {
+      name: 'Pro Unlimited',
+      description: 'For large multi-route suppliers managing teams across neighbourhoods.',
+      features: [
+        'Unlimited regular customers',
+        'Unlimited delivery staff accounts',
+        'All reports & daily analytics',
+        'Payment correction workflows',
+        'Priority support tickets',
+      ],
+    },
+    hi: {
+      name: 'प्रो अनलिमिटेड',
+      description: 'कई रूट और बड़ी टीम चलाने वाले सप्लायर्स के लिए।',
+      features: [
+        'असीमित नियमित ग्राहक',
+        'असीमित डिलीवरी स्टाफ अकाउंट',
+        'सभी रिपोर्ट और दैनिक एनालिटिक्स',
+        'पेमेंट सुधार वर्कफ़्लो',
+        'प्राथमिकता सपोर्ट टिकट',
+      ],
+    },
+  },
+]
+
 export const LANDING_COPY = {
   en: {
     stickyAppCta: 'Get the app',
@@ -51,8 +205,6 @@ export const LANDING_COPY = {
         'Suppliers of milk, bread, dairy, fruit, flowers and more can record every delivery, send monthly bills, and track payments without a notebook.',
       primaryCta: 'Start as a supplier',
       secondaryCta: 'Join as a customer',
-      trustLine:
-        'Built for milk, bread, dairy, fruit, flowers and daily-delivery businesses in India.',
       mockup: {
         routeLabel: "Today's Route · Route 3",
         shift: 'Morning shift',
@@ -263,6 +415,7 @@ export const LANDING_COPY = {
       requestUnit: 'Unit (e.g. Kg, Packet, Litre)',
       requestSubmit: 'Request item',
       requestSuccess: 'Thanks! Your item request has been received.',
+      requestAnother: 'Add another',
       requestNameError: 'Please enter the item name.',
       requestError: 'We could not save that just now. Please try again, or email us instead.',
       requestEmailLink: 'Email the request',
@@ -421,8 +574,6 @@ export const LANDING_COPY = {
         'दूध, ब्रेड, डेयरी, फल, फूल और अन्य रोज़ाना सामान के सप्लायर बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
       primaryCta: 'सप्लायर के रूप में जुड़ें',
       secondaryCta: 'ग्राहक के रूप में जुड़ें',
-      trustLine:
-        'भारत के दूध, ब्रेड, डेयरी, फल, फूल और दैनिक डिलीवरी व्यवसायों के लिए बनाया गया।',
       mockup: {
         routeLabel: 'आज का रूट · रूट 3',
         shift: 'सुबह की शिफ्ट',
@@ -633,6 +784,7 @@ export const LANDING_COPY = {
       requestUnit: 'यूनिट (जैसे किलो, पैकेट, लीटर)',
       requestSubmit: 'आइटम अनुरोध करें',
       requestSuccess: 'धन्यवाद! आपका आइटम अनुरोध प्राप्त हो गया है।',
+      requestAnother: 'एक और जोड़ें',
       requestNameError: 'कृपया आइटम का नाम लिखें।',
       requestError: 'अभी यह सहेजा नहीं जा सका। कृपया दोबारा कोशिश करें, या हमें ईमेल करें।',
       requestEmailLink: 'अनुरोध ईमेल करें',
