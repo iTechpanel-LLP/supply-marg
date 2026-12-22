@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CheckCircle2, Lock, MapPin, Search, Store, X } from 'lucide-react'
+import { CheckCircle2, Info, Lock, MapPin, Search, Store, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -221,12 +221,17 @@ export function SupplierDiscoverySection({ copy, language }) {
       <div className="page-container space-y-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2">
-            <h2
-              id="discovery-heading"
-              className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
-            >
-              {discovery.heading}
-            </h2>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2
+                id="discovery-heading"
+                className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+              >
+                {discovery.heading}
+              </h2>
+              <Badge variant="outline" className="border-border bg-background text-foreground">
+                {language === 'hi' ? 'केवल प्रीव्यू' : 'Preview only'}
+              </Badge>
+            </div>
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
               {discovery.subtitle}
             </p>
@@ -305,7 +310,13 @@ export function SupplierDiscoverySection({ copy, language }) {
         </div>
 
         {/* Results Grid or Empty State */}
-        <p className="text-xs font-medium text-muted-foreground">{discovery.sampleNote}</p>
+        <div
+          role="note"
+          className="flex items-start gap-2.5 rounded-xl border border-border bg-brand-orange-soft px-4 py-3 text-sm font-medium text-brand-navy dark:bg-secondary dark:text-foreground"
+        >
+          <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p>{discovery.sampleNote}</p>
+        </div>
 
         {filteredSuppliers.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
