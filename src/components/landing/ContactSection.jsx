@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
+import { CheckCircle2, Mail, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -104,13 +104,9 @@ export function ContactSection({ copy }) {
                 <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
                   <Mail className="size-4" aria-hidden="true" />
                 </span>
-                <span>support@supplymarg.com</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
-                  <Phone className="size-4" aria-hidden="true" />
-                </span>
-                <span className="tabular-nums">+91 (Available in app support)</span>
+                <a href="mailto:support@supplymarg.com" className="hover:text-foreground hover:underline underline-offset-4">
+                  support@supplymarg.com
+                </a>
               </div>
               <div className="flex items-center gap-3">
                 <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
