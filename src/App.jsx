@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { HeroSection } from '@/components/landing/HeroSection'
-import { ProblemStrip } from '@/components/landing/ProblemStrip'
 import { FeaturesSection } from '@/components/landing/FeaturesSection'
 import { SupplierDiscoverySection } from '@/components/landing/SupplierDiscoverySection'
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
@@ -120,8 +119,7 @@ export default function App() {
       />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <HeroSection copy={copy} language={language} />
-        <ProblemStrip copy={copy} />
+        <HeroSection copy={copy} />
         <FeaturesSection copy={copy} />
         <SupplierDiscoverySection copy={copy} language={language} />
         <HowItWorksSection copy={copy} />

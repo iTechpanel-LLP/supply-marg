@@ -1,0 +1,18 @@
+export const CATALOGUE_PHOTOS = {
+  '176bb005-8b24-4228-90a5-865d19f3ce89': '/images/products/eggs.jpg',
+  '14276426-b7a5-496f-8411-dc58854743cf': '/images/products/bananas.jpg',
+  '09a07435-451b-4261-bc7c-6de2f0462021': '/images/products/buttermilk.jpg',
+  '9b606894-b0e7-4f25-bcba-b8cc5b3cc6f9': '/images/products/full-cream-milk.jpg',
+  '95782667-fb9b-4dc5-81b2-7b0b47c37e49': '/images/products/multigrain-bread.jpg',
+  '01e5e464-2502-4efd-be7a-4c957ca8ac6d': '/images/products/paneer.jpg',
+  'b68de1cb-bc83-4175-8546-08655207eb0f': '/images/products/pav.jpg',
+  '180cdf46-06c9-4266-af47-05fef7fb9fcf': '/images/products/puja-flowers.jpg',
+  '01ec2ffd-9927-4ae7-ab69-654b98b157c7': '/images/products/curd.jpg',
+  '65bb2caa-d1d2-4320-8a81-6d2ccf624f43': '/images/products/tender-coconut.jpg',
+  'f108cff1-8b38-403d-b4cf-9b56270dda7e': '/images/products/toned-milk.png',
+  '2c7ab93e-12b1-43b0-9ac0-7a90d3a4cdae': '/images/products/white-bread.jpg',
+  '1d7bf0a3-4bb5-43be-b0d1-f5d34cb4a1cb': '/images/products/whole-wheat-bread.jpg',
+  '7337fe85-14db-43c7-96e7-83f64e2d611e': '/images/products/butter.jpg',
+  '40e0032a-124f-43d7-8a64-d992e0ddf93a': '/images/products/lassi.jpg',
+  'c027f443-8280-4229-901e-c068640f1463': '/images/products/a2-milk.jpg',
+}

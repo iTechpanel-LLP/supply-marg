@@ -29,7 +29,7 @@ export function FaqSection({ copy, language }) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="scroll-mt-20 border-b border-border bg-muted/40 py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-muted/40 py-14 sm:py-16"
     >
       <div className="page-container">
         <div className="grid gap-10 lg:grid-cols-12">

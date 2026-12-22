@@ -205,8 +205,6 @@ export const LANDING_COPY = {
         'Suppliers of milk, bread, dairy, fruit, flowers and more can record every delivery, send monthly bills, and track payments without a notebook.',
       primaryCta: 'Start as a supplier',
       secondaryCta: 'Join as a customer',
-      trustLine:
-        'Built for milk, bread, dairy, fruit, flowers and daily-delivery businesses in India.',
       mockup: {
         routeLabel: "Today's Route · Route 3",
         shift: 'Morning shift',
@@ -575,8 +573,6 @@ export const LANDING_COPY = {
         'दूध, ब्रेड, डेयरी, फल, फूल और अन्य रोज़ाना सामान के सप्लायर बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
       primaryCta: 'सप्लायर के रूप में जुड़ें',
       secondaryCta: 'ग्राहक के रूप में जुड़ें',
-      trustLine:
-        'भारत के दूध, ब्रेड, डेयरी, फल, फूल और दैनिक डिलीवरी व्यवसायों के लिए बनाया गया।',
       mockup: {
         routeLabel: 'आज का रूट · रूट 3',
         shift: 'सुबह की शिफ्ट',

@@ -41,7 +41,7 @@ export function FeaturesSection({ copy }) {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-background py-14 sm:py-16"
     >
       {/* Anchor alias so #suppliers link scrolls straight to the supplier features */}
       <span id="suppliers" className="scroll-mt-24" aria-hidden="true" />

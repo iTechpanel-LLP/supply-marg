@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import {
+  ArrowUp,
   CheckCircle2,
   Globe,
   Home,
@@ -8,7 +9,6 @@ import {
   ShieldCheck,
   Sun,
 } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Footer } from '@/components/landing/Footer'
@@ -23,30 +23,24 @@ const SHARED_UI = {
   en: {
     homeBtn: 'Home',
     homeLabel: 'Go to home page',
-    navAria: 'Legal pages',
-    jumpAria: 'Jump to section',
+    navAria: 'Legal & support pages',
     switchTo: 'हिन्दी',
     switchLabel: 'Switch to Hindi',
     lightLabel: 'Switch to light mode',
     darkLabel: 'Switch to dark mode',
-    updated: 'Last updated: [add date before launch]',
-    draftBadge: 'Draft',
-    draftNote: 'Pending legal review. Complete items in [square brackets] before publishing.',
     emailBtn: 'Email us',
+    backToTop: 'Back to top',
   },
   hi: {
     homeBtn: 'होम',
     homeLabel: 'होम पेज पर जाएँ',
-    navAria: 'कानूनी पृष्ठ',
-    jumpAria: 'अनुभाग पर जाएँ',
+    navAria: 'कानूनी और सहायता पृष्ठ',
     switchTo: 'English',
     switchLabel: 'Switch to English',
     lightLabel: 'लाइट मोड चालू करें',
     darkLabel: 'डार्क मोड चालू करें',
-    updated: 'अंतिम अपडेट: [लॉन्च से पहले तारीख जोड़ें]',
-    draftBadge: 'ड्राफ्ट',
-    draftNote: 'यह ड्राफ्ट कानूनी समीक्षा के अधीन है। प्रकाशित करने से पहले [कोष्ठक] वाले विवरण भरें।',
     emailBtn: 'ईमेल करें',
+    backToTop: 'ऊपर जाएँ',
   },
 }
 
@@ -55,23 +49,6 @@ const LEGAL_NAV_LABELS = {
   '/terms': { en: 'Terms of Use', hi: 'उपयोग की शर्तें' },
   '/account-deletion': { en: 'Account deletion', hi: 'खाता हटाएँ' },
   '/support': { en: 'Support', hi: 'सहायता' },
-}
-
-// Subtle highlight for [bracketed placeholders] pending legal review.
-function renderLegalText(text) {
-  const parts = text.split(/(\[[^\]]+\])/g)
-  return parts.map((part, idx) =>
-    part.startsWith('[') && part.endsWith(']') ? (
-      <span
-        key={idx}
-        className="rounded bg-brand-orange-soft px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-brand-navy dark:bg-secondary dark:text-brand-orange-light"
-      >
-        {part}
-      </span>
-    ) : (
-      <span key={idx}>{part}</span>
-    ),
-  )
 }
 
 export function LegalPageLayout({
@@ -89,114 +66,14 @@ export function LegalPageLayout({
   const homeHref = lang === 'hi' ? '/?lang=hi' : '/'
   const getPageHref = (p) => `${p}?lang=${lang}`
 
-  const [activeId, setActiveId] = useState(pageCopy.sections[0]?.id ?? '')
-  const sliderRef = useRef(null)
-  const pillRefs = useRef({})
-  const dragState = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0, resetTimer: null })
-
-  useEffect(() => () => {
-    if (dragState.current.resetTimer) {
-      clearTimeout(dragState.current.resetTimer)
-    }
-  }, [])
-
   useEffect(() => {
     document.title = `${pageCopy.title} — Supply Marg`
   }, [pageCopy.title])
 
-  // Scroll-spy for the active section pill.
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id)
-        }
-      },
-      { rootMargin: '-20% 0px -65% 0px', threshold: [0.1, 0.4] },
-    )
-
-    for (const sec of pageCopy.sections) {
-      const target = document.getElementById(sec.id)
-      if (target) observer.observe(target)
-    }
-
-    return () => observer.disconnect()
-  }, [pageCopy.sections])
-
-  // Keep active pill comfortably scrolled into view inside the slider.
-  useEffect(() => {
-    const activePill = pillRefs.current[activeId]
-    const container = sliderRef.current
-    if (!activePill || !container) return
-    const targetLeft =
-      activePill.offsetLeft - container.clientWidth / 2 + activePill.clientWidth / 2
-    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
-  }, [activeId])
-
-  const handlePointerDown = (e) => {
-    const el = sliderRef.current
-    if (!el || e.pointerType === 'touch') return
-    if (dragState.current.resetTimer) {
-      clearTimeout(dragState.current.resetTimer)
-    }
-    dragState.current = {
-      active: true,
-      moved: false,
-      startX: e.clientX,
-      scrollLeft: el.scrollLeft,
-      resetTimer: null,
-    }
-  }
-
-  const handlePointerMove = (e) => {
-    const el = sliderRef.current
-    if (!el || !dragState.current.active) return
-    const delta = e.clientX - dragState.current.startX
-    if (Math.abs(delta) > 5) {
-      dragState.current.moved = true
-    }
-    el.scrollLeft = dragState.current.scrollLeft - delta
-  }
-
-  const handlePointerUp = () => {
-    if (!dragState.current.active) return
-    dragState.current.active = false
-    if (dragState.current.moved) {
-      // Allow the immediate click from a drag release to be suppressed,
-      // then reset so subsequent normal clicks are never blocked.
-      if (dragState.current.resetTimer) {
-        clearTimeout(dragState.current.resetTimer)
-      }
-      dragState.current.resetTimer = setTimeout(() => {
-        dragState.current.moved = false
-        dragState.current.resetTimer = null
-      }, 0)
-    }
-  }
-
-  const handlePillClick = (e, sectionId) => {
-    if (dragState.current.moved) {
-      e.preventDefault()
-      e.stopPropagation()
-      if (dragState.current.resetTimer) {
-        clearTimeout(dragState.current.resetTimer)
-        dragState.current.resetTimer = null
-      }
-      dragState.current.moved = false
-      return
-    }
-    setActiveId(sectionId)
-  }
-
   return (
     <div lang={lang} className="min-h-screen bg-background text-foreground">
       {/* Clean Sticky Header matching the home page */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-t-2 border-t-brand-orange border-b border-border bg-background/90 backdrop-blur-md">
         <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px] lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           {/* Logo */}
           <div className="flex items-center justify-start">
@@ -215,7 +92,7 @@ export function LegalPageLayout({
             </a>
           </div>
 
-          {/* Center Legal Navigation (desktop) */}
+          {/* Center Navigation (desktop) */}
           <nav
             aria-label={ui.navAria}
             className="hidden items-center justify-center gap-1 lg:flex"
@@ -228,10 +105,10 @@ export function LegalPageLayout({
                   href={getPageHref(p)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                    'whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                     active
-                      ? 'bg-secondary font-semibold text-foreground'
-                      : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
+                      ? 'bg-primary font-semibold text-primary-foreground shadow-brand'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                   )}
                 >
                   {LEGAL_NAV_LABELS[p]?.[lang] ?? LEGAL_NAV_LABELS[p]?.en}
@@ -272,7 +149,7 @@ export function LegalPageLayout({
           </div>
         </div>
 
-        {/* Legal Navigation (mobile) */}
+        {/* Navigation (mobile) */}
         <nav
           aria-label={ui.navAria}
           className="page-container flex gap-1.5 overflow-x-auto border-t border-border/60 py-2 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -298,67 +175,60 @@ export function LegalPageLayout({
         </nav>
       </header>
 
-      {/* Immersive Hero Band (matches home page aesthetic) */}
-      <section className="relative overflow-hidden border-b border-border bg-muted/35 py-12 sm:py-16">
+      {/* Premium Dark Navy Hero Band matching Home Page */}
+      <section className="relative isolate overflow-hidden bg-brand-navy-dark py-10 text-white sm:py-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+          className="pointer-events-none absolute inset-0 opacity-[0.055]"
           style={{
             backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
+            backgroundSize: '28px 28px',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-brand-orange-soft/80 blur-3xl dark:bg-brand-orange/10"
+          className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-brand-orange/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-0 size-72 rounded-full bg-brand-navy-soft blur-3xl dark:bg-brand-navy-light/15"
+          className="pointer-events-none absolute -bottom-32 -left-20 size-72 rounded-full bg-brand-navy-light/55 blur-3xl"
         />
 
         <div className="page-container relative">
-          <div className="mx-auto max-w-4xl space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-orange-soft px-3.5 py-1 text-xs font-semibold text-brand-navy shadow-brand dark:bg-secondary dark:text-foreground">
-              <span className="size-2 rounded-full bg-brand-orange" aria-hidden="true" />
+          <div className="mx-auto max-w-4xl space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-sm">
+              <span className="size-2 rounded-full bg-brand-orange-light" aria-hidden="true" />
               <span>{pageCopy.eyebrow}</span>
             </div>
 
-            <div className="space-y-3">
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+            <div className="space-y-2.5">
+              <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {pageCopy.title}
               </h1>
-              <p className="max-w-2xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
+              <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
                 {pageCopy.subtitle}
               </p>
             </div>
 
-            {/* Metadata */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-foreground/80 sm:text-[15px]">
-              <span>{renderLegalText(ui.updated)}</span>
-              <span aria-hidden="true">·</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-white/75">
               <span>{OPERATOR}</span>
               <span aria-hidden="true">·</span>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="font-semibold text-brand-orange-dark underline-offset-4 hover:underline dark:text-brand-orange-light"
+                className="font-semibold text-brand-orange-light underline-offset-4 hover:underline"
               >
                 {CONTACT_EMAIL}
               </a>
             </div>
 
-            {/* Trust Pills */}
             {trustPills.length > 0 && (
-              <div className="flex flex-wrap gap-2.5 pt-1">
+              <div className="flex flex-wrap gap-2 pt-1">
                 {trustPills.map(({ Icon, label }) => (
                   <span
                     key={label}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground shadow-brand"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm sm:text-sm"
                   >
-                    <Icon
-                      className="size-4 text-brand-orange-dark dark:text-brand-orange-light"
-                      aria-hidden="true"
-                    />
+                    <Icon className="size-4 text-brand-orange-light" aria-hidden="true" />
                     <span>{label}</span>
                   </span>
                 ))}
@@ -371,61 +241,13 @@ export function LegalPageLayout({
       {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
-          {/* Crisp, Blur-Free Draggable Section Slider with Snap */}
-          <div className="rounded-2xl border border-border bg-card p-2 shadow-brand">
-            <nav
-              ref={sliderRef}
-              aria-label={ui.jumpAria}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onPointerLeave={handlePointerUp}
-              className="flex cursor-grab snap-x snap-proximity gap-2 overflow-x-auto px-0.5 py-0.5 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {pageCopy.sections.map((sec) => {
-                const isActive = activeId === sec.id
-                return (
-                  <a
-                    key={sec.id}
-                    ref={(node) => {
-                      pillRefs.current[sec.id] = node
-                    }}
-                    href={`#${sec.id}`}
-                    draggable={false}
-                    onClick={(e) => handlePillClick(e, sec.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={cn(
-                      'inline-flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-semibold outline-none transition-all duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring',
-                      isActive
-                        ? 'border-primary bg-primary text-primary-foreground shadow-brand'
-                        : 'border-border/60 bg-muted/50 text-foreground hover:border-border hover:bg-secondary',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 font-mono text-[11px] font-bold',
-                        isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-brand-orange-soft text-brand-navy dark:bg-background dark:text-brand-orange-light',
-                      )}
-                    >
-                      {sec.num}
-                    </span>
-                    <span>{sec.heading}</span>
-                  </a>
-                )
-              })}
-            </nav>
-          </div>
-
-          {/* Single Clean, Editorial Card */}
+          {/* Clean Editorial Card */}
           <Card className="divide-y divide-border overflow-hidden border-border bg-card shadow-brand">
             {pageCopy.sections.map((section) => (
               <section
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-24 space-y-3.5 p-6 transition-colors hover:bg-muted/20 sm:p-8"
+                className="space-y-3.5 p-6 transition-colors hover:bg-muted/15 sm:p-8"
               >
                 <div className="flex items-center gap-3.5">
                   <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-md bg-brand-orange-soft px-2 font-mono text-sm font-bold text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
@@ -442,7 +264,7 @@ export function LegalPageLayout({
                       key={paragraph}
                       className="text-base leading-8 text-foreground/90 sm:text-[17px]"
                     >
-                      {renderLegalText(paragraph)}
+                      {paragraph}
                     </p>
                   ))}
 
@@ -457,7 +279,7 @@ export function LegalPageLayout({
                             className="mt-1.5 size-4 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
                             aria-hidden="true"
                           />
-                          <span>{renderLegalText(item)}</span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -469,7 +291,7 @@ export function LegalPageLayout({
                         className="size-5 shrink-0 text-brand-orange-dark dark:text-brand-orange-light"
                         aria-hidden="true"
                       />
-                      <span>{renderLegalText(section.callout)}</span>
+                      <span>{section.callout}</span>
                     </div>
                   )}
                 </div>
@@ -477,7 +299,7 @@ export function LegalPageLayout({
             ))}
           </Card>
 
-          {/* Polished Navy Bottom Action Card */}
+          {/* Bottom Navy Action Card */}
           <Card className="overflow-hidden border-border bg-brand-navy p-6 text-white shadow-brand dark:bg-secondary dark:text-foreground sm:p-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-lg space-y-2">
@@ -527,12 +349,16 @@ export function LegalPageLayout({
             </div>
           </Card>
 
-          {/* Subtle Draft Note */}
-          <div className="flex items-center gap-2.5 text-sm text-foreground/80">
-            <Badge variant="secondary" className="shrink-0">
-              {ui.draftBadge}
-            </Badge>
-            <p>{ui.draftNote}</p>
+          {/* Back to top */}
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-brand transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+              <span>{ui.backToTop}</span>
+            </button>
           </div>
         </div>
       </main>

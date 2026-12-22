@@ -36,11 +36,19 @@ export function DownloadSection({ copy }) {
     <section
       id="download"
       aria-labelledby="download-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-background py-12 sm:py-14"
     >
       <div className="page-container">
-        <Card className="overflow-hidden border-border bg-brand-navy p-6 text-white shadow-brand dark:bg-card sm:p-10 lg:p-12">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+        <Card className="relative overflow-hidden border-border bg-brand-navy-dark p-6 text-white shadow-brand sm:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.055]"
+            style={{
+              backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+            }}
+          />
+          <div className="relative grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-8">
               <div className="flex items-center gap-2" aria-hidden="true">
                 <span className="h-1.5 w-10 rounded-full bg-white/80" />

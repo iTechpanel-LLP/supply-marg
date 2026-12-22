@@ -19,7 +19,7 @@ export function PricingSection({ copy, language }) {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-background py-14 sm:py-16"
     >
       <div className="page-container space-y-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

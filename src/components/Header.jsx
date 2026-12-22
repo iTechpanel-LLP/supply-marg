@@ -97,8 +97,8 @@ export function Header({
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
-        scrolled ? 'border-border shadow-brand' : 'border-border/70',
+        'sticky top-0 z-40 w-full border-t-2 border-t-brand-orange border-b bg-background/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
+        scrolled ? 'border-b-border shadow-brand' : 'border-b-border/60',
         className,
       )}
     >
@@ -143,10 +143,10 @@ export function Header({
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:px-3.5',
+                  'whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:px-3.5',
                   isActive
-                    ? 'bg-secondary font-semibold text-foreground'
-                    : 'text-foreground/80 hover:bg-secondary/80 hover:text-foreground',
+                    ? 'bg-primary font-semibold text-primary-foreground shadow-brand'
+                    : 'text-foreground/80 hover:bg-secondary hover:text-foreground',
                 )}
               >
                 {link.label}
