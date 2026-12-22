@@ -114,7 +114,7 @@ export function PricingSection({ copy, language }) {
               <li key={plan.id} className="flex">
                 <Card
                   className={cn(
-                    'relative flex w-full flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-colors duration-150 ease-out motion-reduce:transition-none sm:p-8',
+                    'relative flex w-full flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none sm:p-8',
                     plan.recommended
                       ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
                       : 'border-border hover:border-brand-navy/30 dark:hover:border-foreground/25',
