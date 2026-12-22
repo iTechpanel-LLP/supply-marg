@@ -100,7 +100,7 @@ export function FaqSection({ copy, language }) {
                       id={buttonId}
                       type="button"
                       aria-expanded={isOpen}
-                      aria-controls={isOpen ? panelId : undefined}
+                      aria-controls={panelId}
                       onClick={() => handleToggle(idx)}
                       className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-foreground outline-none transition-colors duration-150 ease-out hover:bg-muted/50 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-6 sm:text-base"
                     >
@@ -114,16 +114,15 @@ export function FaqSection({ copy, language }) {
                       />
                     </button>
                   </h3>
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6"
-                    >
-                      {item.answer}
-                    </div>
-                  )}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    hidden={!isOpen}
+                    className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6"
+                  >
+                    {item.answer}
+                  </div>
                 </div>
               )
             })}

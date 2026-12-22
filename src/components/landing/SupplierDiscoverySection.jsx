@@ -50,6 +50,7 @@ export function SupplierDiscoverySection({ copy, language }) {
     notifyRequestIdRef.current += 1
     setNotifySubmitted(false)
     setNotifyError(null)
+    setSending(false)
   }
 
   // Dialog keyboard handling: Escape closes, Tab stays inside the dialog,
