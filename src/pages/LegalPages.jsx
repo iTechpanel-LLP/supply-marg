@@ -1,6 +1,8 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Moon, Sun } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
+import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
@@ -14,8 +16,22 @@ const LAST_UPDATED = {
   hi: 'अंतिम अपडेट: [लॉन्च से पहले तारीख जोड़ें]',
 }
 const UI = {
-  en: { back: 'Back to Supply Marg', switchTo: 'हिन्दी', switchLabel: 'Switch to Hindi', nav: 'Legal pages' },
-  hi: { back: 'सप्लाई मार्ग पर वापस', switchTo: 'English', switchLabel: 'Switch to English', nav: 'कानूनी पृष्ठ' },
+  en: {
+    back: 'Back to Supply Marg',
+    switchTo: 'हिन्दी',
+    switchLabel: 'Switch to Hindi',
+    nav: 'Legal pages',
+    lightLabel: 'Switch to light mode',
+    darkLabel: 'Switch to dark mode',
+  },
+  hi: {
+    back: 'सप्लाई मार्ग पर वापस',
+    switchTo: 'English',
+    switchLabel: 'Switch to English',
+    nav: 'कानूनी पृष्ठ',
+    lightLabel: 'लाइट मोड चालू करें',
+    darkLabel: 'डार्क मोड चालू करें',
+  },
 }
 
 const PAGES = {
@@ -375,7 +391,7 @@ function resolveLanguage() {
 
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
-export function LegalPage({ path }) {
+export function LegalPage({ path, dark = false, onToggleDark }) {
   const pages = PAGES[path]
   if (!pages) return null
 
@@ -383,6 +399,17 @@ export function LegalPage({ path }) {
   const page = pages[lang]
   const otherLang = lang === 'en' ? 'hi' : 'en'
   const t = UI[lang]
+
+  if (path === '/privacy') {
+    return (
+      <PrivacyPolicy
+        lang={lang}
+        switchLangHref={SWITCH_LANG_HREF(path, otherLang)}
+        dark={dark}
+        onToggleDark={onToggleDark}
+      />
+    )
+  }
 
   return (
     <div lang={lang} className="min-h-screen bg-background text-foreground">
@@ -396,15 +423,34 @@ export function LegalPage({ path }) {
             <span>{t.back}</span>
           </a>
 
-          <a
-            href={SWITCH_LANG_HREF(path, otherLang)}
-            hrefLang={otherLang}
-            lang={otherLang}
-            className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label={t.switchLabel}
-          >
-            {t.switchTo}
-          </a>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={SWITCH_LANG_HREF(path, otherLang)}
+              hrefLang={otherLang}
+              lang={otherLang}
+              className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              aria-label={t.switchLabel}
+            >
+              {t.switchTo}
+            </a>
+
+            {onToggleDark && (
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={onToggleDark}
+                aria-label={dark ? t.lightLabel : t.darkLabel}
+                className="size-11"
+              >
+                {dark ? (
+                  <Sun className="size-4 text-brand-orange-light" aria-hidden="true" />
+                ) : (
+                  <Moon className="size-4 text-brand-navy" aria-hidden="true" />
+                )}
+              </Button>
+            )}
+          </div>
         </div>
         <nav aria-label={t.nav} className="page-container flex flex-wrap gap-x-5 gap-y-2 pb-3 text-sm font-medium text-muted-foreground">
           {LEGAL_PAGE_PATHS.map((p) => (
