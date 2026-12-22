@@ -13,6 +13,7 @@ export function CategoriesSection({ copy, language }) {
   const { categories } = copy
   const { status, data, retry } = usePublicData(fetchPublicItems, language)
   const [showAll, setShowAll] = useState(false)
+  const [failedImages, setFailedImages] = useState(() => new Set())
   const items = data ?? []
   const hasMore = items.length > INITIAL_VISIBLE_ITEMS
   const visibleItems = showAll ? items : items.slice(0, INITIAL_VISIBLE_ITEMS)
@@ -132,17 +133,26 @@ export function CategoriesSection({ copy, language }) {
             >
               {visibleItems.map((item) => {
                 const photo = item?.image || null
+                const showPhoto = Boolean(photo && !failedImages.has(item.id))
                 return (
                   <li
                     key={item.id}
                     className="group flex items-center gap-3.5 bg-card p-4 transition-colors duration-150 ease-out hover:bg-muted/35 motion-reduce:transition-none"
                   >
                     <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-muted/60 sm:size-14">
-                      {photo ? (
+                      {showPhoto ? (
                         <img
                           src={photo}
                           alt=""
                           loading="lazy"
+                          onError={() =>
+                            setFailedImages((prev) => {
+                              if (prev.has(item.id)) return prev
+                              const next = new Set(prev)
+                              next.add(item.id)
+                              return next
+                            })
+                          }
                           className="size-full object-cover transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
                         />
                       ) : (
