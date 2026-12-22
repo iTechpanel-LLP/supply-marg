@@ -18,7 +18,7 @@ const NAV_COPY = {
     links: [
       { id: 'features', href: '#features', label: 'Features' },
       { id: 'suppliers', href: '#suppliers', label: 'For Suppliers' },
-      { id: 'customers', href: '#customers', label: 'For Customers' },
+      { id: 'how', href: '#how', label: 'How it works' },
       { id: 'pricing', href: '#pricing', label: 'Pricing' },
       { id: 'faq', href: '#faq', label: 'FAQ' },
       { id: 'contact', href: '#contact', label: 'Contact' },
@@ -38,7 +38,7 @@ const NAV_COPY = {
     links: [
       { id: 'features', href: '#features', label: 'विशेषताएँ' },
       { id: 'suppliers', href: '#suppliers', label: 'सप्लायर्स' },
-      { id: 'customers', href: '#customers', label: 'ग्राहक' },
+      { id: 'how', href: '#how', label: 'कैसे काम करता है' },
       { id: 'pricing', href: '#pricing', label: 'प्लान व कीमत' },
       { id: 'faq', href: '#faq', label: 'सवाल-जवाब' },
       { id: 'contact', href: '#contact', label: 'संपर्क करें' },
