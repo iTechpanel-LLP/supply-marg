@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/card'
 function StepColumn({ title, steps, accent = false }) {
   return (
     <Card
-      className={`border-border bg-card p-6 shadow-brand transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none sm:p-8 border-t-2 ${
+      className={`border-border bg-card p-6 shadow-brand transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 border-t-2 ${
         accent ? 'border-t-brand-orange' : 'border-t-brand-navy dark:border-t-brand-navy-light'
       }`}
     >
