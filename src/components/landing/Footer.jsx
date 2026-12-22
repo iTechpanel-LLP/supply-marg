@@ -4,14 +4,14 @@ const PRODUCT_LINKS = {
   en: [
     { href: '#features', label: 'Features' },
     { href: '#suppliers', label: 'For Suppliers' },
-    { href: '#customers', label: 'Find a Supplier' },
+    { href: '#how', label: 'How it works' },
     { href: '#pricing', label: 'Pricing' },
     { href: '#download', label: 'Get the app' },
   ],
   hi: [
     { href: '#features', label: 'विशेषताएँ' },
     { href: '#suppliers', label: 'सप्लायर्स के लिए' },
-    { href: '#customers', label: 'सप्लायर खोजें' },
+    { href: '#how', label: 'यह कैसे काम करता है' },
     { href: '#pricing', label: 'प्लान व कीमत' },
     { href: '#download', label: 'ऐप डाउनलोड करें' },
   ],

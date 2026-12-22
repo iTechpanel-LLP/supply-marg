@@ -15,14 +15,14 @@ const INITIAL_VISIBLE_ITEMS = 8
 // (completely separate from the 5 category showcase banners above).
 function resolveDedicatedItemPhoto(item) {
   const name = (item?.name ?? '').toLowerCase()
-  if (/(egg|अंडा|अंडे)/.test(name)) return '/images/items/eggs.jpg'
-  if (/(banana|केला|केले)/.test(name)) return '/images/items/bananas.jpg'
-  if (/(buttermilk|chaas|छाछ)/.test(name)) return '/images/items/buttermilk.jpg'
-  if (/(milk|दूध)/.test(name)) return '/images/items/milk.jpg'
-  if (/(bread|ब्रेड)/.test(name)) return '/images/items/bread.jpg'
-  if (/(paneer|पनीर)/.test(name)) return '/images/items/paneer.jpg'
-  if (/(pav|पाव)/.test(name)) return '/images/items/pav.jpg'
-  if (/(flower|puja|फूल|पूजा)/.test(name)) return '/images/items/puja-flowers.jpg'
+  if (/\beggs?\b|अंडा|अंडे/.test(name)) return '/images/items/eggs.jpg'
+  if (/\bbananas?\b|केला|केले/.test(name)) return '/images/items/bananas.jpg'
+  if (/\b(buttermilk|chaas)\b|छाछ/.test(name)) return '/images/items/buttermilk.jpg'
+  if (/\bmilk\b|दूध/.test(name)) return '/images/items/milk.jpg'
+  if (/\bbreads?\b|ब्रेड/.test(name)) return '/images/items/bread.jpg'
+  if (/\bpaneer\b|पनीर/.test(name)) return '/images/items/paneer.jpg'
+  if (/\bpav\b|पाव/.test(name)) return '/images/items/pav.jpg'
+  if (/\b(flowers?|puja)\b|फूल|पूजा/.test(name)) return '/images/items/puja-flowers.jpg'
   return item?.image || null
 }
 
@@ -70,7 +70,7 @@ export function CategoriesSection({ copy, language }) {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                     <img
                       src={category.image}
-                      alt={`${loc.name} — ${loc.items}`}
+                      alt=""
                       loading="lazy"
                       className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none"
                     />
@@ -188,7 +188,7 @@ export function CategoriesSection({ copy, language }) {
                       {photo ? (
                         <img
                           src={photo}
-                          alt={item.name}
+                          alt=""
                           loading="lazy"
                           className="size-full object-cover transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
                         />

@@ -51,6 +51,7 @@ const PAGES = {
             'Sign-in and security: OTP requests, session records, and failed sign-in attempts.',
             'Deliveries and payments: delivery logs, items, quantities, routes, shifts, and recorded payments (amount, method, UPI ID, remarks, and proof).',
             'Support and feedback: support tickets, connection requests, and supplier reviews.',
+            'Website requests: item details submitted through the product request form (item name and unit), and enquiries sent through the contact form (name, mobile number, business type, city, and message).',
           ],
         },
         {
@@ -147,6 +148,7 @@ const PAGES = {
             'साइन-इन और सुरक्षा: OTP अनुरोध, सेशन रिकॉर्ड और विफल साइन-इन प्रयास।',
             'डिलीवरी और भुगतान: डिलीवरी लॉग, आइटम, मात्रा, रूट, शिफ्ट और दर्ज भुगतान (राशि, तरीका, UPI ID, टिप्पणी और प्रमाण)।',
             'सहायता और फ़ीडबैक: सपोर्ट टिकट, कनेक्शन अनुरोध और सप्लायर समीक्षाएँ।',
+            'वेबसाइट अनुरोध: प्रोडक्ट अनुरोध फ़ॉर्म से भेजे गए विवरण (आइटम नाम और यूनिट), तथा संपर्क फ़ॉर्म की पूछताछ (नाम, मोबाइल नंबर, व्यवसाय प्रकार, शहर और संदेश)।',
           ],
         },
         {

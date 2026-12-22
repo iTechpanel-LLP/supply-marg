@@ -96,7 +96,7 @@ export function HeroSection({ copy }) {
               size="lg"
               className="min-h-11 w-full border-white/25 bg-white/5 px-6 text-white transition-colors hover:bg-white/10 hover:text-white sm:w-auto"
             >
-              <a href="#customers">{hero.secondaryCta}</a>
+              <a href="#how">{hero.secondaryCta}</a>
             </Button>
           </div>
         </div>

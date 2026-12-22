@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { HeroSection } from '@/components/landing/HeroSection'
 import { FeaturesSection } from '@/components/landing/FeaturesSection'
-import { SupplierDiscoverySection } from '@/components/landing/SupplierDiscoverySection'
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
 import { CategoriesSection } from '@/components/landing/CategoriesSection'
 import { PricingSection } from '@/components/landing/PricingSection'
@@ -16,7 +15,7 @@ import { LANDING_COPY } from '@/data/landingContent'
 import { LegalPage } from '@/pages/LegalPages'
 import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
 
-const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'customers', 'pricing', 'faq', 'contact']
+const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'pricing', 'faq', 'contact']
 
 // ?lang= wins, then saved choice, then device language.
 function getInitialLanguage() {
@@ -121,7 +120,6 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection copy={copy} />
         <FeaturesSection copy={copy} />
-        <SupplierDiscoverySection copy={copy} language={language} />
         <HowItWorksSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />
         <PricingSection copy={copy} language={language} />
