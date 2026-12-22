@@ -2,34 +2,18 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp, Package } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ProductRequestForm } from '@/components/landing/ProductRequestForm'
-import { LAUNCH_CATEGORIES } from '@/data/landingContent'
 import { usePublicData } from '@/hooks/usePublicData'
 import { fetchPublicItems } from '@/lib/publicApi'
 
 const INITIAL_VISIBLE_ITEMS = 8
 
-// Dedicated 1:1 studio product photo for each individual item
-// (completely separate from the 5 category showcase banners above).
-function resolveDedicatedItemPhoto(item) {
-  const name = (item?.name ?? '').toLowerCase()
-  if (/\beggs?\b|अंडा|अंडे/.test(name)) return '/images/items/eggs.jpg'
-  if (/\bbananas?\b|केला|केले/.test(name)) return '/images/items/bananas.jpg'
-  if (/\b(buttermilk|chaas)\b|छाछ/.test(name)) return '/images/items/buttermilk.jpg'
-  if (/\bmilk\b|दूध/.test(name)) return '/images/items/milk.jpg'
-  if (/\bbreads?\b|ब्रेड/.test(name)) return '/images/items/bread.jpg'
-  if (/\bpaneer\b|पनीर/.test(name)) return '/images/items/paneer.jpg'
-  if (/\bpav\b|पाव/.test(name)) return '/images/items/pav.jpg'
-  if (/\b(flowers?|puja)\b|फूल|पूजा/.test(name)) return '/images/items/puja-flowers.jpg'
-  return item?.image || null
-}
-
 export function CategoriesSection({ copy, language }) {
   const { categories } = copy
   const { status, data, retry } = usePublicData(fetchPublicItems, language)
   const [showAll, setShowAll] = useState(false)
+  const [failedImages, setFailedImages] = useState(() => new Set())
   const items = data ?? []
   const hasMore = items.length > INITIAL_VISIBLE_ITEMS
   const visibleItems = showAll ? items : items.slice(0, INITIAL_VISIBLE_ITEMS)
@@ -38,9 +22,9 @@ export function CategoriesSection({ copy, language }) {
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="scroll-mt-20 border-b border-border bg-muted/35 py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-muted/35 py-14 sm:py-16"
     >
-      <div className="page-container space-y-12">
+      <div className="page-container space-y-8">
         {/* Section Heading */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2">
@@ -60,40 +44,7 @@ export function CategoriesSection({ copy, language }) {
           </div>
         </div>
 
-        {/* 1. Visual Category Showcase */}
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {LAUNCH_CATEGORIES.map((category) => {
-            const loc = category[language] ?? category.en
-            return (
-              <li key={category.id} className="flex">
-                <Card className="group relative w-full overflow-hidden border-border bg-card p-0 shadow-brand transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-navy/30 motion-reduce:transition-none dark:hover:border-foreground/25">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-                    <img
-                      src={category.image}
-                      alt=""
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/85 via-brand-navy-dark/25 to-transparent"
-                    />
-                    <div className="absolute right-0 bottom-0 left-0 p-3.5 text-white">
-                      <h3 className="font-display text-base font-bold leading-tight">
-                        {loc.name}
-                      </h3>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-white/85">
-                        {loc.items}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              </li>
-            )
-          })}
-        </ul>
-
-        {/* 2. Seamless Borderless-Gap Live Item Catalog */}
+        {/* Live Item Catalog */}
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-brand">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-5 py-3.5 sm:px-6">
             <div className="flex items-center gap-2.5">
@@ -181,18 +132,27 @@ export function CategoriesSection({ copy, language }) {
               className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4"
             >
               {visibleItems.map((item) => {
-                const photo = resolveDedicatedItemPhoto(item)
+                const photo = item?.image || null
+                const showPhoto = Boolean(photo && !failedImages.has(photo))
                 return (
                   <li
                     key={item.id}
                     className="group flex items-center gap-3.5 bg-card p-4 transition-colors duration-150 ease-out hover:bg-muted/35 motion-reduce:transition-none"
                   >
                     <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-muted/60 sm:size-14">
-                      {photo ? (
+                      {showPhoto ? (
                         <img
                           src={photo}
                           alt=""
                           loading="lazy"
+                          onError={() =>
+                            setFailedImages((prev) => {
+                              if (prev.has(photo)) return prev
+                              const next = new Set(prev)
+                              next.add(photo)
+                              return next
+                            })
+                          }
                           className="size-full object-cover transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
                         />
                       ) : (
