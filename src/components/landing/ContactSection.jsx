@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Mail, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -18,6 +18,14 @@ export function ContactSection({ copy }) {
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState(null)
+  const pendingFocusIdRef = useRef(null)
+
+  useEffect(() => {
+    if (!pendingFocusIdRef.current) return
+    const target = document.getElementById(pendingFocusIdRef.current)
+    pendingFocusIdRef.current = null
+    target?.focus()
+  }, [errors])
 
   const handleChange = (field) => (event) => {
     const value = event.target.value
@@ -39,13 +47,12 @@ export function ContactSection({ copy }) {
     }
 
     if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors)
-      const firstInvalidId = nextErrors.name
+      pendingFocusIdRef.current = nextErrors.name
         ? 'contact-name'
         : nextErrors.phone
           ? 'contact-phone'
           : 'contact-city'
-      document.getElementById(firstInvalidId)?.focus()
+      setErrors(nextErrors)
       return
     }
 

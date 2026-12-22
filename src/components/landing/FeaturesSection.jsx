@@ -34,16 +34,27 @@ export function FeaturesSection({ copy }) {
   const { features } = copy
   const [activeTab, setActiveTab] = useState('suppliers')
 
-  // When navigating to #suppliers via header/footer links, ensure the Suppliers tab is shown.
+  // When navigating to #suppliers via header/footer links (including repeated clicks),
+  // ensure the Suppliers tab is activated.
   useEffect(() => {
     const syncSupplierHash = () => {
       if (window.location.hash === '#suppliers') {
         setActiveTab('suppliers')
       }
     }
+    const handleAnchorClick = (event) => {
+      const link = event.target.closest?.('a[href="#suppliers"]')
+      if (link) {
+        setActiveTab('suppliers')
+      }
+    }
     syncSupplierHash()
     window.addEventListener('hashchange', syncSupplierHash)
-    return () => window.removeEventListener('hashchange', syncSupplierHash)
+    document.addEventListener('click', handleAnchorClick)
+    return () => {
+      window.removeEventListener('hashchange', syncSupplierHash)
+      document.removeEventListener('click', handleAnchorClick)
+    }
   }, [])
 
   const currentCards = features.cards[activeTab] ?? features.cards.suppliers

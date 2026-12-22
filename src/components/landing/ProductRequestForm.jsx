@@ -18,6 +18,9 @@ export function ProductRequestForm({ copy }) {
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }))
     }
+    if (sendFailed) {
+      setSendFailed(false)
+    }
   }
 
   const handleSubmit = async (event) => {
