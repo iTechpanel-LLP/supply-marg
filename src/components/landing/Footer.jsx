@@ -11,7 +11,6 @@ const TEXT = {
     contact: 'Contact',
     office: 'Operating office',
     about: 'About us',
-    pricing: 'Pricing',
     refund: 'Refund & Cancellation',
     shipping: 'Shipping & Delivery',
     contactUs: 'Contact us',
@@ -27,7 +26,6 @@ const TEXT = {
     contact: 'संपर्क करें',
     office: 'संचालन कार्यालय',
     about: 'हमारे बारे में',
-    pricing: 'कीमतें',
     refund: 'रिफ़ंड और रद्दीकरण',
     shipping: 'शिपिंग और डिलीवरी',
     contactUs: 'संपर्क करें',
@@ -79,7 +77,6 @@ export function Footer({ copy, language, isSubpage = false }) {
     { href: homeAnchor('#how'), label: text.how },
     { href: homeAnchor('#features'), label: text.features },
     { href: '/app', label: text.tour },
-    { href: withLang('/pricing'), label: text.pricing },
     { href: withLang('/about'), label: text.about },
     { href: homeAnchor('#contact'), label: text.access },
   ]

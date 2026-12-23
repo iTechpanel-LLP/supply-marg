@@ -1,8 +1,7 @@
-// About, Pricing, Contact and Shipping pages (payment gateway review asks for them).
+// About, Contact and Shipping pages (payment gateway review asks for them).
 import { BUSINESS } from '@/lib/business'
 
 const EMAIL = 'support@supplymarg.com'
-const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
 
 const HELP = {
   en: { heading: 'Have a question?', body: `Email ${EMAIL} or call ${BUSINESS.phone}.` },
@@ -59,38 +58,4 @@ export const BUSINESS_PAGES = {
       { id: 'goods', heading: 'सप्लायर का सामान', body: ['दूध, अख़बार और दूसरा सामान हर सप्लायर खुद बेचता और पहुँचाता है। उन डिलीवरी के लिए अपने सप्लायर से संपर्क करें।'] },
     ]),
   },
-}
-
-const TEXT = {
-  en: { title: 'Pricing', subtitle: 'Supply Marg plans for suppliers, in Indian rupees. Customers use the app free.', month: 'Monthly', year: 'Yearly', free: 'Free', customers: 'Customers', staff: 'Delivery staff', unlimited: 'Unlimited', loading: 'Loading plans…', error: `We could not load the plans just now. Reload the page, or email ${EMAIL} for current prices.` },
-  hi: { title: 'कीमतें', subtitle: 'सप्लायर के लिए सप्लाई मार्ग के प्लान, भारतीय रुपये में। ग्राहकों के लिए ऐप मुफ़्त है।', month: 'मासिक', year: 'वार्षिक', free: 'मुफ़्त', customers: 'ग्राहक', staff: 'डिलीवरी स्टाफ़', unlimited: 'असीमित', loading: 'प्लान लोड हो रहे हैं…', error: `अभी प्लान लोड नहीं हो सके। पेज दोबारा खोलें, या मौजूदा कीमतों के लिए ${EMAIL} पर ईमेल करें।` },
-}
-
-// Prices come from the live plans API, so they match what the app charges.
-export function pricingPage(lang, status, plans) {
-  const t = TEXT[lang] ?? TEXT.en
-  const amount = (value) => (value === 0 ? t.free : inr.format(value))
-  const cheapest = (plan) => (plan.isTrial ? -1 : (plan.pricing?.monthly?.price ?? plan.salePrice ?? Infinity))
-  const sections = [...(plans ?? [])].sort((a, b) => cheapest(a) - cheapest(b)).map((plan) => {
-    const monthly = plan.pricing?.monthly?.price ?? (plan.billingCycle !== 'yearly' ? plan.salePrice : null)
-    const yearly = plan.pricing?.yearly?.price ?? (plan.billingCycle === 'yearly' ? plan.salePrice : null)
-    const prices = plan.isTrial
-      ? [t.free]
-      : [monthly != null && `${t.month}: ${amount(monthly)}`, yearly != null && `${t.year}: ${amount(yearly)}`].filter(Boolean)
-    return {
-      id: `plan-${plan.id}`,
-      heading: plan.name,
-      body: plan.description ? [plan.description] : [],
-      items: [
-        ...prices,
-        `${t.customers}: ${plan.limits?.customers ?? t.unlimited}`,
-        `${t.staff}: ${plan.limits?.supplierStaff ?? t.unlimited}`,
-        ...(plan.features ?? []),
-      ],
-    }
-  })
-  if (!sections.length) {
-    sections.push({ id: 'plans', heading: t.title, body: [status === 'loading' ? t.loading : t.error] })
-  }
-  return page(lang === 'hi' ? 'hi' : 'en', t.title, t.subtitle, sections)
 }

@@ -3,7 +3,7 @@ export const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
 ).replace(/\/$/, '')
 
-export const ROUTES = ['/', '/app', '/support', '/privacy', '/terms', '/refund', '/about', '/pricing', '/contact', '/shipping', '/account-deletion']
+export const ROUTES = ['/', '/app', '/support', '/privacy', '/terms', '/refund', '/about', '/contact', '/shipping', '/account-deletion']
 
 // App screenshots, listed in the sitemap and structured data for image search.
 export const SCREENSHOTS = [

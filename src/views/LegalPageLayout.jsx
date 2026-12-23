@@ -47,7 +47,6 @@ const SHARED_UI = {
 
 const LEGAL_NAV_LABELS = {
   '/about': { en: 'About', hi: 'हमारे बारे में' },
-  '/pricing': { en: 'Pricing', hi: 'कीमतें' },
   '/contact': { en: 'Contact us', hi: 'संपर्क करें' },
   '/shipping': { en: 'Shipping & Delivery', hi: 'शिपिंग और डिलीवरी' },
   '/privacy': { en: 'Privacy Policy', hi: 'गोपनीयता नीति' },

@@ -13,9 +13,7 @@ import {
   UserCheck,
 } from 'lucide-react'
 import { BUSINESS } from '@/lib/business'
-import { usePublicData } from '@/hooks/usePublicData'
-import { fetchPublicPlans } from '@/lib/publicApi'
-import { BUSINESS_PAGES, pricingPage } from '@/views/businessPages'
+import { BUSINESS_PAGES } from '@/views/businessPages'
 import { LegalPageLayout } from '@/views/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
@@ -765,8 +763,6 @@ if (BUSINESS.grievanceName && BUSINESS.grievanceEmail) {
 
 Object.assign(PAGES, BUSINESS_PAGES)
 
-const noPlans = async () => []
-
 const LANG_STORAGE_KEY = 'sm-lang'
 
 // ?lang= wins, then the language saved on the landing page, then the device language.
@@ -796,13 +792,10 @@ export function LegalPage({ path, dark = false, onToggleDark }) {
     } catch { /* storage unavailable */ }
   }, [lang, ready])
 
-  const isPricing = path === '/pricing'
-  const plans = usePublicData(isPricing ? fetchPublicPlans : noPlans, lang)
-
   const pages = PAGES[path]
-  if (!pages && !isPricing) return null
+  if (!pages) return null
 
-  const page = isPricing ? pricingPage(lang, plans.status, plans.data) : (pages[lang] ?? pages.en)
+  const page = pages[lang] ?? pages.en
   const otherLang = lang === 'en' ? 'hi' : 'en'
 
   return (
