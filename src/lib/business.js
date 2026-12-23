@@ -4,8 +4,8 @@ export const BUSINESS = {
   operatingAddress: 'B-2, First Floor, Kharbas Complex, Sirsi Road, Panchyawala, Jaipur, Rajasthan 302034, India',
   phone: '+91 97823 00124', // not the WhatsApp Business API number
   email: 'info@itechpanel.com', // company email; product support stays on support@supplymarg.com
-  grievanceName: '', // grievance officer
-  grievanceEmail: '',
+  grievanceName: 'Omprakash Kumawat', // grievance officer
+  grievanceEmail: 'support@supplymarg.com',
   grievanceResponseTime: { en: '', hi: '' }, // e.g. { en: 'within 15 days', hi: '15 दिनों के भीतर' }
 }
 
