@@ -4,10 +4,13 @@ import { track } from '@vercel/analytics'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { useClientValue } from '@/hooks/useClientValue'
 import { BUSINESS, telHref } from '@/lib/business'
 import { buildFallbackMailto, LeadsNotConfiguredError, submitLead } from '@/lib/leads'
 
 export function ContactSection({ copy, language }) {
+  // Without JavaScript the form cannot reach the leads service, so it stays off until it can.
+  const ready = useClientValue(() => true, false)
   const { contact } = copy
   const [form, setForm] = useState({
     name: '',
@@ -169,6 +172,9 @@ export function ContactSection({ copy, language }) {
                 </div>
               ) : (
                 <form method="post" onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <noscript>
+                    <p className="text-sm font-semibold">Turn on JavaScript to send this form, or email support@supplymarg.com.</p>
+                  </noscript>
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
@@ -293,7 +299,7 @@ export function ContactSection({ copy, language }) {
                     <Button
                       type="submit"
                       size="lg"
-                      disabled={sending}
+                      disabled={!ready || sending}
                       className="min-h-12 w-full bg-brand-orange-dark text-white shadow-brand hover:bg-brand-orange-dark/90"
                     >
                       {sending ? contact.submitting : contact.submit}

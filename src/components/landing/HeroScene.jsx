@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { fetchPublicItems } from '@/lib/publicApi'
 import { itemImage, pickItems } from '@/lib/itemImage'
 
@@ -25,17 +25,26 @@ function cardTexture(THREE, image) {
   return texture
 }
 
+// Phones (either way up) and data saver keep the CSS gradient: the 3D engine is a large download and drains battery.
+const SMALL_SCREEN = '(max-width: 767px), (pointer: coarse) and (max-height: 500px)'
+const wantsScene = () => !window.matchMedia(SMALL_SCREEN).matches && !navigator.connection?.saveData
+const watchScreen = (onChange) => {
+  const query = window.matchMedia(SMALL_SCREEN)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
 // The "marg": a delivery route in the logo's orange, with a parcel light travelling along it
 // and the things vendors deliver floating around it. Decorative, so hidden from screen readers.
 export function HeroScene() {
   const host = useRef(null)
+  const show = useSyncExternalStore(watchScreen, wantsScene, () => false)
 
   useEffect(() => {
     let disposed = false
     let cleanup = () => {}
 
-    // Phones and data saver keep the CSS gradient: the 3D engine is a large download and drains battery.
-    if (window.matchMedia('(max-width: 767px)').matches || navigator.connection?.saveData) return undefined
+    if (!show) return undefined
 
     import('three').then((THREE) => {
       const el = host.current
@@ -202,7 +211,7 @@ export function HeroScene() {
       disposed = true
       cleanup()
     }
-  }, [])
+  }, [show])
 
-  return <div ref={host} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block" />
+  return <div ref={host} aria-hidden="true" className="pointer-events-none absolute inset-0" />
 }

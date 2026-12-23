@@ -112,7 +112,7 @@ export default function App({ initialLanguage: pageLanguage = 'en' }) {
         <HeroSection copy={copy} />
         <StatementSection copy={copy} />
         <HowItWorksSection copy={copy} />
-        <CustomerSection copy={copy} />
+        <CustomerSection copy={copy} language={language} />
         <FeaturesSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />
         <TrustSection copy={copy} />

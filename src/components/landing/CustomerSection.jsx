@@ -47,7 +47,7 @@ function CoverPhone({ item, index, position, onSelect, flat }) {
 }
 
 // Customer screens on an arc that turns as you scroll. The tabs below jump to any screen.
-export function CustomerSection({ copy }) {
+export function CustomerSection({ copy, language }) {
   const group = copy.screens.customer
   const items = group.items.filter((item) => SHOWN.includes(item.id))
   const last = items.length - 1
@@ -100,7 +100,7 @@ export function CustomerSection({ copy }) {
             </button>
           ))}
         </div>
-        <a href="/app" className="inline-flex min-h-9 items-center text-sm font-semibold text-white underline underline-offset-4">
+        <a href={language === 'hi' ? '/app?lang=hi' : '/app'} className="inline-flex min-h-9 items-center text-sm font-semibold text-white underline underline-offset-4">
           {copy.screens.tourLink}
         </a>
       </div>

@@ -76,7 +76,7 @@ export function Footer({ copy, language, isSubpage = false }) {
   const productLinks = [
     { href: homeAnchor('#how'), label: text.how },
     { href: homeAnchor('#features'), label: text.features },
-    { href: '/app', label: text.tour },
+    { href: withLang('/app'), label: text.tour },
     { href: withLang('/about'), label: text.about },
     { href: homeAnchor('#contact'), label: text.access },
   ]
