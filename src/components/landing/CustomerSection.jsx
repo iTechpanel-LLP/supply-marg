@@ -24,10 +24,12 @@ function CoverPhone({ item, index, position, onSelect, flat }) {
   // Side phones are dimmed, not made see-through, so they never show each other through.
   const filter = useTransform(offset, (o) => `brightness(${1 - Math.min(Math.abs(o), 2) * 0.28})`)
   const opacity = useTransform(offset, (o) => Math.max(0, Math.min(1, 3 - Math.abs(o))))
+  // A phone that has faded out also leaves the tab order.
+  const visibility = useTransform(opacity, (o) => (o > 0 ? 'visible' : 'hidden'))
   const zIndex = useTransform(offset, (o) => 30 - Math.round(Math.abs(o) * 4))
 
   return (
-    <motion.div className={`absolute cursor-pointer ${PHONE}`} style={{ x, y, rotateY, scale, filter, opacity, zIndex }}
+    <motion.div className={`absolute cursor-pointer ${PHONE}`} style={{ x, y, rotateY, scale, filter, opacity, visibility, zIndex }}
       role="button"
       tabIndex={0}
       aria-label={item.title}

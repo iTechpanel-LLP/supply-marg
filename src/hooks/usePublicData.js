@@ -10,9 +10,12 @@ export function usePublicData(loader, key) {
     const controller = new AbortController()
 
     loader(key, controller.signal)
-      .then((data) => setState({ key, attempt, status: 'ready', data }))
+      .then((data) => {
+        // Some loaders share one request and ignore the signal, so drop late answers here.
+        if (!controller.signal.aborted) setState({ key, attempt, status: 'ready', data })
+      })
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (!controller.signal.aborted && error.name !== 'AbortError') {
           setState({ key, attempt, status: 'error', data: null })
         }
       })

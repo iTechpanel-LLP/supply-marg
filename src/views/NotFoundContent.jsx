@@ -17,7 +17,7 @@ export function NotFoundContent() {
       <div className="glass w-full max-w-md rounded-3xl p-10">
         <h1 className="font-display text-3xl font-bold">{copy.title}</h1>
         <p className="mt-3 text-muted-foreground">{copy.body}</p>
-        <Link href="/" className="glass-solid glass-press mt-6 inline-flex min-h-11 items-center rounded-full bg-brand-orange-dark px-6 font-semibold text-white">
+        <Link href={copy === COPY.hi ? '/?lang=hi' : '/'} className="glass-solid glass-press mt-6 inline-flex min-h-11 items-center rounded-full bg-brand-orange-dark px-6 font-semibold text-white">
           {copy.home}
         </Link>
       </div>
