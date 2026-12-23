@@ -751,6 +751,12 @@ const PAGES = {
   },
 }
 
+// Registered address and phone under "Who we are".
+if (BUSINESS.registeredAddress) {
+  PAGES['/privacy'].en.sections[0].body.push(`Registered office: ${BUSINESS.registeredAddress}. Phone: ${BUSINESS.phone}.`)
+  PAGES['/privacy'].hi.sections[0].body.push(`पंजीकृत कार्यालय: ${BUSINESS.registeredAddress}। फ़ोन: ${BUSINESS.phone}।`)
+}
+
 // Grievance officer section, shown once a name and email are filled in.
 if (BUSINESS.grievanceName && BUSINESS.grievanceEmail) {
   const who = `${BUSINESS.grievanceName}, ${OPERATOR}: ${BUSINESS.grievanceEmail}`

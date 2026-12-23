@@ -7,6 +7,7 @@ import {
 import { Analytics } from '@vercel/analytics/next'
 import '@/index.css'
 import '@/glass.css'
+import { BUSINESS } from '@/lib/business'
 import { GlassRoot } from '@/components/ui/glass'
 import { HOME_DESCRIPTION, HOME_TITLE, SCREENSHOTS, SITE_URL, pageMetadata } from '@/lib/site'
 
@@ -58,7 +59,17 @@ export const metadata = {
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'iTechpanel LLP', url: SITE_URL, logo: `${SITE_URL}/icon.png`, email: 'support@supplymarg.com' },
+    { '@type': 'Organization', name: 'iTechpanel LLP', url: SITE_URL, logo: `${SITE_URL}/icon.png`, email: 'support@supplymarg.com',
+      telephone: BUSINESS.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'P-10, Vrindawan Vihar Vistar, Sikar Road, Harmada',
+        addressLocality: 'Jaipur',
+        addressRegion: 'Rajasthan',
+        postalCode: '302013',
+        addressCountry: 'IN',
+      },
+    },
     { '@type': 'WebSite', name: 'Supply Marg', url: SITE_URL, inLanguage: ['en', 'hi'] },
     {
       '@type': 'SoftwareApplication',

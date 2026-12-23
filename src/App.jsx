@@ -117,7 +117,7 @@ export default function App({ initialLanguage: pageLanguage = 'en' }) {
         <CategoriesSection copy={copy} language={language} />
         <TrustSection copy={copy} />
         <FaqSection copy={copy} language={language} />
-        <ContactSection copy={copy} />
+        <ContactSection copy={copy} language={language} />
       </main>
 
       <Footer copy={copy} language={language} />

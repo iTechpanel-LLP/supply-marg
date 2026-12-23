@@ -1,4 +1,4 @@
-import { BUSINESS, telHref } from '@/lib/business'
+import { ADDRESSES, BUSINESS, telHref } from '@/lib/business'
 import { Logo } from '@/components/Logo'
 import { ArrowUp, ArrowRight, Mail } from 'lucide-react'
 
@@ -42,12 +42,18 @@ export function Footer({ copy, language, isSubpage = false }) {
               <Logo onNight className="h-16" />
             </a>
             <p className="max-w-sm text-base leading-relaxed text-white/80">{footer.description}</p>
-            {(BUSINESS.address || BUSINESS.phone) && (
-              <address className="max-w-sm text-sm leading-relaxed text-white/80 not-italic">
-                {BUSINESS.address && <p>{BUSINESS.address}</p>}
+            <address className="max-w-sm space-y-3 text-sm leading-relaxed text-white/80 not-italic">
+              {ADDRESSES.map((place) => (
+                <p key={place.en}>
+                  <span className="block font-semibold text-white">{place[language] ?? place.en}</span>
+                  {place.value}
+                </p>
+              ))}
+              <p className="flex flex-wrap gap-x-5">
                 {BUSINESS.phone && <a href={telHref(BUSINESS.phone)} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{BUSINESS.phone}</a>}
-              </address>
-            )}
+                {BUSINESS.email && <a href={`mailto:${BUSINESS.email}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{BUSINESS.email}</a>}
+              </p>
+            </address>
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={homeAnchor('#contact')}
