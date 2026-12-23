@@ -2,25 +2,14 @@
 
 import { useEffect, useState } from 'react'
 import { LegalPage } from '@/views/LegalPages'
+import { useClientValue } from '@/hooks/useClientValue'
+import { getInitialDark } from '@/lib/theme'
 
 export function LegalRouteClient({ path }) {
-  const [dark, setDark] = useState(false)
-  const [themeReady, setThemeReady] = useState(false)
-
-  useEffect(() => {
-    let saved = null
-    try {
-      saved = window.localStorage.getItem('sm-theme')
-    } catch {
-      /* storage unavailable */
-    }
-    if (saved === 'dark' || saved === 'light') {
-      setDark(saved === 'dark')
-    } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-      setDark(true)
-    }
-    setThemeReady(true)
-  }, [])
+  const [darkChoice, setDarkChoice] = useState(null)
+  const initialDark = useClientValue(getInitialDark, false)
+  const themeReady = useClientValue(() => true, false)
+  const dark = darkChoice ?? initialDark
 
   useEffect(() => {
     if (!themeReady) return
@@ -36,7 +25,7 @@ export function LegalRouteClient({ path }) {
     <LegalPage
       path={path}
       dark={dark}
-      onToggleDark={() => setDark((d) => !d)}
+      onToggleDark={() => setDarkChoice(!dark)}
     />
   )
 }

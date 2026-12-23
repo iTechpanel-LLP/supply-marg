@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { useClientValue } from '@/hooks/useClientValue'
 import {
   CreditCard,
   FileText,
@@ -625,16 +626,15 @@ function resolveLanguage() {
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
 export function LegalPage({ path, dark = false, onToggleDark }) {
-  const [lang, setLang] = useState(null)
+  const lang = useClientValue(resolveLanguage, null)
 
   useEffect(() => {
-    const resolved = resolveLanguage()
-    setLang(resolved)
-    document.documentElement.lang = resolved
+    if (!lang) return
+    document.documentElement.lang = lang
     try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, resolved)
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang)
     } catch { /* storage unavailable */ }
-  }, [path])
+  }, [lang])
 
   const pages = PAGES[path]
   if (!pages) return null

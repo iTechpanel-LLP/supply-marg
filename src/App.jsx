@@ -14,6 +14,8 @@ import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { MobileStickyCta } from '@/components/landing/MobileStickyCta'
 import { LANDING_COPY } from '@/data/landingContent'
+import { useClientValue } from '@/hooks/useClientValue'
+import { getInitialDark } from '@/lib/theme'
 
 const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'how', 'pricing', 'faq', 'contact']
 
@@ -30,28 +32,17 @@ function getInitialLanguage() {
   return preferred.startsWith('hi') ? 'hi' : 'en'
 }
 
-function getInitialDark() {
-  if (typeof window === 'undefined') return false
-  try {
-    const saved = window.localStorage.getItem('sm-theme')
-    if (saved === 'dark' || saved === 'light') return saved === 'dark'
-  } catch { /* storage unavailable */ }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
-}
-
 export default function App() {
-  const [dark, setDark] = useState(false)
-  const [language, setLanguage] = useState('en')
-  const [hydrated, setHydrated] = useState(false)
+  const [darkChoice, setDarkChoice] = useState(null)
+  const [languageChoice, setLanguage] = useState(null)
+  const initialDark = useClientValue(getInitialDark, false)
+  const initialLanguage = useClientValue(getInitialLanguage, 'en')
+  const hydrated = useClientValue(() => true, false)
+  const dark = darkChoice ?? initialDark
+  const language = languageChoice ?? initialLanguage
   const [activeSection, setActiveSection] = useState('')
 
   const copy = LANDING_COPY[language] ?? LANDING_COPY.en
-
-  useEffect(() => {
-    setDark(getInitialDark())
-    setLanguage(getInitialLanguage())
-    setHydrated(true)
-  }, [])
 
   useEffect(() => {
     if (!hydrated) return
@@ -109,7 +100,7 @@ export default function App() {
         language={language}
         onLanguageChange={setLanguage}
         dark={dark}
-        onToggleDark={() => setDark((d) => !d)}
+        onToggleDark={() => setDarkChoice(!dark)}
         activeSection={activeSection}
       />
 
