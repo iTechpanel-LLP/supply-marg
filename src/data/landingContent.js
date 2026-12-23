@@ -271,8 +271,6 @@ export const LANDING_COPY = {
     faq: {
       helpTitle: 'Still need help?',
       helpBody: 'Open the support page',
-      supplierTab: 'For suppliers',
-      customerTab: 'For customers',
       heading: 'Frequently asked questions',
       subtitle: 'Quick answers for suppliers, households and delivery staff.',
       questions: [
@@ -594,8 +592,6 @@ export const LANDING_COPY = {
     faq: {
       helpTitle: 'और मदद चाहिए?',
       helpBody: 'सहायता पेज खोलें',
-      supplierTab: 'सप्लायर के लिए',
-      customerTab: 'ग्राहकों के लिए',
       heading: 'अक्सर पूछे जाने वाले सवाल',
       subtitle: 'सप्लायर्स, ग्राहकों और डिलीवरी स्टाफ के लिए त्वरित उत्तर।',
       questions: [

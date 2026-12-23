@@ -1,11 +1,8 @@
-import { Segmented } from '@/components/ui/segmented'
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, LifeBuoy, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { EASE, ENTER, STAGGER } from '@/lib/motion'
-
-const ROLE_TABS = ['supplier', 'customer']
 
 function FaqItem({ item, id, open, onToggle, index }) {
   const reduce = useReducedMotion()
@@ -57,10 +54,8 @@ function FaqItem({ item, id, open, onToggle, index }) {
 
 export function FaqSection({ copy, language }) {
   const { faq } = copy
-  const [role, setRole] = useState('supplier')
   const [openIndex, setOpenIndex] = useState(0)
   const { questions } = faq
-  const tabLabel = { supplier: faq.supplierTab, customer: faq.customerTab }
 
   return (
     <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 py-10 sm:py-14">
@@ -69,18 +64,6 @@ export function FaqSection({ copy, language }) {
           <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <h2 id="faq-heading" className="headline-lg font-display text-foreground">{faq.heading}</h2>
             <p className="max-w-md text-base leading-relaxed text-muted-foreground">{faq.subtitle}</p>
-
-            <Segmented
-              label={faq.heading}
-              options={ROLE_TABS.map((tab) => ({ value: tab, label: tabLabel[tab] }))}
-              value={role}
-              onChange={(next) => {
-                setRole(next)
-                setOpenIndex(0)
-              }}
-              className="w-full max-w-sm"
-              buttonClassName="px-3"
-            />
 
             <a
               href={`/support?lang=${language}`}
@@ -101,8 +84,8 @@ export function FaqSection({ copy, language }) {
             <ul className="space-y-3">
               {questions.map((item, index) => (
                 <FaqItem
-                  key={`${role}-${item.id}`}
-                  id={`faq-${role}-${index}`}
+                  key={item.id}
+                  id={`faq-${index}`}
                   item={item}
                   index={index}
                   open={openIndex === index}
