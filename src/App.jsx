@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { HeroSection } from '@/components/landing/HeroSection'
@@ -12,13 +14,12 @@ import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { MobileStickyCta } from '@/components/landing/MobileStickyCta'
 import { LANDING_COPY } from '@/data/landingContent'
-import { LegalPage } from '@/pages/LegalPages'
-import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
 
 const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'how', 'pricing', 'faq', 'contact']
 
 // ?lang= wins, then saved choice, then device language.
 function getInitialLanguage() {
+  if (typeof window === 'undefined') return 'en'
   const param = new URLSearchParams(window.location.search).get('lang')
   if (param === 'en' || param === 'hi') return param
   try {
@@ -30,6 +31,7 @@ function getInitialLanguage() {
 }
 
 function getInitialDark() {
+  if (typeof window === 'undefined') return false
   try {
     const saved = window.localStorage.getItem('sm-theme')
     if (saved === 'dark' || saved === 'light') return saved === 'dark'
@@ -38,17 +40,27 @@ function getInitialDark() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(getInitialDark)
-  const [language, setLanguage] = useState(getInitialLanguage)
+  const [dark, setDark] = useState(false)
+  const [language, setLanguage] = useState('en')
+  const [hydrated, setHydrated] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
   const copy = LANDING_COPY[language] ?? LANDING_COPY.en
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-  }, [dark])
+    setDark(getInitialDark())
+    setLanguage(getInitialLanguage())
+    setHydrated(true)
+  }, [])
 
   useEffect(() => {
+    if (!hydrated) return
+    document.documentElement.classList.toggle('dark', dark)
+    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
+  }, [dark, hydrated])
+
+  useEffect(() => {
+    if (!hydrated) return
     document.documentElement.lang = language
     try { window.localStorage.setItem('sm-lang', language) } catch { /* ignore */ }
     try {
@@ -63,11 +75,7 @@ export default function App() {
         window.history.replaceState(null, '', next)
       }
     } catch { /* history unavailable */ }
-  }, [language])
-
-  useEffect(() => {
-    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
-  }, [dark])
+  }, [language, hydrated])
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined
@@ -91,18 +99,6 @@ export default function App() {
 
     return () => observer.disconnect()
   }, [])
-
-  // Legal pages are served from their own paths (/privacy, /terms, /account-deletion).
-  const pathname = window.location.pathname.replace(/\/+$/, '')
-  if (LEGAL_PAGE_PATHS.includes(pathname)) {
-    return (
-      <LegalPage
-        path={pathname}
-        dark={dark}
-        onToggleDark={() => setDark((d) => !d)}
-      />
-    )
-  }
 
   return (
     <div

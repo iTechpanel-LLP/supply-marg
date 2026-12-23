@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import {
   CreditCard,
   FileText,
@@ -8,7 +11,7 @@ import {
   Trash2,
   UserCheck,
 } from 'lucide-react'
-import { LegalPageLayout } from '@/pages/LegalPageLayout'
+import { LegalPageLayout } from '@/views/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
@@ -608,6 +611,7 @@ const LANG_STORAGE_KEY = 'sm-lang'
 
 // ?lang= wins, then the language saved on the landing page, then the device language.
 function resolveLanguage() {
+  if (typeof window === 'undefined') return 'en'
   const param = new URLSearchParams(window.location.search).get('lang')
   if (param === 'en' || param === 'hi') return param
   try {
@@ -621,11 +625,16 @@ function resolveLanguage() {
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
 export function LegalPage({ path, dark = false, onToggleDark }) {
+  const [lang, setLang] = useState('en')
+
+  useEffect(() => {
+    setLang(resolveLanguage())
+  }, [path])
+
   const pages = PAGES[path]
   if (!pages) return null
 
-  const lang = resolveLanguage()
-  const page = pages[lang]
+  const page = pages[lang] ?? pages.en
   const otherLang = lang === 'en' ? 'hi' : 'en'
 
   return (
