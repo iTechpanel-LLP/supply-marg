@@ -56,7 +56,7 @@ export function HeroSection({ copy }) {
             <Button asChild size="lg" className="min-h-11 bg-brand-orange-dark text-white shadow-lg shadow-brand-orange/40 hover:bg-brand-orange">
               <a href="#contact">{hero.primaryCta}</a>
             </Button>
-            <Button asChild size="lg" variant="ghost" className="glass glass-night min-h-11 text-white hover:text-white">
+            <Button asChild size="lg" variant="outline" className="glass-night min-h-11 text-white hover:text-white">
               <a href="#for-customers">{hero.secondaryCta}</a>
             </Button>
           </div>
