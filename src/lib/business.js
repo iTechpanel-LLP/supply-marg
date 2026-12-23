@@ -6,7 +6,7 @@ export const BUSINESS = {
   email: 'info@itechpanel.com', // company email; product support stays on support@supplymarg.com
   grievanceName: 'Omprakash Kumawat', // grievance officer
   grievanceEmail: 'support@supplymarg.com',
-  grievanceResponseTime: { en: '', hi: '' }, // e.g. { en: 'within 15 days', hi: '15 दिनों के भीतर' }
+  grievanceResponseTime: { en: 'within 15 days', hi: '15 दिनों के भीतर' },
 }
 
 export const telHref = (phone) => `tel:${phone.replace(/[^+\d]/g, '')}`
