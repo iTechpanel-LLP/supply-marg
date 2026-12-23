@@ -100,10 +100,6 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  if (!hydrated) {
-    return <div className="min-h-screen bg-background" />
-  }
-
   return (
     <div
       id="top"
