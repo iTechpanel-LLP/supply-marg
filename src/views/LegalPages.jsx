@@ -625,14 +625,16 @@ function resolveLanguage() {
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
 export function LegalPage({ path, dark = false, onToggleDark }) {
-  const [lang] = useState(resolveLanguage)
+  const [lang, setLang] = useState('en')
 
   useEffect(() => {
-    document.documentElement.lang = lang
+    const resolved = resolveLanguage()
+    setLang(resolved)
+    document.documentElement.lang = resolved
     try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, lang)
+      window.localStorage.setItem(LANG_STORAGE_KEY, resolved)
     } catch { /* storage unavailable */ }
-  }, [lang])
+  }, [path])
 
   const pages = PAGES[path]
   if (!pages) return null

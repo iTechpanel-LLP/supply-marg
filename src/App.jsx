@@ -40,18 +40,27 @@ function getInitialDark() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(getInitialDark)
-  const [language, setLanguage] = useState(getInitialLanguage)
+  const [dark, setDark] = useState(false)
+  const [language, setLanguage] = useState('en')
+  const [hydrated, setHydrated] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
   const copy = LANDING_COPY[language] ?? LANDING_COPY.en
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
-  }, [dark])
+    setDark(getInitialDark())
+    setLanguage(getInitialLanguage())
+    setHydrated(true)
+  }, [])
 
   useEffect(() => {
+    if (!hydrated) return
+    document.documentElement.classList.toggle('dark', dark)
+    try { window.localStorage.setItem('sm-theme', dark ? 'dark' : 'light') } catch { /* ignore */ }
+  }, [dark, hydrated])
+
+  useEffect(() => {
+    if (!hydrated) return
     document.documentElement.lang = language
     try { window.localStorage.setItem('sm-lang', language) } catch { /* ignore */ }
     try {
@@ -66,7 +75,7 @@ export default function App() {
         window.history.replaceState(null, '', next)
       }
     } catch { /* history unavailable */ }
-  }, [language])
+  }, [language, hydrated])
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined
