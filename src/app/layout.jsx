@@ -4,6 +4,7 @@ import {
   Noto_Sans_Devanagari,
   Plus_Jakarta_Sans,
 } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import '@/index.css'
 import '@/glass.css'
 import { GlassRoot } from '@/components/ui/glass'
@@ -88,6 +89,7 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <GlassRoot />
         {children}
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, '\\u003c') }}

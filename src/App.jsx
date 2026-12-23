@@ -6,14 +6,11 @@ import { ScreensSection } from '@/components/landing/ScreensSection'
 import { HeroSection } from '@/components/landing/HeroSection'
 import { CustomerSection } from '@/components/landing/CustomerSection'
 import { ScrollBar } from '@/components/landing/ScrollBar'
-import { VendorMarquee } from '@/components/landing/VendorMarquee'
 import { StatementSection } from '@/components/landing/StatementSection'
 import { FeaturesSection } from '@/components/landing/FeaturesSection'
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
 import { CategoriesSection } from '@/components/landing/CategoriesSection'
-import { PricingSection } from '@/components/landing/PricingSection'
 import { TrustSection } from '@/components/landing/TrustSection'
-import { DownloadSection } from '@/components/landing/DownloadSection'
 import { FaqSection } from '@/components/landing/FaqSection'
 import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
@@ -24,7 +21,7 @@ import { useClientValue } from '@/hooks/useClientValue'
 import { getInitialLanguage } from '@/lib/language'
 import { getInitialDark } from '@/lib/theme'
 
-const NAV_SECTION_IDS = ['features', 'how', 'pricing', 'faq', 'contact']
+const NAV_SECTION_IDS = ['how', 'features', 'faq', 'contact']
 
 export default function App() {
   const [darkChoice, setDarkChoice] = useState(null)
@@ -110,15 +107,12 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="home-main pt-16 outline-none sm:pt-[72px]">
         <HeroSection copy={copy} />
         <StatementSection copy={copy} />
-        <VendorMarquee language={language} />
+        <HowItWorksSection copy={copy} />
         <ScreensSection copy={copy} />
         <CustomerSection copy={copy} />
         <FeaturesSection copy={copy} />
-        <HowItWorksSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />
-        <PricingSection copy={copy} language={language} />
         <TrustSection copy={copy} />
-        <DownloadSection copy={copy} />
         <FaqSection copy={copy} language={language} />
         <ContactSection copy={copy} />
       </main>

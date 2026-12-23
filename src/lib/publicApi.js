@@ -29,12 +29,7 @@ export async function fetchPublicFaqs(key, signal) {
   return Array.isArray(data?.faqs) ? data.faqs : []
 }
 
-export async function fetchPublicPlans(lang, signal) {
-  const data = await fetchPublic('/public/subscription-plans', lang, signal)
-  return Array.isArray(data?.plans) ? data.plans : []
-}
-
-// The marquee, the hero scene and the catalogue share one request per language.
+// The hero scene and the catalogue share one request per language.
 const itemRequests = new Map()
 export function fetchPublicItems(lang) {
   if (!itemRequests.has(lang)) {

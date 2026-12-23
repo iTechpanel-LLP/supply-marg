@@ -1,20 +1,16 @@
 import { Logo } from '@/components/Logo'
-import { ArrowUp, Download, Mail } from 'lucide-react'
+import { ArrowUp, ArrowRight, Mail } from 'lucide-react'
 
 const PRODUCT_LINKS = {
   en: [
-    { href: '#features', label: 'Features' },
-    { href: '#suppliers', label: 'For Suppliers' },
     { href: '#how', label: 'How it works' },
-    { href: '#pricing', label: 'Pricing' },
-    { href: '#download', label: 'Get the app' },
+    { href: '#features', label: 'Features' },
+    { href: '#contact', label: 'Get early access' },
   ],
   hi: [
-    { href: '#features', label: 'विशेषताएँ' },
-    { href: '#suppliers', label: 'सप्लायर्स के लिए' },
     { href: '#how', label: 'यह कैसे काम करता है' },
-    { href: '#pricing', label: 'प्लान व कीमत' },
-    { href: '#download', label: 'ऐप डाउनलोड करें' },
+    { href: '#features', label: 'विशेषताएँ' },
+    { href: '#contact', label: 'पहले एक्सेस पाएँ' },
   ],
 }
 
@@ -31,6 +27,7 @@ export function Footer({ copy, language, isSubpage = false }) {
   const supportLinks = [
     { path: '/privacy', label: footer.privacy },
     { path: '/terms', label: footer.terms },
+    { path: '/refund', label: footer.refund },
     { path: '/account-deletion', label: footer.accountDeletion },
     { path: '/support', label: footer.support },
   ]
@@ -44,13 +41,12 @@ export function Footer({ copy, language, isSubpage = false }) {
               <Logo onNight className="h-16" />
             </a>
             <p className="max-w-sm text-base leading-relaxed text-white/80">{footer.description}</p>
-            <p className="font-display text-lg font-semibold text-brand-orange-light">{footer.tagline}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
-                href={homeAnchor('#download')}
+                href={homeAnchor('#contact')}
                 className="glass-solid glass-press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-orange-dark px-6 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
               >
-                <Download className="size-4" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
                 {productLinks.at(-1).label}
               </a>
               <a
@@ -63,7 +59,7 @@ export function Footer({ copy, language, isSubpage = false }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:col-span-7 lg:grid-cols-[1fr_1fr_auto] lg:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:col-span-7 lg:gap-x-10">
             <nav aria-label={footer.productHeading}>
               <h3 className="font-display text-base font-bold">{footer.productHeading}</h3>
               <ul className="mt-3 text-[15px] text-white/75">
@@ -90,17 +86,6 @@ export function Footer({ copy, language, isSubpage = false }) {
               </ul>
             </nav>
 
-            {/* Social channels are not live yet: shown as plain chips, not links. */}
-            <div className="col-span-2 lg:col-span-1">
-              <h3 className="font-display text-base font-bold">{footer.contactHeading}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2 text-sm text-white/70 lg:flex-col lg:items-start">
-                {['Instagram', 'YouTube', 'WhatsApp'].map((name) => (
-                  <li key={name} className="rounded-full border border-white/20 px-4 py-2">
-                    {name} <span className="text-xs">({footer.socialSoon})</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
 

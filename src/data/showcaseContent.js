@@ -2,7 +2,7 @@
 export const SHOWCASE_COPY = {
   en: {
     home: 'Home',
-    getApp: 'Get the app',
+    getApp: 'Get early access',
     switchTo: 'हिन्दी',
     lightLabel: 'Switch to light mode',
     darkLabel: 'Switch to dark mode',
@@ -18,7 +18,7 @@ export const SHOWCASE_COPY = {
   },
   hi: {
     home: 'होम',
-    getApp: 'ऐप डाउनलोड करें',
+    getApp: 'पहले एक्सेस पाएँ',
     switchTo: 'English',
     lightLabel: 'लाइट मोड चालू करें',
     darkLabel: 'डार्क मोड चालू करें',

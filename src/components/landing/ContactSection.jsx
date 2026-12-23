@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Mail, MapPin } from 'lucide-react'
+import { track } from '@vercel/analytics'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -37,6 +38,11 @@ export function ContactSection({ copy }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    // Hidden field that people never see; only bots fill it in.
+    if (new FormData(event.currentTarget).get('website')) {
+      setSubmitted(true)
+      return
+    }
     const nextErrors = {}
 
     if (!form.name.trim()) nextErrors.name = contact.requiredError
@@ -67,6 +73,7 @@ export function ContactSection({ copy }) {
         message: form.message.trim(),
         phone: digits,
       })
+      track('lead_sent')
       setSubmitted(true)
     } catch (error) {
       setSendError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
@@ -147,7 +154,8 @@ export function ContactSection({ copy }) {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <form method="post" onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <label htmlFor="contact-name" className="text-sm font-semibold text-foreground">

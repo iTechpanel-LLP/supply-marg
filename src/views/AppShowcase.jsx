@@ -54,7 +54,7 @@ export default function AppShowcase() {
     [...landing.screens.start.items, ...landing.screens.items, ...landing.screens.customer.items].map((item) => [item.id, item]),
   )
   const homeHref = language === 'hi' ? '/?lang=hi' : '/'
-  const downloadHref = `${homeHref}#download`
+  const downloadHref = `${homeHref}#contact`
 
   useEffect(() => {
     if (!hydrated) return

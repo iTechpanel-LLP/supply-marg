@@ -5,7 +5,6 @@ import { ChevronDown, ChevronUp, Package } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ProductRequestForm } from '@/components/landing/ProductRequestForm'
 import { usePublicData } from '@/hooks/usePublicData'
 import { fetchPublicItems } from '@/lib/publicApi'
 
@@ -181,7 +180,6 @@ export function CategoriesSection({ copy, language }) {
           )}
         </div>
 
-        <ProductRequestForm copy={copy} />
       </div>
     </section>
   )
