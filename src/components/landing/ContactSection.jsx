@@ -97,36 +97,34 @@ export function ContactSection({ copy }) {
       className="scroll-mt-20 py-14 sm:py-20"
     >
       <div className="page-container">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-5">
-            <div className="space-y-2">
-              <h2
-                id="contact-heading"
-                className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
-              >
+        <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+          <div className="bg-night flex flex-col justify-between gap-8 rounded-3xl p-6 text-white sm:p-8 lg:col-span-5 lg:p-10">
+            <div className="space-y-3">
+              <h2 id="contact-heading" className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
                 {contact.heading}
               </h2>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {contact.subtitle}
-              </p>
+              <p className="text-base leading-relaxed text-white/75">{contact.subtitle}</p>
             </div>
 
-            <div className="space-y-4 pt-2 text-sm text-muted-foreground">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
-                  <Mail className="size-4" aria-hidden="true" />
-                </span>
-                <a href="mailto:support@supplymarg.com" className="hover:text-foreground hover:underline underline-offset-4">
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href="mailto:support@supplymarg.com"
+                  className="glass glass-night glass-press flex min-h-16 items-center gap-3 rounded-2xl p-3 text-sm font-semibold break-all focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:text-base"
+                >
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-orange-dark">
+                    <Mail className="size-5" aria-hidden="true" />
+                  </span>
                   support@supplymarg.com
                 </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand-navy dark:text-brand-orange-light">
-                  <MapPin className="size-4" aria-hidden="true" />
+              </li>
+              <li className="flex items-center gap-3 px-3 text-sm text-white/75 sm:text-base">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center">
+                  <MapPin className="size-5" aria-hidden="true" />
                 </span>
-                <span>India</span>
-              </div>
-            </div>
+                India
+              </li>
+            </ul>
           </div>
 
           <div className="lg:col-span-7">
@@ -163,7 +161,7 @@ export function ContactSection({ copy }) {
                         value={form.name}
                         onChange={handleChange('name')}
                         placeholder={contact.namePlaceholder}
-                        className="h-11"
+                        className="h-12"
                         required
                         aria-invalid={errors.name ? true : undefined}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
@@ -179,7 +177,7 @@ export function ContactSection({ copy }) {
                         <span className="ml-0.5 text-destructive" aria-hidden="true">*</span>
                       </label>
                       <div className="flex">
-                        <span className="inline-flex h-11 items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm font-semibold text-muted-foreground">
+                        <span className="inline-flex h-12 items-center rounded-l-xl border border-r-0 border-input bg-muted px-3 text-sm font-semibold text-muted-foreground">
                           +91
                         </span>
                         <Input
@@ -192,7 +190,7 @@ export function ContactSection({ copy }) {
                           value={form.phone}
                           onChange={handleChange('phone')}
                           placeholder={contact.phonePlaceholder}
-                          className="h-11 rounded-l-none font-mono"
+                          className="h-12 rounded-l-none"
                           required
                           aria-invalid={errors.phone ? true : undefined}
                           aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
@@ -217,7 +215,7 @@ export function ContactSection({ copy }) {
                         name="businessType"
                         value={form.businessType}
                         onChange={handleChange('businessType')}
-                        className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        className="h-12 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
                         {contact.businessOptions.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -239,7 +237,7 @@ export function ContactSection({ copy }) {
                         value={form.city}
                         onChange={handleChange('city')}
                         placeholder={contact.cityPlaceholder}
-                        className="h-11"
+                        className="h-12"
                         required
                         aria-invalid={errors.city ? true : undefined}
                         aria-describedby={errors.city ? 'contact-city-error' : undefined}
@@ -265,7 +263,7 @@ export function ContactSection({ copy }) {
                       value={form.message}
                       onChange={handleChange('message')}
                       placeholder={contact.messagePlaceholder}
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      className="w-full rounded-xl border border-input bg-background px-3 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     />
                   </div>
 
@@ -274,7 +272,7 @@ export function ContactSection({ copy }) {
                       type="submit"
                       size="lg"
                       disabled={sending}
-                      className="w-full bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90 sm:w-auto"
+                      className="min-h-12 w-full bg-brand-orange-dark text-white shadow-brand hover:bg-brand-orange-dark/90"
                     >
                       {sending ? contact.submitting : contact.submit}
                     </Button>

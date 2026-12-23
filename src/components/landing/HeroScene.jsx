@@ -137,11 +137,13 @@ export function HeroScene() {
       }
 
       const pointer = { x: 0, y: 0 }
-      let clock = 2
+      // The clock only advances while the scene is playing, so Play carries on where Pause left it.
+      let seconds = 2
+      let last = null
       const draw = (time) => {
-        const paused = document.documentElement.dataset.motion === 'off'
-        if (!paused && !still) clock = time / 1000
-        const seconds = clock
+        const playing = !still && document.documentElement.dataset.motion !== 'off'
+        if (playing && last !== null) seconds += Math.min(0.1, (time - last) / 1000)
+        last = playing ? time : null
         parcel.position.copy(curve.getPointAt((seconds * 0.07) % 1))
         stops.forEach((ring, i) => ring.scale.setScalar(1 + Math.sin(seconds * 2 - i) * 0.12))
         field.rotation.y = Math.sin(seconds * 0.05) * 0.15
@@ -150,8 +152,10 @@ export function HeroScene() {
           card.position.set(home[0], home[1] + Math.sin(seconds * 0.9 + index * 1.7) * 0.3, home[2])
           card.rotation.set(Math.sin(seconds * 0.5 + index) * 0.18, Math.sin(seconds * 0.7 + index * 2) * 0.45, Math.sin(seconds * 0.4 + index) * 0.08)
         }
-        camera.position.x += (pointer.x * 1.2 - camera.position.x) * 0.04
-        camera.position.y += (-pointer.y * 0.8 - camera.position.y) * 0.04
+        if (playing) {
+          camera.position.x += (pointer.x * 1.2 - camera.position.x) * 0.04
+          camera.position.y += (-pointer.y * 0.8 - camera.position.y) * 0.04
+        }
         camera.lookAt(0, 0, 0)
         renderer.render(scene, camera)
       }
@@ -165,13 +169,23 @@ export function HeroScene() {
       resize()
 
       // Only animate while the hero is on screen.
+      let visible = false
+      const run = () => {
+        last = null
+        const playing = !still && document.documentElement.dataset.motion !== 'off'
+        renderer.setAnimationLoop(visible && playing ? draw : null)
+      }
       const observer = new IntersectionObserver(([entry]) => {
-        renderer.setAnimationLoop(entry.isIntersecting && !still ? draw : null)
+        visible = entry.isIntersecting
+        run()
       })
       observer.observe(el)
+      const pauseWatch = new MutationObserver(run)
+      pauseWatch.observe(document.documentElement, { attributeFilter: ['data-motion'] })
 
       cleanup = () => {
         observer.disconnect()
+        pauseWatch.disconnect()
         window.removeEventListener('pointermove', onPointer)
         window.removeEventListener('resize', resize)
         renderer.setAnimationLoop(null)

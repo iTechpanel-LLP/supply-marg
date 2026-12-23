@@ -4,7 +4,7 @@ import { PhoneFrame } from '@/components/landing/PhoneFrame'
 import { usePinnedScroll } from '@/hooks/usePinnedScroll'
 import { ENTER } from '@/lib/motion'
 
-const PHONE = 'w-[min(16rem,54vw,25svh)]'
+const PHONE = 'w-[min(16rem,54vw,25dvh)]'
 const START = 0.04
 const END = 0.96
 
@@ -27,7 +27,17 @@ function CoverPhone({ item, index, position, onSelect, flat }) {
   const zIndex = useTransform(offset, (o) => 30 - Math.round(Math.abs(o) * 4))
 
   return (
-    <motion.div className={`absolute cursor-pointer ${PHONE}`} style={{ x, y, rotateY, scale, filter, opacity, zIndex }} onClick={onSelect}>
+    <motion.div className={`absolute cursor-pointer ${PHONE}`} style={{ x, y, rotateY, scale, filter, opacity, zIndex }}
+      role="button"
+      tabIndex={0}
+      aria-label={item.title}
+      onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        onSelect()
+      }}
+    >
       <PhoneFrame src={`/images/app/${item.id}.jpg`} alt={`${item.title}. ${item.description}`} />
     </motion.div>
   )
@@ -42,7 +52,10 @@ export function CustomerSection({ copy }) {
   const [active, setActive] = useState(0)
   const { ref, progress, scrollToProgress } = usePinnedScroll()
   const raw = useTransform(progress, [START, END], [0, last])
-  const position = useSpring(useTransform(raw, settle), { stiffness: 220, damping: 34, mass: 0.6 })
+  const spring = useSpring(useTransform(raw, settle), { stiffness: 220, damping: 34, mass: 0.6 })
+  // Reduced motion: change screens in one step instead of sliding them.
+  const stepped = useTransform(raw, Math.round)
+  const position = reduce ? stepped : spring
   useMotionValueEvent(position, 'change', (value) => setActive(Math.max(0, Math.min(last, Math.round(value)))))
   const goTo = (index) => scrollToProgress(START + (index / last) * (END - START))
 
@@ -54,7 +67,7 @@ export function CustomerSection({ copy }) {
           <p className="mx-auto mt-2 hidden max-w-2xl text-lg text-white sm:block">{group.subtitle}</p>
         </div>
 
-        <div className="relative flex w-full items-center justify-center [perspective:1600px]" style={{ height: 'min(33rem, 116vw, 53svh)' }}>
+        <div className="relative flex w-full items-center justify-center [perspective:1600px]" style={{ height: 'min(33rem, 116vw, 53dvh)' }}>
           <div className="absolute size-[min(30rem,80vw)] rounded-full bg-white/20 blur-3xl" aria-hidden="true" />
           {items.map((item, index) => (
             <CoverPhone key={item.id} item={item} index={index} position={position} flat={reduce} onSelect={() => goTo(index)} />
@@ -63,7 +76,7 @@ export function CustomerSection({ copy }) {
 
         <div className="page-container flex min-h-16 flex-col items-center justify-center">
           <AnimatePresence mode="wait">
-            <motion.p key={items[active].id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ ...ENTER, duration: 0.25 }} className="max-w-xl text-sm sm:text-lg">
+            <motion.p key={items[active].id} initial={{ opacity: 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -14 }} transition={{ ...ENTER, duration: 0.25 }} className="max-w-xl text-sm sm:text-lg">
               {items[active].description}
             </motion.p>
           </AnimatePresence>

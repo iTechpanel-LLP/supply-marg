@@ -30,6 +30,8 @@ export function PhoneStack({ screens, active }) {
               alt={screen.alt ? `Supply Marg app: ${screen.alt}` : ''}
               width={540}
               height={1144}
+              loading="lazy"
+              decoding="async"
               aria-hidden={index !== active}
               className="absolute inset-0 size-full object-cover"
               initial={false}

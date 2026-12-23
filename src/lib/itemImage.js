@@ -5,6 +5,6 @@ export const itemImage = (url, width = 256) => `/_next/image?url=${encodeURIComp
 // A varied handful: every nth item instead of the first few, which can be alike.
 export function pickItems(items, count) {
   const withImage = items.filter((item) => item.image)
-  const step = Math.max(1, Math.floor(withImage.length / count))
-  return withImage.filter((_, index) => index % step === 0).slice(0, count)
+  if (withImage.length <= count) return withImage
+  return Array.from({ length: count }, (_, i) => withImage[Math.floor((i * withImage.length) / count)])
 }

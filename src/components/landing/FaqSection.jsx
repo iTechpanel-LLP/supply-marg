@@ -1,6 +1,6 @@
 import { Segmented } from '@/components/ui/segmented'
 import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, LifeBuoy, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { fetchPublicFaqs } from '@/lib/publicApi'
@@ -42,22 +42,19 @@ function FaqItem({ item, id, open, onToggle, index }) {
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={`${id}-panel`}
-            role="region"
-            aria-labelledby={`${id}-button`}
-            className="overflow-hidden"
-            initial={reduce ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={reduce ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            <p className="max-w-2xl px-5 pb-6 text-base leading-relaxed text-muted-foreground sm:px-6">{item.answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Stays mounted so the button's aria-controls always has a target. */}
+      <motion.div
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-button`}
+        inert={!open}
+        className="overflow-hidden"
+        initial={false}
+        animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.45, ease: EASE }}
+      >
+        <p className="max-w-2xl px-5 pb-6 text-base leading-relaxed text-muted-foreground sm:px-6">{item.answer}</p>
+      </motion.div>
     </motion.li>
   )
 }

@@ -9,7 +9,7 @@
 @theme inline {
   /* Fonts */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), var(--font-noto-sans-devanagari), "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), var(--font-noto-sans-devanagari), var(--font-inter), "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-plus-jakarta-sans), var(--font-inter), var(--font-noto-sans-devanagari), var(--font-inter), "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Supply Marg Brand Palette, from the logo */
@@ -239,14 +239,14 @@
 .pin-screen {
   position: sticky;
   top: var(--header-h);
-  height: calc(100svh - var(--header-h) - var(--cta-h));
+  height: calc(100dvh - var(--header-h) - var(--cta-h));
   overflow: hidden;
 }
 
 /* The first screen starts at the very top, behind the floating header. */
 #hero .pin-screen {
   top: 0;
-  height: calc(100svh - var(--cta-h));
+  height: calc(100dvh - var(--cta-h));
   padding-top: var(--header-h);
 }
 

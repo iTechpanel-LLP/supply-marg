@@ -70,7 +70,7 @@ export function LegalPageLayout({
   }, [pageCopy.title])
 
   return (
-    <div lang={lang} className="min-h-screen text-foreground">
+    <div lang={lang} className="min-h-dvh text-foreground">
       <Header
         homeHref={homeHref}
         language={lang}

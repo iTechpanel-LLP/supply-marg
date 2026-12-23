@@ -134,7 +134,7 @@ export function CategoriesSection({ copy, language }) {
                 return (
                   <motion.li
                     key={item.id}
-                    className="group flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/60 p-4 text-center transition-[box-shadow,border-color,translate] hover:-translate-y-1 duration-500 ease-glass hover:border-brand-orange/50 hover:shadow-[0_18px_40px_-22px_rgb(4_41_90/0.5)]"
+                    className="group flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/60 p-4 text-center transition-[box-shadow,border-color,translate] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 duration-500 ease-glass hover:border-brand-orange/50 hover:shadow-[0_18px_40px_-22px_rgb(4_41_90/0.5)]"
                     initial={reduce ? false : { opacity: 0.35, scale: 0.9, y: 24 }}
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -146,7 +146,7 @@ export function CategoriesSection({ copy, language }) {
                           width={96}
                           height={96}
                           src={photo}
-                          alt={item.name}
+                          alt=""
                           loading="lazy"
                           onError={() =>
                             setFailedImages((prev) => {

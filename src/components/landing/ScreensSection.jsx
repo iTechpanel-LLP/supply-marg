@@ -64,7 +64,7 @@ function Story({ group, tourLink }) {
 
           <div className="relative flex h-full min-h-0 items-start justify-center lg:items-center">
             <div className="absolute size-[min(34rem,90%)] rounded-full bg-brand-orange/25 blur-3xl" aria-hidden="true" />
-            <div className="relative w-[min(20rem,70vw,24svh)] lg:w-[min(21rem,calc((100svh-9rem)*0.47))]">
+            <div className="relative w-[min(20rem,70vw,24dvh)] lg:w-[min(21rem,calc((100dvh-9rem)*0.47))]">
               <PhoneStack active={active} screens={items.map((item) => ({ src: src(item.id), alt: `${item.title}. ${item.description}` }))} />
             </div>
           </div>
@@ -108,17 +108,17 @@ function Gallery({ group }) {
       ref={ref}
       id="getting-started"
       className="bg-dawn relative"
-      style={{ height: `calc(100svh - var(--header-h) - var(--cta-h) + ${overflow + HOLD * 2}px)` }}
+      style={{ height: `calc(100dvh - var(--header-h) - var(--cta-h) + ${overflow + HOLD * 2}px)` }}
     >
       <div className="pin-screen flex flex-col justify-center gap-6">
         <div className="page-container text-center">
           <h2 className="headline-lg font-display">{group.heading}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground sm:text-lg">{group.subtitle}</p>
         </div>
-        <motion.ul className="flex gap-6 px-[max(1rem,calc((100vw-80rem)/2))] will-change-transform" style={{ x }}>
+        <motion.ul className="flex gap-6 px-[max(1rem,calc((100vw-80rem)/2))]" style={{ x }}>
           {group.items.map((item) => (
-            <li key={item.id} className="w-[min(16rem,66vw,27svh)] shrink-0">
-              <PhoneFrame src={src(item.id)} alt={`${item.title}. ${item.description}`} eager />
+            <li key={item.id} className="w-[min(16rem,66vw,27dvh)] shrink-0">
+              <PhoneFrame src={src(item.id)} alt={`${item.title}. ${item.description}`} />
               <h3 className="mt-4 text-center font-display text-sm font-semibold sm:text-base">{plain(item.title)}</h3>
             </li>
           ))}

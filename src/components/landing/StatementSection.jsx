@@ -27,7 +27,7 @@ export function StatementSection({ copy }) {
                 initial={reduce ? false : { opacity: 0.35, y: 48 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ ...ENTER, delay: index * 0.12 }}
+                transition={reduce ? { duration: 0 } : { ...ENTER, delay: index * 0.12 }}
               >
                 <Glass night className="flex w-full flex-col rounded-3xl p-6 sm:p-8">
                   <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-orange-dark text-white">

@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { Pause, Play } from 'lucide-react'
 import { HeroScene } from '@/components/landing/HeroScene'
 import { PhoneFrame } from '@/components/landing/PhoneFrame'
 import { Button } from '@/components/ui/button'
 import { screenAlt } from '@/lib/screens'
 
-const PHONE = 'w-[min(58vw,19rem,36svh)]'
+const PHONE = 'w-[min(58vw,19rem,36dvh)]'
 const EASE = [0.16, 1, 0.3, 1]
 
 export function HeroSection({ copy }) {
@@ -14,17 +14,23 @@ export function HeroSection({ copy }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const [paused, setPaused] = useState(false)
+  const motionLabel = paused ? hero.playMotion : hero.pauseMotion
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const spring = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.4 })
+  // "Pause motion" also holds the scroll-driven movement where it is.
+  const p = useMotionValue(0)
+  useMotionValueEvent(spring, 'change', (value) => {
+    if (!paused) p.set(value)
+  })
   const toggleMotion = () => {
     document.documentElement.dataset.motion = paused ? 'on' : 'off'
     setPaused(!paused)
+    if (paused) p.set(spring.get())
   }
-  const motionLabel = paused ? hero.playMotion : hero.pauseMotion
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const p = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.4 })
 
   const copyOpacity = useTransform(p, [0, 0.45], [1, 0])
   const copyY = useTransform(p, [0, 0.45], [0, -90])
-  const stackY = useTransform(p, [0, 1], ['0svh', '-38svh'])
+  const stackY = useTransform(p, [0, 1], ['0dvh', '-38dvh'])
   const stackScale = useTransform(p, [0, 1], [0.9, 1.06])
   const leftX = useTransform(p, [0, 1], ['0%', '-108%'])
   const rightX = useTransform(p, [0, 1], ['0%', '108%'])
@@ -35,7 +41,7 @@ export function HeroSection({ copy }) {
     reduce ? {} : { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease: EASE } }
 
   return (
-    <section ref={ref} id="hero" data-own aria-labelledby="hero-heading" className="bg-night relative -mt-16 h-[230svh] text-white sm:-mt-[72px]">
+    <section ref={ref} id="hero" data-own aria-labelledby="hero-heading" className="bg-night relative -mt-16 h-[230dvh] text-white sm:-mt-[72px]">
       <div className="pin-screen flex flex-col items-center">
         <HeroScene />
         {!reduce && (

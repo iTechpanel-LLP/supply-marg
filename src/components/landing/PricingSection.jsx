@@ -12,9 +12,6 @@ import { usePublicData } from '@/hooks/usePublicData'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatInr } from '@/lib/format'
 
-// The free trial first, then plans from cheapest to dearest.
-const rank = (plan) => (plan.isTrial ? -1 : (plan.pricing?.monthly?.price ?? plan.salePrice ?? Infinity))
-
 export function PricingSection({ copy, language }) {
   const reduce = useReducedMotion()
   const { pricing } = copy
@@ -23,7 +20,8 @@ export function PricingSection({ copy, language }) {
   const plans = (data ?? []).filter(
     (plan) => plan.billingCycle === billingCycle || plan.billingCycle === 'both',
   )
-  const price = (plan) => (plan.isTrial ? -1 : (plan.salePrice ?? Number.MAX_SAFE_INTEGER))
+  // The free trial first, then cheapest to dearest at the price shown for this billing cycle.
+  const price = (plan) => (plan.isTrial ? -1 : (plan.pricing?.[billingCycle]?.price ?? plan.salePrice ?? Number.MAX_SAFE_INTEGER))
   plans.sort((a, b) => price(a) - price(b))
 
   return (
@@ -89,7 +87,7 @@ export function PricingSection({ copy, language }) {
         )}
 
         <ul className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${plans.length === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-3'}`}>
-          {[...plans].sort((x, y) => rank(x) - rank(y)).map((plan, order) => {
+          {plans.map((plan, order) => {
             const priceSuffix = billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth
             const cyclePricing =
               billingCycle === 'yearly' ? plan.pricing?.yearly : plan.pricing?.monthly

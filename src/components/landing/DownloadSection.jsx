@@ -71,9 +71,9 @@ export function DownloadSection({ copy }) {
                     key={phone.id}
                     className={phone.className}
                     initial={reduce ? false : { ...phone.from, y: 80 }}
-                    whileInView={{ ...phone.to, y: 0 }}
+                    whileInView={reduce ? { ...phone.to, rotate: 0, y: 0 } : { ...phone.to, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ ...ENTER, delay: index * 0.12 }}
+                    transition={reduce ? { duration: 0 } : { ...ENTER, delay: index * 0.12 }}
                   >
                     <PhoneFrame src={`/images/app/${phone.id}.jpg`} alt={phone.alt} />
                   </motion.div>

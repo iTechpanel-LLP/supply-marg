@@ -289,7 +289,7 @@ export function Header({
             transition={{ ...ENTER, duration: 0.45 }}
             style={{ transformOrigin: 'top right' }}
             aria-label={copy.mobileNavAriaLabel}
-            className="glass glass-bar max-h-[calc(100svh-var(--header-h)-1rem)] space-y-1 overflow-y-auto rounded-3xl p-3"
+            className="glass glass-bar max-h-[calc(100dvh-var(--header-h)-1rem)] space-y-1 overflow-y-auto rounded-3xl p-3"
           >
             {links.map((link, index) => {
               const isActive = activeSection === link.id

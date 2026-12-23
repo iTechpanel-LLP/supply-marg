@@ -92,7 +92,7 @@ export default function AppShowcase() {
   }
 
   return (
-    <div id="top" className="min-h-screen overflow-x-clip text-foreground">
+    <div id="top" className="min-h-dvh overflow-x-clip text-foreground">
       <Header
         homeHref={homeHref}
         language={language}
@@ -101,7 +101,7 @@ export default function AppShowcase() {
         onToggleDark={() => setDarkChoice(!dark)}
       />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="overflow-hidden bg-brand-navy-dark pt-32 pb-14 text-white sm:pt-40 sm:pb-20">
           <div className="page-container grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
             <motion.div initial={reduce ? false : { opacity: 0.3, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={ENTER} className="space-y-6">
@@ -150,8 +150,8 @@ export default function AppShowcase() {
           </div>
 
           <div className="lg:grid lg:grid-cols-2 lg:gap-16">
-            <div ref={railRef} className="relative py-10 lg:pb-[20vh]">
-              <div className="absolute top-10 bottom-10 left-[7px] w-0.5 bg-border lg:bottom-[20vh]" aria-hidden="true">
+            <div ref={railRef} className="relative py-10 lg:pb-[20dvh]">
+              <div className="absolute top-10 bottom-10 left-[7px] w-0.5 bg-border lg:bottom-[20dvh]" aria-hidden="true">
                 <motion.div className="size-full origin-top bg-brand-orange" style={{ scaleY: railFill }} />
               </div>
               {chapters.map((chapter) => (
@@ -161,7 +161,7 @@ export default function AppShowcase() {
                   </h2>
                   <ol>
                     {chapter.screens.map((id) => (
-                      <li key={id} data-screen={id} className="relative pb-8 pl-10 lg:flex lg:min-h-[38vh] lg:flex-col lg:justify-center lg:pb-0">
+                      <li key={id} data-screen={id} className="relative pb-8 pl-10 lg:flex lg:min-h-[38dvh] lg:flex-col lg:justify-center lg:pb-0">
                         <span
                           aria-hidden="true"
                           className={cn(
@@ -189,8 +189,8 @@ export default function AppShowcase() {
             </div>
 
             <div aria-hidden="true" className="hidden lg:block">
-              <div className="sticky top-36 flex h-[calc(100svh-9rem)] flex-col items-center justify-center gap-4">
-                <div className="relative w-[min(20rem,calc((100svh-15rem)*0.47))]">
+              <div className="sticky top-36 flex h-[calc(100dvh-9rem)] flex-col items-center justify-center gap-4">
+                <div className="relative w-[min(20rem,calc((100dvh-15rem)*0.47))]">
                   <div className="absolute inset-0 scale-125 rounded-full bg-brand-orange/20 blur-3xl" />
                   <div className="relative">
                     <PhoneStack key={role} active={activeIndex} screens={ids.map((id) => ({ src: src(id), alt: '' }))} />

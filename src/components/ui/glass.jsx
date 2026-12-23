@@ -12,11 +12,14 @@ export function Glass({ as: Tag = 'div', night = false, className, ...props }) {
 export function GlassRoot() {
   useEffect(() => {
     const move = (event) => {
-      const pane = event.target.closest?.('.glass')
-      if (!pane) return
-      const box = pane.getBoundingClientRect()
-      pane.style.setProperty('--mx', `${event.clientX - box.left}px`)
-      pane.style.setProperty('--my', `${event.clientY - box.top}px`)
+      // Every pane under the pointer, so a card around a glass button is not left stale.
+      let pane = event.target.closest?.('.glass')
+      while (pane) {
+        const box = pane.getBoundingClientRect()
+        pane.style.setProperty('--mx', `${event.clientX - box.left}px`)
+        pane.style.setProperty('--my', `${event.clientY - box.top}px`)
+        pane = pane.parentElement?.closest('.glass')
+      }
     }
     window.addEventListener('pointermove', move, { passive: true })
     return () => window.removeEventListener('pointermove', move)

@@ -89,7 +89,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen overflow-x-clip pb-20 text-foreground transition-colors md:pb-0"
+      className="min-h-dvh overflow-x-clip pb-20 text-foreground transition-colors md:pb-0"
     >
       <ScrollBar />
       <Header

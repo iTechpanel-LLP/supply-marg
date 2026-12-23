@@ -152,7 +152,7 @@ export function FeaturesSection({ copy }) {
                 <Card
                   className="group w-full gap-3.5 p-5 transition-[translate,box-shadow,border-color] duration-500 ease-glass hover:-translate-y-1 hover:border-brand-orange/50 hover:shadow-[0_24px_44px_-26px_rgb(4_41_90/0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
                 >
-                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-secondary text-brand-navy transition-[background-color,color,rotate] duration-500 ease-glass group-hover:-rotate-6 group-hover:bg-brand-orange-dark group-hover:text-white dark:text-brand-orange-light">
+                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-secondary text-brand-navy transition-[background-color,color,rotate] duration-500 ease-glass group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 group-hover:bg-brand-orange-dark group-hover:text-white dark:text-brand-orange-light">
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-foreground">

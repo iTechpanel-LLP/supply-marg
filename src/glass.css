@@ -119,6 +119,9 @@ body {
   .ambient {
     animation: none;
   }
+  .glass::before {
+    transition: none;
+  }
   .glass-press:active {
     transform: none;
   }
