@@ -46,8 +46,13 @@ const SHARED_UI = {
 }
 
 const LEGAL_NAV_LABELS = {
+  '/about': { en: 'About', hi: 'हमारे बारे में' },
+  '/pricing': { en: 'Pricing', hi: 'कीमतें' },
+  '/contact': { en: 'Contact us', hi: 'संपर्क करें' },
+  '/shipping': { en: 'Shipping & Delivery', hi: 'शिपिंग और डिलीवरी' },
   '/privacy': { en: 'Privacy Policy', hi: 'गोपनीयता नीति' },
   '/terms': { en: 'Terms of Use', hi: 'उपयोग की शर्तें' },
+  '/refund': { en: 'Refund & Cancellation', hi: 'रिफ़ंड और रद्दीकरण' },
   '/account-deletion': { en: 'Account deletion', hi: 'खाता हटाएँ' },
   '/support': { en: 'Support', hi: 'सहायता' },
 }
@@ -84,7 +89,7 @@ export function LegalPageLayout({
 
         <div className="page-container relative">
           <div className="mx-auto max-w-4xl space-y-4">
-            <nav aria-label={ui.navAria} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            <nav aria-label={ui.navAria} className="flex flex-wrap gap-2">
               {LEGAL_PAGE_PATHS.map((p) => (
                 <a
                   key={p}

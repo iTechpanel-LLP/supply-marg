@@ -13,7 +13,7 @@ export const LANDING_COPY = {
         'Milk, newspaper, tiffin, water jar, bread, fruit and flower vendors can record every delivery, send monthly bills, and track payments without a notebook.',
       primaryCta: 'Get early access',
       secondaryCta: 'See how customers use it',
-      trustLine: 'Always free for customers',
+      trustLine: 'Free for suppliers · Always free for customers',
     },
     screens: {
       customer: {
@@ -336,7 +336,7 @@ export const LANDING_COPY = {
         'दूध, अख़बार, टिफ़िन, पानी जार, ब्रेड, फल और फूल के विक्रेता बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
       primaryCta: 'पहले एक्सेस पाएँ',
       secondaryCta: 'ग्राहक कैसे इस्तेमाल करते हैं',
-      trustLine: 'ग्राहकों के लिए हमेशा मुफ़्त',
+      trustLine: 'सप्लायर के लिए मुफ़्त · ग्राहकों के लिए हमेशा मुफ़्त',
     },
     screens: {
       customer: {

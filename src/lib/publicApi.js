@@ -32,3 +32,8 @@ export function fetchPublicItems(lang) {
   }
   return itemRequests.get(lang)
 }
+
+export async function fetchPublicPlans(lang, signal) {
+  const data = await fetchPublic('/public/subscription-plans', lang, signal)
+  return Array.isArray(data?.plans) ? data.plans : []
+}

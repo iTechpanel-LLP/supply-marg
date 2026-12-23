@@ -13,7 +13,7 @@ const nextConfig = {
   reactStrictMode: true,
   experimental: { globalNotFound: true },
   async redirects() {
-    return [...domainRedirect, { source: '/hi', destination: '/?lang=hi', permanent: true }, { source: '/refund', destination: '/terms', permanent: false }]
+    return [...domainRedirect, { source: '/hi', destination: '/?lang=hi', permanent: true }]
   },
   async rewrites() {
     return { beforeFiles: [{ source: '/', has: [{ type: 'query', key: 'lang', value: 'hi' }], destination: '/hi' }] }
