@@ -54,7 +54,7 @@ export default function AppShowcase() {
     [...landing.screens.start.items, ...landing.screens.items, ...landing.screens.customer.items].map((item) => [item.id, item]),
   )
   const homeHref = language === 'hi' ? '/?lang=hi' : '/'
-  const downloadHref = `${homeHref}#download`
+  const downloadHref = `${homeHref}#contact`
 
   useEffect(() => {
     if (!hydrated) return
@@ -95,6 +95,7 @@ export default function AppShowcase() {
     <div id="top" className="min-h-dvh overflow-x-clip text-foreground">
       <Header
         homeHref={homeHref}
+        activeSection="app"
         language={language}
         onLanguageChange={setLanguage}
         dark={dark}

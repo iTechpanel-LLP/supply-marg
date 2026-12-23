@@ -1,15 +1,8 @@
-import { Segmented } from '@/components/ui/segmented'
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, LifeBuoy, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { fetchPublicFaqs } from '@/lib/publicApi'
-import { usePublicData } from '@/hooks/usePublicData'
 import { EASE, ENTER, STAGGER } from '@/lib/motion'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
-
-const ROLE_TABS = ['supplier', 'customer']
 
 function FaqItem({ item, id, open, onToggle, index }) {
   const reduce = useReducedMotion()
@@ -61,30 +54,16 @@ function FaqItem({ item, id, open, onToggle, index }) {
 
 export function FaqSection({ copy, language }) {
   const { faq } = copy
-  const [role, setRole] = useState('supplier')
   const [openIndex, setOpenIndex] = useState(0)
-  const { status, data: faqs, retry } = usePublicData(fetchPublicFaqs, `${role}|${language}`)
-  const tabLabel = { supplier: faq.supplierTab, customer: faq.customerTab }
+  const { questions } = faq
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 py-14 sm:py-20">
+    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 py-10 sm:py-14">
       <div className="page-container">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <h2 id="faq-heading" className="headline-lg font-display text-foreground">{faq.heading}</h2>
             <p className="max-w-md text-base leading-relaxed text-muted-foreground">{faq.subtitle}</p>
-
-            <Segmented
-              label={faq.heading}
-              options={ROLE_TABS.map((tab) => ({ value: tab, label: tabLabel[tab] }))}
-              value={role}
-              onChange={(next) => {
-                setRole(next)
-                setOpenIndex(0)
-              }}
-              className="w-full max-w-sm"
-              buttonClassName="px-3"
-            />
 
             <a
               href={`/support?lang=${language}`}
@@ -102,37 +81,18 @@ export function FaqSection({ copy, language }) {
           </div>
 
           <div className="lg:col-span-7">
-            {status === 'loading' && (
-              <div className="space-y-3" role="status">
-                <span className="sr-only">{faq.loading}</span>
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="glass flex min-h-18 items-center rounded-3xl px-6">
-                    <Skeleton className="h-4 w-3/4" />
-                  </div>
-                ))}
-              </div>
-            )}
-            {status === 'error' && (
-              <div role="alert" className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                <p className="text-destructive">{faq.loadError}</p>
-                <Button type="button" variant="outline" size="sm" onClick={retry}>{faq.retry}</Button>
-              </div>
-            )}
-            {status === 'ready' && faqs.length === 0 && <p className="text-sm text-muted-foreground">{faq.empty}</p>}
-            {status === 'ready' && (
-              <ul className="space-y-3">
-                {faqs.map((item, index) => (
-                  <FaqItem
-                    key={`${role}-${item.id}`}
-                    id={`faq-${role}-${index}`}
-                    item={item}
-                    index={index}
-                    open={openIndex === index}
-                    onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
-                  />
-                ))}
-              </ul>
-            )}
+            <ul className="space-y-3">
+              {questions.map((item, index) => (
+                <FaqItem
+                  key={item.id}
+                  id={`faq-${index}`}
+                  item={item}
+                  index={index}
+                  open={openIndex === index}
+                  onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
+                />
+              ))}
+            </ul>
           </div>
         </div>
       </div>

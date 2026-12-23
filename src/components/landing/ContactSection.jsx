@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, Mail, MapPin } from 'lucide-react'
+import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
+import { track } from '@vercel/analytics'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { useClientValue } from '@/hooks/useClientValue'
+import { BUSINESS, telHref } from '@/lib/business'
 import { buildFallbackMailto, LeadsNotConfiguredError, submitLead } from '@/lib/leads'
 
-export function ContactSection({ copy }) {
+export function ContactSection({ copy, language }) {
+  // Without JavaScript the form cannot reach the leads service, so it stays off until it can.
+  const ready = useClientValue(() => true, false)
   const { contact } = copy
   const [form, setForm] = useState({
     name: '',
@@ -37,6 +42,11 @@ export function ContactSection({ copy }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    // Hidden field that people never see; only bots fill it in.
+    if (new FormData(event.currentTarget).get('website')) {
+      setSubmitted(true)
+      return
+    }
     const nextErrors = {}
 
     if (!form.name.trim()) nextErrors.name = contact.requiredError
@@ -67,6 +77,7 @@ export function ContactSection({ copy }) {
         message: form.message.trim(),
         phone: digits,
       })
+      track('lead_sent')
       setSubmitted(true)
     } catch (error) {
       setSendError(error instanceof LeadsNotConfiguredError ? 'not-configured' : 'failed')
@@ -94,7 +105,7 @@ export function ContactSection({ copy }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 py-14 sm:py-20"
+      className="scroll-mt-20 py-10 sm:py-14"
     >
       <div className="page-container">
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
@@ -118,12 +129,25 @@ export function ContactSection({ copy }) {
                   support@supplymarg.com
                 </a>
               </li>
-              <li className="flex items-center gap-3 px-3 text-sm text-white/75 sm:text-base">
+              <li className="flex gap-3 px-3 text-sm text-white/75 sm:text-base">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center">
                   <MapPin className="size-5" aria-hidden="true" />
                 </span>
-                India
+                <address className="not-italic">
+                  <span className="block font-semibold text-white">{language === 'hi' ? 'संचालन कार्यालय' : 'Operating office'}</span>
+                  {BUSINESS.operatingAddress}
+                </address>
               </li>
+              {BUSINESS.phone && (
+                <li>
+                  <a href={telHref(BUSINESS.phone)} className="flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm text-white/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:text-base">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center">
+                      <Phone className="size-5" aria-hidden="true" />
+                    </span>
+                    {BUSINESS.phone}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -147,7 +171,11 @@ export function ContactSection({ copy }) {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <form method="post" onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <noscript>
+                    <p className="text-sm font-semibold">Turn on JavaScript to send this form, or email support@supplymarg.com.</p>
+                  </noscript>
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <label htmlFor="contact-name" className="text-sm font-semibold text-foreground">
@@ -271,7 +299,7 @@ export function ContactSection({ copy }) {
                     <Button
                       type="submit"
                       size="lg"
-                      disabled={sending}
+                      disabled={!ready || sending}
                       className="min-h-12 w-full bg-brand-orange-dark text-white shadow-brand hover:bg-brand-orange-dark/90"
                     >
                       {sending ? contact.submitting : contact.submit}

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
 import { ENTER, STAGGER } from '@/lib/motion'
 import { useState } from 'react'
@@ -5,16 +6,15 @@ import { ChevronDown, ChevronUp, Package } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ProductRequestForm } from '@/components/landing/ProductRequestForm'
 import { usePublicData } from '@/hooks/usePublicData'
 import { fetchPublicItems } from '@/lib/publicApi'
 
 const INITIAL_VISIBLE_ITEMS = 8
 
-export function CategoriesSection({ copy, language }) {
+export function CategoriesSection({ copy, language, serverItems, serverLanguage }) {
   const reduce = useReducedMotion()
   const { categories } = copy
-  const { status, data, retry } = usePublicData(fetchPublicItems, language)
+  const { status, data, retry } = usePublicData(fetchPublicItems, language, language === serverLanguage ? serverItems : null)
   const [showAll, setShowAll] = useState(false)
   const [failedImages, setFailedImages] = useState(() => new Set())
   const items = data ?? []
@@ -25,7 +25,7 @@ export function CategoriesSection({ copy, language }) {
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="scroll-mt-20 py-14 sm:py-20"
+      className="scroll-mt-20 py-10 sm:py-14"
     >
       <div className="page-container space-y-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -95,9 +95,8 @@ export function CategoriesSection({ copy, language }) {
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
                 <div key={i} className="flex items-center gap-3.5 bg-card/40 p-4">
                   <Skeleton className="size-12 shrink-0 rounded-lg" />
-                  <div className="min-w-0 flex-1 space-y-2">
+                  <div className="min-w-0 flex-1">
                     <Skeleton className="h-4 w-3/4" />
-                    <Skeleton className="h-4 w-14 rounded-full" />
                   </div>
                 </div>
               ))}
@@ -142,12 +141,11 @@ export function CategoriesSection({ copy, language }) {
                   >
                     <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-muted/60 sm:size-24">
                       {showPhoto ? (
-                        <img
+                        <Image
                           width={96}
                           height={96}
                           src={photo}
                           alt=""
-                          loading="lazy"
                           onError={() =>
                             setFailedImages((prev) => {
                               if (prev.has(photo)) return prev
@@ -164,15 +162,10 @@ export function CategoriesSection({ copy, language }) {
                         </div>
                       )}
                     </div>
-                    <div className="min-w-0 space-y-1.5">
+                    <div className="min-w-0">
                       <p className="line-clamp-2 font-display text-sm font-bold leading-snug text-foreground">
                         {item.name}
                       </p>
-                      {item.unit && (
-                        <span className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
-                          {item.unit}
-                        </span>
-                      )}
                     </div>
                   </motion.li>
                 )
@@ -181,7 +174,6 @@ export function CategoriesSection({ copy, language }) {
           )}
         </div>
 
-        <ProductRequestForm copy={copy} />
       </div>
     </section>
   )

@@ -5,14 +5,14 @@ const API_BASE_URL =
 
 const LANG_TAGS = { en: 'en-IN', hi: 'hi-IN' }
 
-async function fetchPublic(path, lang, signal) {
+export async function fetchPublic(path, lang, signal, init) {
   const headers = { Accept: 'application/json' }
   if (lang) {
     headers['x-lang'] = lang
     headers['Accept-Language'] = LANG_TAGS[lang] ?? lang
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, { headers, signal })
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers, signal })
 
   if (!response.ok) {
     throw new Error(`Public API request failed with status ${response.status}`)
@@ -22,19 +22,7 @@ async function fetchPublic(path, lang, signal) {
   return body.data
 }
 
-// key is "<role>|<lang>", e.g. "supplier|en"
-export async function fetchPublicFaqs(key, signal) {
-  const [role, lang] = key.split('|')
-  const data = await fetchPublic(`/public/faqs?role=${role}`, lang, signal)
-  return Array.isArray(data?.faqs) ? data.faqs : []
-}
-
-export async function fetchPublicPlans(lang, signal) {
-  const data = await fetchPublic('/public/subscription-plans', lang, signal)
-  return Array.isArray(data?.plans) ? data.plans : []
-}
-
-// The marquee, the hero scene and the catalogue share one request per language.
+// The hero scene and the catalogue share one request per language.
 const itemRequests = new Map()
 export function fetchPublicItems(lang) {
   if (!itemRequests.has(lang)) {

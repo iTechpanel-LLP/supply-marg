@@ -3,7 +3,7 @@ export const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
 ).replace(/\/$/, '')
 
-export const ROUTES = ['/', '/app', '/support', '/privacy', '/terms', '/account-deletion']
+export const ROUTES = ['/', '/app', '/support', '/privacy', '/terms', '/refund', '/about', '/contact', '/shipping', '/account-deletion']
 
 // App screenshots, listed in the sitemap and structured data for image search.
 export const SCREENSHOTS = [
@@ -28,6 +28,9 @@ export const SCREENSHOTS = [
   '/images/app/reports.jpg',
   '/images/app/role.jpg',
 ]
+
+// hreflang alternates for the home page.
+export const HOME_LANGUAGES = { en: '/', hi: '/?lang=hi', 'x-default': '/' }
 
 export const HOME_TITLE = 'Supply Marg — Daily deliveries, billed and tracked in one app'
 export const HOME_DESCRIPTION =

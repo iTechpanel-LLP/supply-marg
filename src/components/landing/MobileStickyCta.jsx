@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function MobileStickyCta({ copy }) {
@@ -9,8 +9,8 @@ export function MobileStickyCta({ copy }) {
         size="lg"
         className="min-h-11 w-full bg-brand-orange-dark text-white shadow-brand hover:bg-brand-orange-dark/90"
       >
-        <a href="#download">
-          <Download className="size-4" aria-hidden="true" />
+        <a href="#contact">
+          <ArrowRight className="size-4" aria-hidden="true" />
           <span>{copy.stickyAppCta}</span>
         </a>
       </Button>

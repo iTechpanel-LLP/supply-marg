@@ -12,10 +12,14 @@ import {
   Trash2,
   UserCheck,
 } from 'lucide-react'
+import { BUSINESS } from '@/lib/business'
+import { BUSINESS_PAGES } from '@/views/businessPages'
 import { LegalPageLayout } from '@/views/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
+const PHONE_EN = BUSINESS.phone ? ` or call ${BUSINESS.phone}` : ''
+const PHONE_HI = BUSINESS.phone ? ` या ${BUSINESS.phone} पर कॉल करें` : ''
 
 const PAGES = {
   '/privacy': {
@@ -55,7 +59,8 @@ const PAGES = {
             'Sign-in and security: OTP requests, session records, and failed sign-in attempts.',
             'Deliveries and payments: delivery logs, items, quantities, routes, shifts, and recorded payments (amount, method, UPI ID, remarks, and proof).',
             'Support and feedback: support tickets, connection requests, and supplier reviews.',
-            'Website requests: item details submitted through the product request form (item name and unit), and enquiries sent through the contact form (name, mobile number, business type, city, and message).',
+            'Website requests: enquiries and early-access requests sent through the form (name, mobile number, business type, city, and message).',
+            'Website visits: cookie-free visit statistics through Vercel Analytics.',
           ],
         },
         {
@@ -74,7 +79,7 @@ const PAGES = {
           items: [
             'Connected suppliers see the details needed to deliver and bill you: your name, phone number, address, delivery records, and payments.',
             'Supply Marg staff access account data only to provide support and maintain service quality.',
-            'Trusted service providers help us run payments, push notifications, and cloud hosting.',
+            'Service providers process data for us: WhatsApp (Meta) sends sign-in OTPs and alerts, Razorpay processes payments, Firebase sends push notifications, Google Maps handles locations, and cloud providers host the service.',
           ],
         },
         {
@@ -85,6 +90,7 @@ const PAGES = {
             'While your account is active, we keep your data to run the service.',
             'Transaction, invoice, and delivery records may be retained as needed for accounting, tax, and dispute resolution.',
             'Security and sign-in logs are kept only as long as needed to protect accounts.',
+            'The Account deletion page lists what is removed and what is kept after you delete your account.',
           ],
         },
         {
@@ -152,7 +158,8 @@ const PAGES = {
             'साइन-इन और सुरक्षा: OTP अनुरोध, सेशन रिकॉर्ड और विफल साइन-इन प्रयास।',
             'डिलीवरी और भुगतान: डिलीवरी लॉग, आइटम, मात्रा, रूट, शिफ्ट और दर्ज भुगतान (राशि, तरीका, UPI ID, टिप्पणी और प्रमाण)।',
             'सहायता और फ़ीडबैक: सपोर्ट टिकट, कनेक्शन अनुरोध और सप्लायर समीक्षाएँ।',
-            'वेबसाइट अनुरोध: प्रोडक्ट अनुरोध फ़ॉर्म से भेजे गए विवरण (आइटम नाम और यूनिट), तथा संपर्क फ़ॉर्म की पूछताछ (नाम, मोबाइल नंबर, व्यवसाय प्रकार, शहर और संदेश)।',
+            'वेबसाइट अनुरोध: फ़ॉर्म से भेजी गई पूछताछ और पहले एक्सेस के अनुरोध (नाम, मोबाइल नंबर, व्यवसाय प्रकार, शहर और संदेश)।',
+            'वेबसाइट विज़िट: Vercel Analytics से बिना कुकी के विज़िट आँकड़े।',
           ],
         },
         {
@@ -171,7 +178,7 @@ const PAGES = {
           items: [
             'आपसे जुड़े सप्लायर डिलीवरी और बिलिंग के लिए ज़रूरी विवरण देखते हैं: नाम, फ़ोन नंबर, पता, डिलीवरी रिकॉर्ड और भुगतान।',
             'सप्लाई मार्ग के कर्मचारी केवल सहायता और सेवा गुणवत्ता के लिए खाता डेटा देखते हैं।',
-            'विश्वसनीय सेवा प्रदाता भुगतान, पुश नोटिफ़िकेशन और क्लाउड होस्टिंग में हमारी मदद करते हैं।',
+            'सेवा प्रदाता हमारे लिए डेटा प्रोसेस करते हैं: WhatsApp (Meta) साइन-इन OTP और सूचनाएँ भेजता है, Razorpay भुगतान संभालता है, Firebase पुश नोटिफ़िकेशन भेजता है, Google Maps लोकेशन के लिए है और क्लाउड प्रदाता सेवा होस्ट करते हैं।',
           ],
         },
         {
@@ -182,6 +189,7 @@ const PAGES = {
             'जब तक आपका खाता सक्रिय है, सेवा चलाने के लिए आपका डेटा सुरक्षित रखा जाता है।',
             'लेखा, कर और विवाद समाधान के लिए आवश्यक लेन-देन, इनवॉइस और डिलीवरी रिकॉर्ड रखे जा सकते हैं।',
             'सुरक्षा और साइन-इन लॉग केवल खाते की सुरक्षा के लिए आवश्यक समय तक रखे जाते हैं।',
+            'खाता हटाने के बाद क्या हटता है और क्या रहता है, यह खाता हटाएँ पृष्ठ पर लिखा है।',
           ],
         },
         {
@@ -265,7 +273,7 @@ const PAGES = {
           heading: 'Plans and free use',
           items: [
             'Customers use Supply Marg free of charge.',
-            'Suppliers choose a trial, monthly, or yearly plan. Plan limits and features are shown inside the app and on our pricing section.',
+            'Suppliers use the free plan or a paid monthly or yearly plan. Plan limits and features are shown inside the app. Cancellation and refunds follow our Refund & Cancellation Policy.',
             'Subscriptions are billed through Razorpay with invoices available in the app.',
           ],
         },
@@ -346,7 +354,7 @@ const PAGES = {
           heading: 'प्लान और निःशुल्क उपयोग',
           items: [
             'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं।',
-            'सप्लायर ट्रायल, मासिक या वार्षिक प्लान चुनते हैं। सीमाएँ और सुविधाएँ ऐप और कीमत वाले भाग में दिखाई जाती हैं।',
+            'सप्लायर मुफ़्त प्लान या पेड मासिक या वार्षिक प्लान लेते हैं। प्लान की सीमाएँ और सुविधाएँ ऐप के अंदर दिखाई जाती हैं। रद्दीकरण और रिफ़ंड हमारी रिफ़ंड और रद्दीकरण नीति के अनुसार होते हैं।',
             'सब्सक्रिप्शन का बिल Razorpay से बनता है और इनवॉइस ऐप में उपलब्ध हैं।',
           ],
         },
@@ -373,6 +381,142 @@ const PAGES = {
           heading: 'लागू कानून',
           body: [
             `ये शर्तें भारत के कानूनों से शासित हैं। किसी भी प्रश्न के लिए ${CONTACT_EMAIL} पर संपर्क करें।`,
+          ],
+        },
+      ],
+    },
+  },
+  '/refund': {
+    en: {
+      eyebrow: 'Legal · Subscriptions',
+      title: 'Refund & Cancellation Policy',
+      subtitle: 'How cancellation and refunds work for paid Supply Marg supplier subscriptions.',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'Free plan needs no payment' },
+        { Icon: CreditCard, label: 'Refunds through Razorpay' },
+        { Icon: UserCheck, label: 'Free for customers' },
+      ],
+      cta: {
+        heading: 'Questions about a refund?',
+        body: `Email ${CONTACT_EMAIL} with your registered mobile number.`,
+        secondary: { path: '/terms', label: 'Terms of Use', Icon: Scale },
+      },
+      sections: [
+        {
+          id: 'free-plan',
+          num: '01',
+          heading: 'Free plan',
+          items: [
+            'The free plan needs no payment. Refunds apply only to paid plans.',
+          ],
+        },
+        {
+          id: 'cancellation',
+          num: '02',
+          heading: 'Cancellation and downgrade',
+          items: [
+            'Paid subscriptions are prepaid for the period shown.',
+            'If you cancel or downgrade, the current plan runs until its end date. There is no refund for the remaining days.',
+            'No refund is given once a plan has started.',
+          ],
+        },
+        {
+          id: 'scheduled',
+          num: '03',
+          heading: 'Plans that have not started',
+          items: [
+            'A scheduled plan can be cancelled before its start date for a full refund.',
+          ],
+        },
+        {
+          id: 'how',
+          num: '04',
+          heading: 'How refunds are paid',
+          items: [
+            'Refunds go back to the original payment method through Razorpay within 5–7 working days.',
+          ],
+        },
+        {
+          id: 'contact',
+          num: '05',
+          heading: 'Request a refund',
+          items: [
+            `Email ${CONTACT_EMAIL} with your registered mobile number${PHONE_EN}.`,
+          ],
+        },
+        {
+          id: 'customers',
+          num: '06',
+          heading: 'Payments to suppliers',
+          items: [
+            'Customers pay their supplier directly. For refunds of those payments, contact your supplier.',
+          ],
+        },
+      ],
+    },
+    hi: {
+      eyebrow: 'कानूनी · सब्सक्रिप्शन',
+      title: 'रिफ़ंड और रद्दीकरण नीति',
+      subtitle: 'सप्लाई मार्ग के पेड सप्लायर प्लान को रद्द करने और रिफ़ंड के नियम।',
+      trustPills: [
+        { Icon: ShieldCheck, label: 'मुफ़्त प्लान में भुगतान नहीं' },
+        { Icon: CreditCard, label: 'Razorpay से रिफ़ंड' },
+        { Icon: UserCheck, label: 'ग्राहकों के लिए मुफ़्त' },
+      ],
+      cta: {
+        heading: 'रिफ़ंड से जुड़ा सवाल?',
+        body: `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें।`,
+        secondary: { path: '/terms', label: 'उपयोग की शर्तें', Icon: Scale },
+      },
+      sections: [
+        {
+          id: 'free-plan',
+          num: '01',
+          heading: 'मुफ़्त प्लान',
+          items: [
+            'मुफ़्त प्लान के लिए कोई भुगतान नहीं है। रिफ़ंड केवल पेड प्लान पर लागू होता है।',
+          ],
+        },
+        {
+          id: 'cancellation',
+          num: '02',
+          heading: 'रद्दीकरण और डाउनग्रेड',
+          items: [
+            'पेड सब्सक्रिप्शन दिखाई गई अवधि के लिए पहले से भुगतान किया जाता है।',
+            'रद्द या डाउनग्रेड करने पर मौजूदा प्लान अपनी अंतिम तारीख तक चलता है। बचे हुए दिनों का रिफ़ंड नहीं मिलता।',
+            'प्लान शुरू होने के बाद कोई रिफ़ंड नहीं मिलता।',
+          ],
+        },
+        {
+          id: 'scheduled',
+          num: '03',
+          heading: 'जो प्लान शुरू नहीं हुए',
+          items: [
+            'आगे की तारीख वाले प्लान को शुरू होने से पहले रद्द करने पर पूरा रिफ़ंड मिलता है।',
+          ],
+        },
+        {
+          id: 'how',
+          num: '04',
+          heading: 'रिफ़ंड कैसे मिलता है',
+          items: [
+            'रिफ़ंड Razorpay से उसी भुगतान माध्यम में 5–7 कार्य दिवसों में लौटता है।',
+          ],
+        },
+        {
+          id: 'contact',
+          num: '05',
+          heading: 'रिफ़ंड के लिए अनुरोध',
+          items: [
+            `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें${PHONE_HI}।`,
+          ],
+        },
+        {
+          id: 'customers',
+          num: '06',
+          heading: 'सप्लायर को किए गए भुगतान',
+          items: [
+            'ग्राहक सीधे सप्लायर को भुगतान करते हैं। उस भुगतान के रिफ़ंड के लिए अपने सप्लायर से संपर्क करें।',
           ],
         },
       ],
@@ -517,7 +661,7 @@ const PAGES = {
           num: '02',
           heading: 'Account & sign-in',
           items: [
-            'OTP sign-in: check that your 10-digit mobile number is correct and SMS network is available.',
+            'OTP sign-in: check that your 10-digit mobile number is correct and WhatsApp is available.',
             'Temporary lock: after repeated failed attempts, wait a few minutes before trying again.',
             'Profile updates: edit your name, address, language, and delivery location anytime in the app.',
           ],
@@ -576,7 +720,7 @@ const PAGES = {
           num: '02',
           heading: 'खाता और साइन-इन',
           items: [
-            'OTP साइन-इन: जांचें कि आपका 10-अंकों का मोबाइल नंबर सही है और SMS नेटवर्क उपलब्ध है।',
+            'OTP साइन-इन: जांचें कि आपका 10-अंकों का मोबाइल नंबर सही है और WhatsApp उपलब्ध है।',
             'अस्थायी लॉक: बार-बार विफल प्रयासों के बाद कुछ मिनट रुककर पुनः प्रयास करें।',
             'प्रोफ़ाइल अपडेट: ऐप में नाम, पता, भाषा और डिलीवरी लोकेशन कभी भी बदल सकते हैं।',
           ],
@@ -607,6 +751,17 @@ const PAGES = {
     },
   },
 }
+
+// Grievance officer section, shown once a name and email are filled in.
+if (BUSINESS.grievanceName && BUSINESS.grievanceEmail) {
+  const who = `${BUSINESS.grievanceName}, ${OPERATOR}: ${BUSINESS.grievanceEmail}`
+  const time = BUSINESS.grievanceResponseTime
+  const section = (heading, lead) => ({ id: 'grievance', num: '09', heading, body: [who, lead].filter(Boolean) })
+  PAGES['/privacy'].en.sections.push(section('Grievance officer', time.en && `We respond to complaints ${time.en}.`))
+  PAGES['/privacy'].hi.sections.push(section('शिकायत अधिकारी', time.hi && `हम शिकायतों का जवाब ${time.hi} देते हैं।`))
+}
+
+Object.assign(PAGES, BUSINESS_PAGES)
 
 const LANG_STORAGE_KEY = 'sm-lang'
 

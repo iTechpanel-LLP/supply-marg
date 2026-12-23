@@ -4,8 +4,10 @@ import {
   Noto_Sans_Devanagari,
   Plus_Jakarta_Sans,
 } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import '@/index.css'
 import '@/glass.css'
+import { BUSINESS } from '@/lib/business'
 import { GlassRoot } from '@/components/ui/glass'
 import { HOME_DESCRIPTION, HOME_TITLE, SCREENSHOTS, SITE_URL, pageMetadata } from '@/lib/site'
 
@@ -57,7 +59,17 @@ export const metadata = {
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'iTechpanel LLP', url: SITE_URL, logo: `${SITE_URL}/icon.png`, email: 'support@supplymarg.com' },
+    { '@type': 'Organization', name: 'iTechpanel LLP', url: SITE_URL, logo: `${SITE_URL}/icon.png`, email: 'support@supplymarg.com',
+      telephone: BUSINESS.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'B-2, First Floor, Kharbas Complex, Sirsi Road, Panchyawala',
+        addressLocality: 'Jaipur',
+        addressRegion: 'Rajasthan',
+        postalCode: '302034',
+        addressCountry: 'IN',
+      },
+    },
     { '@type': 'WebSite', name: 'Supply Marg', url: SITE_URL, inLanguage: ['en', 'hi'] },
     {
       '@type': 'SoftwareApplication',
@@ -67,7 +79,6 @@ const STRUCTURED_DATA = {
       description: HOME_DESCRIPTION,
       inLanguage: ['en', 'hi'],
       publisher: { '@type': 'Organization', name: 'iTechpanel LLP' },
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
       screenshot: SCREENSHOTS.map((file) => `${SITE_URL}${file}`),
     },
   ],
@@ -75,9 +86,9 @@ const STRUCTURED_DATA = {
 
 const FONT_VARS = `${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable}`
 
-export default function RootLayout({ children }) {
+export function RootShell({ lang, children }) {
   return (
-    <html lang="en" className={FONT_VARS} suppressHydrationWarning>
+    <html lang={lang} className={FONT_VARS} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -88,6 +99,7 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <GlassRoot />
         {children}
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, '\\u003c') }}

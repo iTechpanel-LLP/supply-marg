@@ -5,6 +5,7 @@ import { usePinnedScroll } from '@/hooks/usePinnedScroll'
 import { ENTER } from '@/lib/motion'
 
 const PHONE = 'w-[min(16rem,54vw,25dvh)]'
+const SHOWN = ['c-home', 'c-deliveries', 'c-billing']
 const START = 0.04
 const END = 0.96
 
@@ -46,9 +47,9 @@ function CoverPhone({ item, index, position, onSelect, flat }) {
 }
 
 // Customer screens on an arc that turns as you scroll. The tabs below jump to any screen.
-export function CustomerSection({ copy }) {
+export function CustomerSection({ copy, language }) {
   const group = copy.screens.customer
-  const { items } = group
+  const items = group.items.filter((item) => SHOWN.includes(item.id))
   const last = items.length - 1
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
@@ -62,7 +63,7 @@ export function CustomerSection({ copy }) {
   const goTo = (index) => scrollToProgress(START + (index / last) * (END - START))
 
   return (
-    <section ref={ref} id="for-customers" data-own aria-labelledby="customer-heading" className="bg-sunrise relative text-white" style={{ height: `${items.length * 60 + 100}svh` }}>
+    <section ref={ref} id="for-customers" data-own aria-labelledby="customer-heading" className="bg-sunrise relative text-white" style={{ height: `${items.length * 35 + 100}svh` }}>
       <div className="pin-screen flex flex-col items-center justify-center gap-3 text-center sm:gap-4">
         <div className="page-container">
           <h2 id="customer-heading" className="headline-lg font-display">{group.heading}</h2>
@@ -99,6 +100,9 @@ export function CustomerSection({ copy }) {
             </button>
           ))}
         </div>
+        <a href={language === 'hi' ? '/app?lang=hi' : '/app'} className="inline-flex min-h-9 items-center text-sm font-semibold text-white underline underline-offset-4">
+          {copy.screens.tourLink}
+        </a>
       </div>
     </section>
   )

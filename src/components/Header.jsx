@@ -2,7 +2,7 @@ import { Segmented } from '@/components/ui/segmented'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ENTER, STAGGER } from '@/lib/motion'
-import { Download, Globe, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/Logo'
@@ -19,11 +19,11 @@ const NAV_COPY = {
     closeMenuLabel: 'Close menu',
     switchToDarkLabel: 'Switch to dark mode',
     switchToLightLabel: 'Switch to light mode',
-    getApp: 'Get the app',
+    getApp: 'Get early access',
     links: [
-      { id: 'features', href: '#features', label: 'Features' },
       { id: 'how', href: '#how', label: 'How it works' },
-      { id: 'pricing', href: '#pricing', label: 'Pricing' },
+      { id: 'features', href: '#features', label: 'Features' },
+      { id: 'app', page: '/app', label: 'App tour' },
       { id: 'faq', href: '#faq', label: 'FAQ' },
       { id: 'contact', href: '#contact', label: 'Contact' },
     ],
@@ -38,11 +38,11 @@ const NAV_COPY = {
     closeMenuLabel: 'मेनू बंद करें',
     switchToDarkLabel: 'डार्क मोड चालू करें',
     switchToLightLabel: 'लाइट मोड चालू करें',
-    getApp: 'ऐप डाउनलोड करें',
+    getApp: 'पहले एक्सेस पाएँ',
     links: [
-      { id: 'features', href: '#features', label: 'विशेषताएँ' },
       { id: 'how', href: '#how', label: 'कैसे काम करता है' },
-      { id: 'pricing', href: '#pricing', label: 'प्लान व कीमत' },
+      { id: 'features', href: '#features', label: 'विशेषताएँ' },
+      { id: 'app', page: '/app', label: 'ऐप टूर' },
       { id: 'faq', href: '#faq', label: 'सवाल-जवाब' },
       { id: 'contact', href: '#contact', label: 'संपर्क करें' },
     ],
@@ -63,7 +63,11 @@ export function Header({
   const menuToggleRef = useRef(null)
   const reduce = useReducedMotion()
   const copy = NAV_COPY[language] ?? NAV_COPY.en
-  const links = copy.links.map((link) => ({ ...link, href: `${homeHref}${link.href}` }))
+  // Sections live on the home page; `page` links are pages of their own.
+  const links = copy.links.map((link) => ({
+    ...link,
+    href: link.page ? `${link.page}${language === 'hi' ? '?lang=hi' : ''}` : `${homeHref}${link.href}`,
+  }))
 
   useEffect(() => {
     const onScroll = () => {
@@ -196,8 +200,8 @@ export function Header({
             size="default"
             className="h-9 shrink-0 bg-brand-orange-dark px-4 text-white shadow-brand hover:bg-brand-orange-dark/90 transition-colors duration-150 ease-out motion-reduce:transition-none"
           >
-            <a href={`${homeHref}#download`}>
-              <Download className="size-4" aria-hidden="true" />
+            <a href={`${homeHref}#contact`}>
+              <ArrowRight className="size-4" aria-hidden="true" />
               <span>{copy.getApp}</span>
             </a>
           </Button>
@@ -318,8 +322,8 @@ export function Header({
                 size="lg"
                 className="w-full bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90"
               >
-                <a href={`${homeHref}#download`} onClick={handleNavClick}>
-                  <Download className="size-5" aria-hidden="true" />
+                <a href={`${homeHref}#contact`} onClick={handleNavClick}>
+                  <ArrowRight className="size-5" aria-hidden="true" />
                   <span>{copy.getApp}</span>
                 </a>
               </Button>
