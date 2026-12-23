@@ -5,14 +5,14 @@ const API_BASE_URL =
 
 const LANG_TAGS = { en: 'en-IN', hi: 'hi-IN' }
 
-async function fetchPublic(path, lang, signal) {
+export async function fetchPublic(path, lang, signal, init) {
   const headers = { Accept: 'application/json' }
   if (lang) {
     headers['x-lang'] = lang
     headers['Accept-Language'] = LANG_TAGS[lang] ?? lang
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, { headers, signal })
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers, signal })
 
   if (!response.ok) {
     throw new Error(`Public API request failed with status ${response.status}`)

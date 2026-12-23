@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
 import { ENTER, STAGGER } from '@/lib/motion'
 import { useState } from 'react'
@@ -10,10 +11,10 @@ import { fetchPublicItems } from '@/lib/publicApi'
 
 const INITIAL_VISIBLE_ITEMS = 8
 
-export function CategoriesSection({ copy, language }) {
+export function CategoriesSection({ copy, language, serverItems, serverLanguage }) {
   const reduce = useReducedMotion()
   const { categories } = copy
-  const { status, data, retry } = usePublicData(fetchPublicItems, language)
+  const { status, data, retry } = usePublicData(fetchPublicItems, language, language === serverLanguage ? serverItems : null)
   const [showAll, setShowAll] = useState(false)
   const [failedImages, setFailedImages] = useState(() => new Set())
   const items = data ?? []
@@ -141,12 +142,11 @@ export function CategoriesSection({ copy, language }) {
                   >
                     <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-muted/60 sm:size-24">
                       {showPhoto ? (
-                        <img
+                        <Image
                           width={96}
                           height={96}
                           src={photo}
                           alt=""
-                          loading="lazy"
                           onError={() =>
                             setFailedImages((prev) => {
                               if (prev.has(photo)) return prev

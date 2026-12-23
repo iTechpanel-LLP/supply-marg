@@ -8,7 +8,7 @@ import { screenAlt } from '@/lib/screens'
 
 const PHONE = 'w-[min(66vw,19rem,38dvh)] sm:w-[min(58vw,19rem,36dvh)]'
 
-export function HeroSection({ copy }) {
+export function HeroSection({ copy, items }) {
   const { hero, screens } = copy
   const reduce = useReducedMotion()
   const [paused, setPaused] = useState(false)
@@ -24,7 +24,7 @@ export function HeroSection({ copy }) {
   return (
     <section id="hero" data-own aria-labelledby="hero-heading" className="bg-night relative -mt-16 overflow-hidden pt-16 text-white sm:-mt-[72px] sm:pt-[72px]">
       <div className="flex flex-col items-center">
-        <HeroScene />
+        <HeroScene items={items} />
         {!reduce && (
           <button
             type="button"

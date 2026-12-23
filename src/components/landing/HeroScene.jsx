@@ -36,7 +36,7 @@ const watchScreen = (onChange) => {
 
 // The "marg": a delivery route in the logo's orange, with a parcel light travelling along it
 // and the things vendors deliver floating around it. Decorative, so hidden from screen readers.
-export function HeroScene() {
+export function HeroScene({ items }) {
   const host = useRef(null)
   const show = useSyncExternalStore(watchScreen, wantsScene, () => false)
 
@@ -119,9 +119,10 @@ export function HeroScene() {
         }
       }
       // Without the catalogue the route still animates, just without cards.
-      fetchPublicItems('en')
-        .then((items) => {
-          if (!disposed) pickItems(items, SPOTS.length).forEach(addCard)
+      // The server usually sends the items; the names are not shown here, so either language does.
+      Promise.resolve(items ?? fetchPublicItems('en'))
+        .then((list) => {
+          if (!disposed) pickItems(list, SPOTS.length).forEach(addCard)
         })
         .catch(() => {})
 
@@ -211,7 +212,7 @@ export function HeroScene() {
       disposed = true
       cleanup()
     }
-  }, [show])
+  }, [show, items])
 
   return <div ref={host} aria-hidden="true" className="pointer-events-none absolute inset-0" />
 }

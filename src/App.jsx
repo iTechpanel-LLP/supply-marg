@@ -23,7 +23,7 @@ import { getInitialDark } from '@/lib/theme'
 
 const NAV_SECTION_IDS = ['how', 'features', 'faq', 'contact']
 
-export default function App({ initialLanguage: pageLanguage = 'en' }) {
+export default function App({ initialLanguage: pageLanguage = 'en', items = null }) {
   const [darkChoice, setDarkChoice] = useState(null)
   const [languageChoice, setLanguage] = useState(null)
   const initialDark = useClientValue(getInitialDark, false)
@@ -109,12 +109,12 @@ export default function App({ initialLanguage: pageLanguage = 'en' }) {
       />
 
       <main id="main-content" tabIndex={-1} className="home-main pt-16 outline-none sm:pt-[72px]">
-        <HeroSection copy={copy} />
+        <HeroSection copy={copy} items={items} />
         <StatementSection copy={copy} />
         <HowItWorksSection copy={copy} />
         <CustomerSection copy={copy} language={language} />
         <FeaturesSection copy={copy} />
-        <CategoriesSection copy={copy} language={language} />
+        <CategoriesSection copy={copy} language={language} serverItems={items} serverLanguage={pageLanguage} />
         <TrustSection copy={copy} />
         <FaqSection copy={copy} language={language} />
         <ContactSection copy={copy} language={language} />
