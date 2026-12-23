@@ -1,10 +1,10 @@
 // Sends a lead (contact enquiry, supplier connect request, or "notify me" area) to the
 // Supply Marg leads API. Callers must only show a success message after this resolves.
 //
-// Configure the endpoint with VITE_LEADS_API_URL at build time. Without it, submitLead
+// Configure the endpoint with NEXT_PUBLIC_LEADS_API_URL at build time. Without it, submitLead
 // throws LeadsNotConfiguredError so the UI can offer a fallback instead of claiming success.
 
-const LEADS_API_URL = import.meta.env.VITE_LEADS_API_URL
+const LEADS_API_URL = process.env.NEXT_PUBLIC_LEADS_API_URL
 
 export const SUPPORT_EMAIL = 'support@supplymarg.com'
 

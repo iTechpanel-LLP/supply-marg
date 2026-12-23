@@ -1,3 +1,7 @@
+'use client'
+
+import { useEffect } from 'react'
+import { useClientValue } from '@/hooks/useClientValue'
 import {
   CreditCard,
   FileText,
@@ -8,7 +12,7 @@ import {
   Trash2,
   UserCheck,
 } from 'lucide-react'
-import { LegalPageLayout } from '@/pages/LegalPageLayout'
+import { LegalPageLayout } from '@/views/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
@@ -608,6 +612,7 @@ const LANG_STORAGE_KEY = 'sm-lang'
 
 // ?lang= wins, then the language saved on the landing page, then the device language.
 function resolveLanguage() {
+  if (typeof window === 'undefined') return 'en'
   const param = new URLSearchParams(window.location.search).get('lang')
   if (param === 'en' || param === 'hi') return param
   try {
@@ -621,11 +626,21 @@ function resolveLanguage() {
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
 export function LegalPage({ path, dark = false, onToggleDark }) {
+  const lang = useClientValue(resolveLanguage, null)
+
+  useEffect(() => {
+    if (!lang) return
+    document.documentElement.lang = lang
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang)
+    } catch { /* storage unavailable */ }
+  }, [lang])
+
   const pages = PAGES[path]
   if (!pages) return null
+  if (!lang) return <div className="min-h-screen bg-background" />
 
-  const lang = resolveLanguage()
-  const page = pages[lang]
+  const page = pages[lang] ?? pages.en
   const otherLang = lang === 'en' ? 'hi' : 'en'
 
   return (

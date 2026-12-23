@@ -1,4 +1,4 @@
-import { LegalPage } from '@/pages/LegalPages'
+import { LegalPage } from '@/views/LegalPages'
 
 export function PrivacyPolicy(props) {
   return <LegalPage {...props} path="/privacy" />

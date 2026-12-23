@@ -13,7 +13,9 @@ export function PricingSection({ copy, language }) {
   const { pricing } = copy
   const [billingCycle, setBillingCycle] = useState('monthly')
   const { status, data, retry } = usePublicData(fetchPublicPlans, language)
-  const plans = (data ?? []).filter((plan) => plan.billingCycle === billingCycle)
+  const plans = (data ?? []).filter(
+    (plan) => plan.billingCycle === billingCycle || plan.billingCycle === 'both',
+  )
 
   return (
     <section
@@ -108,7 +110,14 @@ export function PricingSection({ copy, language }) {
         <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {plans.map((plan) => {
             const priceSuffix = billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth
-            const hasSaving = plan.saveAmount > 0 && plan.regularPrice > plan.salePrice
+            const cyclePricing =
+              billingCycle === 'yearly' ? plan.pricing?.yearly : plan.pricing?.monthly
+            const displayPrice =
+              cyclePricing?.price ?? plan.salePrice ?? (plan.isTrial ? 0 : null)
+            const perMonthPrice =
+              billingCycle === 'yearly' ? (cyclePricing?.perMonthPrice ?? null) : null
+            const savePercentage =
+              billingCycle === 'yearly' ? (cyclePricing?.savePercentage ?? 0) : 0
 
             return (
               <li key={plan.id} className="flex">
@@ -142,16 +151,29 @@ export function PricingSection({ copy, language }) {
                   <div className="space-y-1">
                     <div className="flex items-baseline gap-2.5">
                       <span className="font-display text-3xl font-extrabold tabular-nums text-foreground sm:text-4xl">
-                        {plan.salePrice === 0 ? pricing.freeLabel : formatInr(plan.salePrice)}
+                        {displayPrice === 0
+                          ? pricing.freeLabel
+                          : displayPrice != null
+                            ? formatInr(displayPrice)
+                            : '—'}
                       </span>
-                      {plan.salePrice > 0 && (
+                      {displayPrice > 0 && (
                         <span className="text-sm font-medium text-muted-foreground">{priceSuffix}</span>
                       )}
                     </div>
-                    {hasSaving && (
-                      <p className="text-xs font-medium text-muted-foreground">
-                        <span className="line-through tabular-nums">{formatInr(plan.regularPrice)}</span>
-                      </p>
+                    {(perMonthPrice != null || savePercentage > 0) && (
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+                        {perMonthPrice != null && (
+                          <span className="tabular-nums">
+                            {formatInr(Math.round(perMonthPrice))}{pricing.perMonth}
+                          </span>
+                        )}
+                        {savePercentage > 0 && (
+                          <span className="rounded-full bg-brand-orange-dark px-2 py-0.5 font-semibold text-white">
+                            {language === 'hi' ? `${savePercentage}% बचत` : `Save ${savePercentage}%`}
+                          </span>
+                        )}
+                      </div>
                     )}
                   </div>
 
@@ -197,8 +219,6 @@ export function PricingSection({ copy, language }) {
             )
           })}
         </ul>
-
-        <p className="text-xs text-muted-foreground">{pricing.apiNote}</p>
       </div>
     </section>
   )

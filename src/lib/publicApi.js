@@ -1,7 +1,7 @@
 // Read-only public endpoints of the Supply Marg API. No auth.
 // Language is negotiated with x-lang (explicit) and Accept-Language (fallback).
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? 'https://suppliermarg-api.itechpanel.website/api/v1'
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? 'https://suppliermarg-api.itechpanel.website/api/v1'
 
 const LANG_TAGS = { en: 'en-IN', hi: 'hi-IN' }
 
