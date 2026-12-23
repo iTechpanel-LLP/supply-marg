@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { Header } from '@/components/Header'
-import { ScreensSection } from '@/components/landing/ScreensSection'
 import { HeroSection } from '@/components/landing/HeroSection'
 import { CustomerSection } from '@/components/landing/CustomerSection'
 import { ScrollBar } from '@/components/landing/ScrollBar'
@@ -113,7 +112,6 @@ export default function App({ initialLanguage: pageLanguage = 'en' }) {
         <HeroSection copy={copy} />
         <StatementSection copy={copy} />
         <HowItWorksSection copy={copy} />
-        <ScreensSection copy={copy} />
         <CustomerSection copy={copy} />
         <FeaturesSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />

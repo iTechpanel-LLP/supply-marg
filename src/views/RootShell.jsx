@@ -76,9 +76,9 @@ const STRUCTURED_DATA = {
 
 const FONT_VARS = `${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable}`
 
-export default function RootLayout({ children }) {
+export function RootShell({ lang, children }) {
   return (
-    <html lang="en" className={FONT_VARS} suppressHydrationWarning>
+    <html lang={lang} className={FONT_VARS} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

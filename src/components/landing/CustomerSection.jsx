@@ -63,7 +63,7 @@ export function CustomerSection({ copy }) {
   const goTo = (index) => scrollToProgress(START + (index / last) * (END - START))
 
   return (
-    <section ref={ref} id="for-customers" data-own aria-labelledby="customer-heading" className="bg-sunrise relative text-white" style={{ height: `${items.length * 50 + 100}svh` }}>
+    <section ref={ref} id="for-customers" data-own aria-labelledby="customer-heading" className="bg-sunrise relative text-white" style={{ height: `${items.length * 35 + 100}svh` }}>
       <div className="pin-screen flex flex-col items-center justify-center gap-3 text-center sm:gap-4">
         <div className="page-container">
           <h2 id="customer-heading" className="headline-lg font-display">{group.heading}</h2>
@@ -100,6 +100,9 @@ export function CustomerSection({ copy }) {
             </button>
           ))}
         </div>
+        <a href="/app" className="inline-flex min-h-9 items-center text-sm font-semibold text-white underline underline-offset-4">
+          {copy.screens.tourLink}
+        </a>
       </div>
     </section>
   )

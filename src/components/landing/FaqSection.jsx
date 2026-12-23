@@ -3,11 +3,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, LifeBuoy, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { fetchPublicFaqs } from '@/lib/publicApi'
-import { usePublicData } from '@/hooks/usePublicData'
 import { EASE, ENTER, STAGGER } from '@/lib/motion'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
 
 const ROLE_TABS = ['supplier', 'customer']
 
@@ -63,14 +59,12 @@ export function FaqSection({ copy, language }) {
   const { faq } = copy
   const [role, setRole] = useState('supplier')
   const [openIndex, setOpenIndex] = useState(0)
-  const { status, data: faqs, retry } = usePublicData(fetchPublicFaqs, `${role}|${language}`)
-  // Customers do not subscribe, so the cancellation question is for suppliers only.
-  const buying = faq.buying.filter((item) => role === 'supplier' || item.id !== 'buy-cancel')
-  const questions = [...buying, ...(faqs ?? [])]
+  // Customers do not subscribe, so plan questions are for suppliers only.
+  const questions = faq.questions.filter((item) => role === 'supplier' || !item.plan)
   const tabLabel = { supplier: faq.supplierTab, customer: faq.customerTab }
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 py-14 sm:py-20">
+    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 py-10 sm:py-14">
       <div className="page-container">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
@@ -117,20 +111,6 @@ export function FaqSection({ copy, language }) {
                 />
               ))}
             </ul>
-            {status === 'loading' && (
-              <div className="mt-3 space-y-3" role="status">
-                <span className="sr-only">{faq.loading}</span>
-                <div className="glass flex min-h-18 items-center rounded-3xl px-6">
-                  <Skeleton className="h-4 w-3/4" />
-                </div>
-              </div>
-            )}
-            {status === 'error' && (
-              <div role="alert" className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-                <p className="text-destructive">{faq.loadError}</p>
-                <Button type="button" variant="outline" size="sm" onClick={retry}>{faq.retry}</Button>
-              </div>
-            )}
           </div>
         </div>
       </div>

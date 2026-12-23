@@ -22,13 +22,6 @@ async function fetchPublic(path, lang, signal) {
   return body.data
 }
 
-// key is "<role>|<lang>", e.g. "supplier|en"
-export async function fetchPublicFaqs(key, signal) {
-  const [role, lang] = key.split('|')
-  const data = await fetchPublic(`/public/faqs?role=${role}`, lang, signal)
-  return Array.isArray(data?.faqs) ? data.faqs : []
-}
-
 // The hero scene and the catalogue share one request per language.
 const itemRequests = new Map()
 export function fetchPublicItems(lang) {

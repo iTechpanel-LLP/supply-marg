@@ -11,12 +11,12 @@ export function StatementSection({ copy }) {
   const reduce = useReducedMotion()
 
   return (
-    <section data-own aria-labelledby="problems-heading" className="bg-night py-20 text-white sm:py-28">
+    <section data-own aria-labelledby="problems-heading" className="bg-night py-12 text-white sm:py-16">
       <div className="page-container">
         <h2 id="problems-heading" className="headline-lg mx-auto max-w-4xl text-center font-display">
           {problems.heading}
         </h2>
-        <ul className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3 lg:gap-7">
+        <ul className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-3 lg:gap-7">
           {problems.items.map((item, index) => {
             const Icon = ICONS[item.id] ?? NotebookPen
             return (

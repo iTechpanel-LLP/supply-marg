@@ -10,7 +10,7 @@ export function TrustSection({ copy }) {
   const reduce = useReducedMotion()
 
   return (
-    <section aria-labelledby="trust-heading" className="py-14 sm:py-20">
+    <section aria-labelledby="trust-heading" className="py-10 sm:py-14">
       <div className="page-container grid gap-10 lg:grid-cols-12">
         <div className="space-y-3 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <h2 id="trust-heading" className="headline-lg font-display text-foreground">{trust.heading}</h2>

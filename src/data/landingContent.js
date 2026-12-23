@@ -271,55 +271,18 @@ export const LANDING_COPY = {
     faq: {
       helpTitle: 'Still need help?',
       helpBody: 'Open the support page',
-      retry: 'Try again',
       supplierTab: 'For suppliers',
       customerTab: 'For customers',
-      loading: 'Loading questions…',
-      loadError: 'We could not load questions right now. Please try again later.',
-      empty: 'No questions published yet.',
       heading: 'Frequently asked questions',
       subtitle: 'Quick answers for suppliers, households and delivery staff.',
-      // Buying questions, shown before the ones published from the admin.
-      buying: [
+      questions: [
         { id: 'buy-free', question: 'Is Supply Marg free for customers?', answer: 'Yes. Customers never pay Supply Marg. They pay only their supplier for what is delivered.' },
+        { id: 'buy-free-plan', plan: true, question: 'What does the free plan include, and when do I upgrade?', answer: 'The free plan needs no payment and has no end date. Its limits are shown in the app. Upgrade when you need more than they allow.' },
+        { id: 'buy-change', plan: true, question: 'Can I change plans?', answer: 'Yes. You can move up or down. When you move down, your current plan runs until its end date first.' },
         { id: 'buy-money', question: 'Do you hold my money?', answer: 'No. Customers pay suppliers directly, for example by UPI. Supply Marg only records the payment.' },
         { id: 'buy-data', question: 'Is my data safe?', answer: 'We do not sell personal data. Sign-in uses a one-time password, and you can delete your account at any time. The Privacy Policy has the details.' },
         { id: 'buy-language', question: 'Which languages can I use?', answer: 'English and Hindi.' },
-        { id: 'buy-cancel', question: 'How do I cancel a paid plan?', answer: 'A paid plan runs until its end date, with no refund for unused days. A plan that has not started can be cancelled for a full refund. See the Refund & Cancellation Policy.' },
-      ],
-      items: [
-        {
-          q: 'Who can use Supply Marg?',
-          a: 'Daily-delivery suppliers (milk, dairy, bakery, fruits, flowers and more), their delivery staff, and households who receive regular deliveries.',
-        },
-        {
-          q: 'Do customers need to pay the app?',
-          a: 'No. Customers never pay Supply Marg. Only suppliers subscribe to plans. Customers only pay their supplier for the items delivered.',
-        },
-        {
-          q: 'How does a supplier add a customer?',
-          a: 'Add customers directly from the Suppliers dashboard with address, phone, route and default quantities — or accept connection requests sent by customers.',
-        },
-        {
-          q: 'Can my delivery staff use the app?',
-          a: 'Yes. Invite your delivery helpers, assign specific routes and shifts, and let them mark items delivered or skipped right on their phone.',
-        },
-        {
-          q: 'How are bills calculated?',
-          a: 'Monthly bills are calculated automatically from daily delivered quantities multiplied by each item price, subtracting skipped days and recording payments.',
-        },
-        {
-          q: 'How do I correct a wrong entry or payment?',
-          a: 'Suppliers can correct daily delivery entries. Customers and suppliers can submit a payment correction request with notes and track its review.',
-        },
-        {
-          q: 'Is Hindi supported?',
-          a: 'Yes. Supply Marg supports both English and हिन्दी across plans, onboarding and daily screens.',
-        },
-        {
-          q: 'How do I delete my account?',
-          a: 'You can request account deletion directly in the app settings, or through the public Account deletion link in the footer below.',
-        },
+        { id: 'buy-cancel', plan: true, question: 'How do I cancel a paid plan?', answer: 'A paid plan runs until its end date, with no refund for unused days. A plan that has not started can be cancelled for a full refund. See the Refund & Cancellation Policy.' },
       ],
     },
     contact: {
@@ -635,54 +598,18 @@ export const LANDING_COPY = {
     faq: {
       helpTitle: 'और मदद चाहिए?',
       helpBody: 'सहायता पेज खोलें',
-      retry: 'फिर से कोशिश करें',
       supplierTab: 'सप्लायर के लिए',
       customerTab: 'ग्राहकों के लिए',
-      loading: 'प्रश्न लोड हो रहे हैं…',
-      loadError: 'अभी प्रश्न लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
-      empty: 'अभी कोई प्रश्न प्रकाशित नहीं है।',
       heading: 'अक्सर पूछे जाने वाले सवाल',
       subtitle: 'सप्लायर्स, ग्राहकों और डिलीवरी स्टाफ के लिए त्वरित उत्तर।',
-      buying: [
+      questions: [
         { id: 'buy-free', question: 'क्या सप्लाई मार्ग ग्राहकों के लिए मुफ़्त है?', answer: 'हाँ। ग्राहक सप्लाई मार्ग को कभी भुगतान नहीं करते। वे केवल अपने सप्लायर को मिले सामान का पैसा देते हैं।' },
+        { id: 'buy-free-plan', plan: true, question: 'मुफ़्त प्लान में क्या मिलता है, और अपग्रेड कब करें?', answer: 'मुफ़्त प्लान के लिए कोई भुगतान नहीं है और इसकी कोई अंतिम तारीख नहीं है। इसकी सीमाएँ ऐप में दिखती हैं। उससे ज़्यादा की ज़रूरत हो तो अपग्रेड करें।' },
+        { id: 'buy-change', plan: true, question: 'क्या मैं प्लान बदल सकता हूँ?', answer: 'हाँ। आप प्लान ऊपर या नीचे कर सकते हैं। नीचे करने पर मौजूदा प्लान पहले अपनी अंतिम तारीख तक चलता है।' },
         { id: 'buy-money', question: 'क्या आप मेरा पैसा अपने पास रखते हैं?', answer: 'नहीं। ग्राहक सीधे सप्लायर को भुगतान करते हैं, जैसे UPI से। सप्लाई मार्ग केवल भुगतान का रिकॉर्ड रखता है।' },
         { id: 'buy-data', question: 'क्या मेरा डेटा सुरक्षित है?', answer: 'हम व्यक्तिगत डेटा नहीं बेचते। साइन-इन वन-टाइम पासवर्ड से होता है और आप कभी भी अपना खाता हटा सकते हैं। पूरी जानकारी गोपनीयता नीति में है।' },
         { id: 'buy-language', question: 'कौन सी भाषाएँ उपलब्ध हैं?', answer: 'अंग्रेज़ी और हिन्दी।' },
-        { id: 'buy-cancel', question: 'पेड प्लान कैसे रद्द करें?', answer: 'पेड प्लान अपनी अंतिम तारीख तक चलता है और बचे दिनों का रिफ़ंड नहीं मिलता। जो प्लान शुरू नहीं हुआ, उसे रद्द करने पर पूरा रिफ़ंड मिलता है। रिफ़ंड और रद्दीकरण नीति देखें।' },
-      ],
-      items: [
-        {
-          q: 'सप्लाई मार्ग का उपयोग कौन कर सकता है?',
-          a: 'दैनिक डिलीवरी सप्लायर (दूध, डेयरी, बेकरी, फल, फूल आदि), उनका डिलीवरी स्टाफ और नियमित ग्राहक।',
-        },
-        {
-          q: 'क्या ग्राहकों को ऐप का पैसा देना होता है?',
-          a: 'नहीं। ग्राहकों के लिए सप्लाई मार्ग पूरी तरह मुफ़्त है। केवल सप्लायर्स ही प्लान लेते हैं।',
-        },
-        {
-          q: 'सप्लायर नया ग्राहक कैसे जोड़ें?',
-          a: 'डैशबोर्ड से पता, फोन, रूट और मात्रा भरकर ग्राहक जोड़ें, या ग्राहक की रिक्वेस्ट स्वीकार करें।',
-        },
-        {
-          q: 'क्या मेरा डिलीवरी स्टाफ ऐप चला सकता है?',
-          a: 'हाँ। अपने स्टाफ को जोड़ें, रूट व शिफ्ट सौंपें और वे फोन से ही डिलीवरी मार्क कर सकेंगे।',
-        },
-        {
-          q: 'बिल की गणना कैसे होती है?',
-          a: 'हर दिन डिलीवर की गई मात्रा और आइटम कीमत से मासिक बिल अपने आप तैयार होता है।',
-        },
-        {
-          q: 'गलत एंट्री या पेमेंट कैसे सुधारें?',
-          a: 'सप्लायर डिलीवरी एंट्री सुधार सकते हैं। पेमेंट के लिए सुधार अनुरोध भेजकर उसकी स्थिति देख सकते हैं।',
-        },
-        {
-          q: 'क्या हिन्दी भाषा उपलब्ध है?',
-          a: 'हाँ। प्लान, ऑनबोर्डिंग और दैनिक स्क्रीन अंग्रेज़ी व हिन्दी दोनों में उपलब्ध हैं।',
-        },
-        {
-          q: 'मैं अपना अकाउंट कैसे डिलीट करूँ?',
-          a: 'सीधे ऐप सेटिंग्स से या नीचे फुटर में दिए "अकाउंट डिलीट करें" लिंक से अनुरोध कर सकते हैं।',
-        },
+        { id: 'buy-cancel', plan: true, question: 'पेड प्लान कैसे रद्द करें?', answer: 'पेड प्लान अपनी अंतिम तारीख तक चलता है और बचे दिनों का रिफ़ंड नहीं मिलता। जो प्लान शुरू नहीं हुआ, उसे रद्द करने पर पूरा रिफ़ंड मिलता है। रिफ़ंड और रद्दीकरण नीति देखें।' },
       ],
     },
     contact: {

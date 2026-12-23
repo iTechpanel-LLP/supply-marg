@@ -24,7 +24,7 @@ export function CategoriesSection({ copy, language }) {
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="scroll-mt-20 py-14 sm:py-20"
+      className="scroll-mt-20 py-10 sm:py-14"
     >
       <div className="page-container space-y-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">

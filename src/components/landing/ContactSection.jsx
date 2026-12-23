@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, Mail, MapPin } from 'lucide-react'
+import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { BUSINESS, telHref } from '@/lib/business'
 import { buildFallbackMailto, LeadsNotConfiguredError, submitLead } from '@/lib/leads'
 
 export function ContactSection({ copy }) {
@@ -101,7 +102,7 @@ export function ContactSection({ copy }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 py-14 sm:py-20"
+      className="scroll-mt-20 py-10 sm:py-14"
     >
       <div className="page-container">
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
@@ -129,8 +130,18 @@ export function ContactSection({ copy }) {
                 <span className="inline-flex size-10 shrink-0 items-center justify-center">
                   <MapPin className="size-5" aria-hidden="true" />
                 </span>
-                India
+                {BUSINESS.address || 'India'}
               </li>
+              {BUSINESS.phone && (
+                <li>
+                  <a href={telHref(BUSINESS.phone)} className="flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm text-white/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:text-base">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center">
+                      <Phone className="size-5" aria-hidden="true" />
+                    </span>
+                    {BUSINESS.phone}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

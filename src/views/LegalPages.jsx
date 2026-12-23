@@ -12,10 +12,13 @@ import {
   Trash2,
   UserCheck,
 } from 'lucide-react'
+import { BUSINESS } from '@/lib/business'
 import { LegalPageLayout } from '@/views/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
+const PHONE_EN = BUSINESS.phone ? ` or call ${BUSINESS.phone}` : ''
+const PHONE_HI = BUSINESS.phone ? ` या ${BUSINESS.phone} पर कॉल करें` : ''
 
 const PAGES = {
   '/privacy': {
@@ -437,7 +440,7 @@ const PAGES = {
           num: '05',
           heading: 'Request a refund',
           items: [
-            `Email ${CONTACT_EMAIL} with your registered mobile number.`,
+            `Email ${CONTACT_EMAIL} with your registered mobile number${PHONE_EN}.`,
           ],
         },
         {
@@ -504,7 +507,7 @@ const PAGES = {
           num: '05',
           heading: 'रिफ़ंड के लिए अनुरोध',
           items: [
-            `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें।`,
+            `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें${PHONE_HI}।`,
           ],
         },
         {
@@ -746,6 +749,15 @@ const PAGES = {
       ],
     },
   },
+}
+
+// Grievance officer section, shown once a name and email are filled in.
+if (BUSINESS.grievanceName && BUSINESS.grievanceEmail) {
+  const who = `${BUSINESS.grievanceName}, ${OPERATOR}: ${BUSINESS.grievanceEmail}`
+  const time = BUSINESS.grievanceResponseTime
+  const section = (heading, lead) => ({ id: 'grievance', num: '09', heading, body: [who, lead].filter(Boolean) })
+  PAGES['/privacy'].en.sections.push(section('Grievance officer', time.en && `We respond to complaints ${time.en}.`))
+  PAGES['/privacy'].hi.sections.push(section('शिकायत अधिकारी', time.hi && `हम शिकायतों का जवाब ${time.hi} देते हैं।`))
 }
 
 const LANG_STORAGE_KEY = 'sm-lang'

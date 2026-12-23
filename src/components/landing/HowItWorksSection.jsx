@@ -60,7 +60,7 @@ export function HowItWorksSection({ copy }) {
   const { howItWorks } = copy
 
   return (
-    <section id="how" aria-labelledby="how-it-works-heading" className="scroll-mt-20 py-14 sm:py-20">
+    <section id="how" aria-labelledby="how-it-works-heading" className="scroll-mt-20 py-10 sm:py-14">
       <div className="page-container space-y-10">
         <div className="max-w-2xl space-y-3">
           <h2 id="how-it-works-heading" className="headline-lg font-display text-foreground">{howItWorks.heading}</h2>
