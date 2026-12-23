@@ -95,6 +95,7 @@ export default function AppShowcase() {
     <div id="top" className="min-h-dvh overflow-x-clip text-foreground">
       <Header
         homeHref={homeHref}
+        activeSection="app"
         language={language}
         onLanguageChange={setLanguage}
         dark={dark}

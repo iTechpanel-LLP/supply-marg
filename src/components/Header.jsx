@@ -23,6 +23,7 @@ const NAV_COPY = {
     links: [
       { id: 'how', href: '#how', label: 'How it works' },
       { id: 'features', href: '#features', label: 'Features' },
+      { id: 'app', page: '/app', label: 'App tour' },
       { id: 'faq', href: '#faq', label: 'FAQ' },
       { id: 'contact', href: '#contact', label: 'Contact' },
     ],
@@ -41,6 +42,7 @@ const NAV_COPY = {
     links: [
       { id: 'how', href: '#how', label: 'कैसे काम करता है' },
       { id: 'features', href: '#features', label: 'विशेषताएँ' },
+      { id: 'app', page: '/app', label: 'ऐप टूर' },
       { id: 'faq', href: '#faq', label: 'सवाल-जवाब' },
       { id: 'contact', href: '#contact', label: 'संपर्क करें' },
     ],
@@ -61,7 +63,11 @@ export function Header({
   const menuToggleRef = useRef(null)
   const reduce = useReducedMotion()
   const copy = NAV_COPY[language] ?? NAV_COPY.en
-  const links = copy.links.map((link) => ({ ...link, href: `${homeHref}${link.href}` }))
+  // Sections live on the home page; `page` links are pages of their own.
+  const links = copy.links.map((link) => ({
+    ...link,
+    href: link.page ? `${link.page}${language === 'hi' ? '?lang=hi' : ''}` : `${homeHref}${link.href}`,
+  }))
 
   useEffect(() => {
     const onScroll = () => {
