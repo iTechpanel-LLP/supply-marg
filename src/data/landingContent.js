@@ -13,7 +13,7 @@ export const LANDING_COPY = {
         'Milk, newspaper, tiffin, water jar, bread, fruit and flower vendors can record every delivery, send monthly bills, and track payments without a notebook.',
       primaryCta: 'Get early access',
       secondaryCta: 'See how customers use it',
-      trustLine: 'Free forever for suppliers · Always free for customers',
+      trustLine: 'Always free for customers',
     },
     screens: {
       customer: {
@@ -277,12 +277,9 @@ export const LANDING_COPY = {
       subtitle: 'Quick answers for suppliers, households and delivery staff.',
       questions: [
         { id: 'buy-free', question: 'Is Supply Marg free for customers?', answer: 'Yes. Customers never pay Supply Marg. They pay only their supplier for what is delivered.' },
-        { id: 'buy-free-plan', plan: true, question: 'What does the free plan include, and when do I upgrade?', answer: 'The free plan needs no payment and has no end date. Its limits are shown in the app. Upgrade when you need more than they allow.' },
-        { id: 'buy-change', plan: true, question: 'Can I change plans?', answer: 'Yes. You can move up or down. When you move down, your current plan runs until its end date first.' },
         { id: 'buy-money', question: 'Do you hold my money?', answer: 'No. Customers pay suppliers directly, for example by UPI. Supply Marg only records the payment.' },
         { id: 'buy-data', question: 'Is my data safe?', answer: 'We do not sell personal data. Sign-in uses a one-time password, and you can delete your account at any time. The Privacy Policy has the details.' },
         { id: 'buy-language', question: 'Which languages can I use?', answer: 'English and Hindi.' },
-        { id: 'buy-cancel', plan: true, question: 'How do I cancel a paid plan?', answer: 'A paid plan runs until its end date, with no refund for unused days. A plan that has not started can be cancelled for a full refund. See the Refund & Cancellation Policy.' },
       ],
     },
     contact: {
@@ -324,7 +321,6 @@ export const LANDING_COPY = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       accountDeletion: 'Account deletion',
-      refund: 'Refund & Cancellation',
       support: 'Support',
       copyright: '© 2026 iTechpanel LLP · Made in India',
     },
@@ -340,7 +336,7 @@ export const LANDING_COPY = {
         'दूध, अख़बार, टिफ़िन, पानी जार, ब्रेड, फल और फूल के विक्रेता बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
       primaryCta: 'पहले एक्सेस पाएँ',
       secondaryCta: 'ग्राहक कैसे इस्तेमाल करते हैं',
-      trustLine: 'सप्लायर के लिए हमेशा मुफ़्त · ग्राहकों के लिए भी मुफ़्त',
+      trustLine: 'ग्राहकों के लिए हमेशा मुफ़्त',
     },
     screens: {
       customer: {
@@ -604,12 +600,9 @@ export const LANDING_COPY = {
       subtitle: 'सप्लायर्स, ग्राहकों और डिलीवरी स्टाफ के लिए त्वरित उत्तर।',
       questions: [
         { id: 'buy-free', question: 'क्या सप्लाई मार्ग ग्राहकों के लिए मुफ़्त है?', answer: 'हाँ। ग्राहक सप्लाई मार्ग को कभी भुगतान नहीं करते। वे केवल अपने सप्लायर को मिले सामान का पैसा देते हैं।' },
-        { id: 'buy-free-plan', plan: true, question: 'मुफ़्त प्लान में क्या मिलता है, और अपग्रेड कब करें?', answer: 'मुफ़्त प्लान के लिए कोई भुगतान नहीं है और इसकी कोई अंतिम तारीख नहीं है। इसकी सीमाएँ ऐप में दिखती हैं। उससे ज़्यादा की ज़रूरत हो तो अपग्रेड करें।' },
-        { id: 'buy-change', plan: true, question: 'क्या मैं प्लान बदल सकता हूँ?', answer: 'हाँ। आप प्लान ऊपर या नीचे कर सकते हैं। नीचे करने पर मौजूदा प्लान पहले अपनी अंतिम तारीख तक चलता है।' },
         { id: 'buy-money', question: 'क्या आप मेरा पैसा अपने पास रखते हैं?', answer: 'नहीं। ग्राहक सीधे सप्लायर को भुगतान करते हैं, जैसे UPI से। सप्लाई मार्ग केवल भुगतान का रिकॉर्ड रखता है।' },
         { id: 'buy-data', question: 'क्या मेरा डेटा सुरक्षित है?', answer: 'हम व्यक्तिगत डेटा नहीं बेचते। साइन-इन वन-टाइम पासवर्ड से होता है और आप कभी भी अपना खाता हटा सकते हैं। पूरी जानकारी गोपनीयता नीति में है।' },
         { id: 'buy-language', question: 'कौन सी भाषाएँ उपलब्ध हैं?', answer: 'अंग्रेज़ी और हिन्दी।' },
-        { id: 'buy-cancel', plan: true, question: 'पेड प्लान कैसे रद्द करें?', answer: 'पेड प्लान अपनी अंतिम तारीख तक चलता है और बचे दिनों का रिफ़ंड नहीं मिलता। जो प्लान शुरू नहीं हुआ, उसे रद्द करने पर पूरा रिफ़ंड मिलता है। रिफ़ंड और रद्दीकरण नीति देखें।' },
       ],
     },
     contact: {
@@ -651,7 +644,6 @@ export const LANDING_COPY = {
       privacy: 'गोपनीयता नीति',
       terms: 'सेवा की शर्तें',
       accountDeletion: 'अकाउंट डिलीट करें',
-      refund: 'रिफ़ंड और रद्दीकरण',
       support: 'सहायता',
       copyright: '© 2026 iTechpanel LLP · भारत में निर्मित',
     },

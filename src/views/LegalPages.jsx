@@ -17,8 +17,6 @@ import { LegalPageLayout } from '@/views/LegalPageLayout'
 
 const CONTACT_EMAIL = 'support@supplymarg.com'
 const OPERATOR = 'iTechpanel LLP'
-const PHONE_EN = BUSINESS.phone ? ` or call ${BUSINESS.phone}` : ''
-const PHONE_HI = BUSINESS.phone ? ` या ${BUSINESS.phone} पर कॉल करें` : ''
 
 const PAGES = {
   '/privacy': {
@@ -78,7 +76,7 @@ const PAGES = {
           items: [
             'Connected suppliers see the details needed to deliver and bill you: your name, phone number, address, delivery records, and payments.',
             'Supply Marg staff access account data only to provide support and maintain service quality.',
-            'Service providers process data for us: WhatsApp (Meta) sends sign-in OTPs and alerts, Razorpay processes payments, Firebase sends push notifications, Google Maps handles locations, and cloud providers host the service.',
+            'Service providers process data for us: WhatsApp (Meta) sends sign-in OTPs and alerts, Firebase sends push notifications, Google Maps handles locations, and cloud providers host the service.',
           ],
         },
         {
@@ -177,7 +175,7 @@ const PAGES = {
           items: [
             'आपसे जुड़े सप्लायर डिलीवरी और बिलिंग के लिए ज़रूरी विवरण देखते हैं: नाम, फ़ोन नंबर, पता, डिलीवरी रिकॉर्ड और भुगतान।',
             'सप्लाई मार्ग के कर्मचारी केवल सहायता और सेवा गुणवत्ता के लिए खाता डेटा देखते हैं।',
-            'सेवा प्रदाता हमारे लिए डेटा प्रोसेस करते हैं: WhatsApp (Meta) साइन-इन OTP और सूचनाएँ भेजता है, Razorpay भुगतान संभालता है, Firebase पुश नोटिफ़िकेशन भेजता है, Google Maps लोकेशन के लिए है और क्लाउड प्रदाता सेवा होस्ट करते हैं।',
+            'सेवा प्रदाता हमारे लिए डेटा प्रोसेस करते हैं: WhatsApp (Meta) साइन-इन OTP और सूचनाएँ भेजता है, Firebase पुश नोटिफ़िकेशन भेजता है, Google Maps लोकेशन के लिए है और क्लाउड प्रदाता सेवा होस्ट करते हैं।',
           ],
         },
         {
@@ -267,18 +265,8 @@ const PAGES = {
             'Customers pay suppliers directly (for example by UPI). Supply Marg records payments and does not hold the money.',
         },
         {
-          id: 'plans-and-free-use',
-          num: '04',
-          heading: 'Plans and free use',
-          items: [
-            'Customers use Supply Marg free of charge.',
-            'Suppliers use the free plan or a paid monthly or yearly plan. Plan limits and features are shown inside the app. Cancellation and refunds follow our Refund & Cancellation Policy.',
-            'Subscriptions are billed through Razorpay with invoices available in the app.',
-          ],
-        },
-        {
           id: 'availability',
-          num: '05',
+          num: '04',
           heading: 'Availability',
           body: [
             'We work to keep Supply Marg reliable and available, though uninterrupted service cannot be guaranteed.',
@@ -287,7 +275,7 @@ const PAGES = {
         },
         {
           id: 'ending-use',
-          num: '06',
+          num: '05',
           heading: 'Ending use',
           body: [
             'You may stop using Supply Marg and delete your account at any time. We may suspend or close accounts that breach these terms.',
@@ -295,7 +283,7 @@ const PAGES = {
         },
         {
           id: 'governing-law',
-          num: '07',
+          num: '06',
           heading: 'Governing law',
           body: [
             `These terms are governed by the laws of India. Questions may be directed to ${CONTACT_EMAIL}.`,
@@ -348,18 +336,8 @@ const PAGES = {
             'ग्राहक सप्लायर को सीधे भुगतान करते हैं (जैसे UPI से)। सप्लाई मार्ग भुगतान दर्ज करता है, पैसा अपने पास नहीं रखता।',
         },
         {
-          id: 'plans-and-free-use',
-          num: '04',
-          heading: 'प्लान और निःशुल्क उपयोग',
-          items: [
-            'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं।',
-            'सप्लायर ट्रायल, मासिक या वार्षिक प्लान चुनते हैं। सीमाएँ और सुविधाएँ ऐप और कीमत वाले भाग में दिखाई जाती हैं।',
-            'सब्सक्रिप्शन का बिल Razorpay से बनता है और इनवॉइस ऐप में उपलब्ध हैं।',
-          ],
-        },
-        {
           id: 'availability',
-          num: '05',
+          num: '04',
           heading: 'उपलब्धता',
           body: [
             'हम सप्लाई मार्ग को उपलब्ध और भरोसेमंद रखने का प्रयास करते हैं, पर निरंतर सेवा की गारंटी नहीं देते।',
@@ -368,7 +346,7 @@ const PAGES = {
         },
         {
           id: 'ending-use',
-          num: '06',
+          num: '05',
           heading: 'उपयोग बंद करना',
           body: [
             'आप कभी भी सप्लाई मार्ग का उपयोग बंद कर सकते हैं और अपना खाता हटा सकते हैं। इन शर्तों के उल्लंघन पर खाते बंद किए जा सकते हैं।',
@@ -376,146 +354,10 @@ const PAGES = {
         },
         {
           id: 'governing-law',
-          num: '07',
+          num: '06',
           heading: 'लागू कानून',
           body: [
             `ये शर्तें भारत के कानूनों से शासित हैं। किसी भी प्रश्न के लिए ${CONTACT_EMAIL} पर संपर्क करें।`,
-          ],
-        },
-      ],
-    },
-  },
-  '/refund': {
-    en: {
-      eyebrow: 'Legal · Subscriptions',
-      title: 'Refund & Cancellation Policy',
-      subtitle: 'How cancellation and refunds work for paid Supply Marg supplier subscriptions.',
-      trustPills: [
-        { Icon: ShieldCheck, label: 'Free plan needs no payment' },
-        { Icon: CreditCard, label: 'Refunds through Razorpay' },
-        { Icon: UserCheck, label: 'Free for customers' },
-      ],
-      cta: {
-        heading: 'Questions about a refund?',
-        body: `Email ${CONTACT_EMAIL} with your registered mobile number.`,
-        secondary: { path: '/terms', label: 'Terms of Use', Icon: Scale },
-      },
-      sections: [
-        {
-          id: 'free-plan',
-          num: '01',
-          heading: 'Free plan',
-          items: [
-            'The free plan needs no payment and has no end date. Refunds apply only to paid plans.',
-          ],
-        },
-        {
-          id: 'cancellation',
-          num: '02',
-          heading: 'Cancellation and downgrade',
-          items: [
-            'Paid subscriptions are prepaid for the period shown.',
-            'If you cancel or downgrade, the current plan runs until its end date. There is no refund for the remaining days.',
-            'No refund is given once a plan has started.',
-          ],
-        },
-        {
-          id: 'scheduled',
-          num: '03',
-          heading: 'Plans that have not started',
-          items: [
-            'A scheduled plan can be cancelled before its start date for a full refund.',
-          ],
-        },
-        {
-          id: 'how',
-          num: '04',
-          heading: 'How refunds are paid',
-          items: [
-            'Refunds go back to the original payment method through Razorpay within 5–7 working days.',
-          ],
-        },
-        {
-          id: 'contact',
-          num: '05',
-          heading: 'Request a refund',
-          items: [
-            `Email ${CONTACT_EMAIL} with your registered mobile number${PHONE_EN}.`,
-          ],
-        },
-        {
-          id: 'customers',
-          num: '06',
-          heading: 'Payments to suppliers',
-          items: [
-            'Customers pay their supplier directly. For refunds of those payments, contact your supplier.',
-          ],
-        },
-      ],
-    },
-    hi: {
-      eyebrow: 'कानूनी · सब्सक्रिप्शन',
-      title: 'रिफ़ंड और रद्दीकरण नीति',
-      subtitle: 'सप्लाई मार्ग के पेड सप्लायर प्लान को रद्द करने और रिफ़ंड के नियम।',
-      trustPills: [
-        { Icon: ShieldCheck, label: 'मुफ़्त प्लान में भुगतान नहीं' },
-        { Icon: CreditCard, label: 'Razorpay से रिफ़ंड' },
-        { Icon: UserCheck, label: 'ग्राहकों के लिए मुफ़्त' },
-      ],
-      cta: {
-        heading: 'रिफ़ंड से जुड़ा सवाल?',
-        body: `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें।`,
-        secondary: { path: '/terms', label: 'उपयोग की शर्तें', Icon: Scale },
-      },
-      sections: [
-        {
-          id: 'free-plan',
-          num: '01',
-          heading: 'मुफ़्त प्लान',
-          items: [
-            'मुफ़्त प्लान के लिए कोई भुगतान नहीं है और इसकी कोई अंतिम तारीख नहीं है। रिफ़ंड केवल पेड प्लान पर लागू होता है।',
-          ],
-        },
-        {
-          id: 'cancellation',
-          num: '02',
-          heading: 'रद्दीकरण और डाउनग्रेड',
-          items: [
-            'पेड सब्सक्रिप्शन दिखाई गई अवधि के लिए पहले से भुगतान किया जाता है।',
-            'रद्द या डाउनग्रेड करने पर मौजूदा प्लान अपनी अंतिम तारीख तक चलता है। बचे हुए दिनों का रिफ़ंड नहीं मिलता।',
-            'प्लान शुरू होने के बाद कोई रिफ़ंड नहीं मिलता।',
-          ],
-        },
-        {
-          id: 'scheduled',
-          num: '03',
-          heading: 'जो प्लान शुरू नहीं हुए',
-          items: [
-            'आगे की तारीख वाले प्लान को शुरू होने से पहले रद्द करने पर पूरा रिफ़ंड मिलता है।',
-          ],
-        },
-        {
-          id: 'how',
-          num: '04',
-          heading: 'रिफ़ंड कैसे मिलता है',
-          items: [
-            'रिफ़ंड Razorpay से उसी भुगतान माध्यम में 5–7 कार्य दिवसों में लौटता है।',
-          ],
-        },
-        {
-          id: 'contact',
-          num: '05',
-          heading: 'रिफ़ंड के लिए अनुरोध',
-          items: [
-            `अपने पंजीकृत मोबाइल नंबर के साथ ${CONTACT_EMAIL} पर ईमेल करें${PHONE_HI}।`,
-          ],
-        },
-        {
-          id: 'customers',
-          num: '06',
-          heading: 'सप्लायर को किए गए भुगतान',
-          items: [
-            'ग्राहक सीधे सप्लायर को भुगतान करते हैं। उस भुगतान के रिफ़ंड के लिए अपने सप्लायर से संपर्क करें।',
           ],
         },
       ],
@@ -561,7 +403,7 @@ const PAGES = {
           items: [
             'Removed: profile details, devices, push tokens, sign-in sessions, notifications, connection requests, reviews, and support tickets for that role.',
             'Released: your mobile number is detached so it can be used again later.',
-            'Retained: payment, invoice, subscription, and delivery history required for accounting and settling records.',
+            'Retained: payment, invoice, and delivery history required for accounting and settling records.',
           ],
         },
         {
@@ -614,7 +456,7 @@ const PAGES = {
           items: [
             'हटाया जाएगा: प्रोफ़ाइल विवरण, डिवाइस, पुश टोकन, साइन-इन सेशन, नोटिफ़िकेशन, कनेक्शन अनुरोध, समीक्षाएँ और सहायता टिकट।',
             'मुक्त किया जाएगा: आपका मोबाइल नंबर खाते से अलग कर दिया जाएगा ताकि भविष्य में फिर उपयोग हो सके।',
-            'सुरक्षित रखा जाएगा: लेखा और बिल रिकॉर्ड के लिए आवश्यक भुगतान, इनवॉइस, सब्सक्रिप्शन और डिलीवरी इतिहास।',
+            'सुरक्षित रखा जाएगा: लेखा और बिल रिकॉर्ड के लिए आवश्यक भुगतान, इनवॉइस और डिलीवरी इतिहास।',
           ],
         },
         {
@@ -634,7 +476,7 @@ const PAGES = {
       eyebrow: 'Help & Support',
       title: 'Support',
       subtitle:
-        'Get help with sign-in, daily deliveries, monthly bills, UPI payments, supplier plans, or your account.',
+        'Get help with sign-in, daily deliveries, monthly bills, UPI payments, or your account.',
       trustPills: [
         { Icon: ShieldCheck, label: 'In-app support tickets' },
         { Icon: Smartphone, label: 'English & Hindi help' },
@@ -675,15 +517,13 @@ const PAGES = {
             'For wrong entries, submit a payment correction request directly in the app.',
           ],
           callout:
-            'For refunds, pricing, or delivery disputes, please contact your supplier directly.',
+            'For pricing or delivery disputes, please contact your supplier directly.',
         },
         {
-          id: 'plans-deletion',
+          id: 'deletion',
           num: '04',
-          heading: 'Plans & account deletion',
+          heading: 'Account deletion',
           items: [
-            'Customers use Supply Marg free of charge. Only suppliers subscribe to monthly or yearly plans.',
-            'Supplier plan payments are billed via Razorpay with invoices available in the app.',
             'To delete your account, open your profile in the app and choose Delete account (confirmed via OTP).',
           ],
         },
@@ -693,7 +533,7 @@ const PAGES = {
       eyebrow: 'मदद और सहायता',
       title: 'सहायता',
       subtitle:
-        'साइन-इन, दैनिक डिलीवरी, मासिक बिल, UPI भुगतान, सप्लायर प्लान या अपने खाते से जुड़ी मदद के लिए।',
+        'साइन-इन, दैनिक डिलीवरी, मासिक बिल, UPI भुगतान या अपने खाते से जुड़ी मदद के लिए।',
       trustPills: [
         { Icon: ShieldCheck, label: 'ऐप में सपोर्ट टिकट' },
         { Icon: Smartphone, label: 'अंग्रेज़ी और हिन्दी सहायता' },
@@ -734,15 +574,13 @@ const PAGES = {
             'गलत एंट्री के लिए सीधे ऐप में सुधार अनुरोध भेजें।',
           ],
           callout:
-            'रिफ़ंड, कीमत या डिलीवरी से जुड़े सवालों के लिए कृपया सीधे अपने सप्लायर से संपर्क करें।',
+            'कीमत या डिलीवरी से जुड़े सवालों के लिए कृपया सीधे अपने सप्लायर से संपर्क करें।',
         },
         {
-          id: 'plans-deletion',
+          id: 'deletion',
           num: '04',
-          heading: 'प्लान और खाता हटाना',
+          heading: 'खाता हटाना',
           items: [
-            'ग्राहक सप्लाई मार्ग का उपयोग निःशुल्क करते हैं। केवल सप्लायर मासिक या वार्षिक प्लान लेते हैं।',
-            'सप्लायर प्लान का भुगतान Razorpay से होता है और इनवॉइस ऐप में उपलब्ध हैं।',
             'खाता हटाने के लिए ऐप में प्रोफ़ाइल खोलें और "खाता हटाएं" चुनें (OTP द्वारा पुष्टि)।',
           ],
         },

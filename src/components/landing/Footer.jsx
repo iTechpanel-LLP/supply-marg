@@ -74,7 +74,6 @@ export function Footer({ copy, language, isSubpage = false }) {
   const supportLinks = [
     { href: withLang('/privacy'), label: footer.privacy },
     { href: withLang('/terms'), label: footer.terms },
-    { href: withLang('/refund'), label: footer.refund },
     { href: withLang('/account-deletion'), label: footer.accountDeletion },
     { href: withLang('/support'), label: footer.support },
   ]

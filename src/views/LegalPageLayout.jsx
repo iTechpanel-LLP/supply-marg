@@ -48,7 +48,6 @@ const SHARED_UI = {
 const LEGAL_NAV_LABELS = {
   '/privacy': { en: 'Privacy Policy', hi: 'गोपनीयता नीति' },
   '/terms': { en: 'Terms of Use', hi: 'उपयोग की शर्तें' },
-  '/refund': { en: 'Refund & Cancellation', hi: 'रिफ़ंड और रद्दीकरण' },
   '/account-deletion': { en: 'Account deletion', hi: 'खाता हटाएँ' },
   '/support': { en: 'Support', hi: 'सहायता' },
 }

@@ -79,7 +79,6 @@ const STRUCTURED_DATA = {
       description: HOME_DESCRIPTION,
       inLanguage: ['en', 'hi'],
       publisher: { '@type': 'Organization', name: 'iTechpanel LLP' },
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
       screenshot: SCREENSHOTS.map((file) => `${SITE_URL}${file}`),
     },
   ],

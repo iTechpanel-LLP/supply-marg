@@ -59,8 +59,7 @@ export function FaqSection({ copy, language }) {
   const { faq } = copy
   const [role, setRole] = useState('supplier')
   const [openIndex, setOpenIndex] = useState(0)
-  // Customers do not subscribe, so plan questions are for suppliers only.
-  const questions = faq.questions.filter((item) => role === 'supplier' || !item.plan)
+  const { questions } = faq
   const tabLabel = { supplier: faq.supplierTab, customer: faq.customerTab }
 
   return (
