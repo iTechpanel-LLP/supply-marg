@@ -26,8 +26,6 @@
     isolation: isolate;
     background: linear-gradient(135deg, var(--glass-hi), var(--glass-lo));
     border: 1px solid var(--glass-edge);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    backdrop-filter: blur(22px) saturate(180%);
     box-shadow:
       inset 0 1px 0 var(--glass-shine),
       inset 0 -1px 0 rgb(255 255 255 / 0.12),
@@ -66,6 +64,11 @@
     --glass-hi: rgb(255 255 255 / 0.88);
     --glass-lo: rgb(255 255 255 / 0.76);
   }
+  /* Blur is costly to draw, so only the bars that content scrolls under get it. */
+  .glass-bar {
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
   .dark .glass-bar {
     --glass-hi: rgb(30 32 40 / 0.88);
     --glass-lo: rgb(20 22 28 / 0.78);
@@ -92,13 +95,6 @@
       radial-gradient(40vmax 34vmax at 82% 34%, rgb(27 83 150 / 0.2), transparent 70%),
       radial-gradient(38vmax 32vmax at 30% 80%, rgb(27 83 150 / 0.16), transparent 70%),
       radial-gradient(30vmax 26vmax at 78% 78%, rgb(233 87 13 / 0.14), transparent 70%);
-    animation: ambient-drift 24s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes ambient-drift {
-  to {
-    transform: translate3d(4vmax, -3vmax, 0) scale(1.08);
   }
 }
 
@@ -111,14 +107,7 @@ body {
 .home-main section:not([data-own]) {
   background: transparent;
 }
-[data-motion='off'] .ambient {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ambient {
-    animation: none;
-  }
   .glass::before {
     transition: none;
   }
@@ -127,7 +116,8 @@ body {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass {
+  .glass,
+  .glass-bar {
     background: var(--card);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

@@ -34,6 +34,9 @@ export function HeroScene() {
     let disposed = false
     let cleanup = () => {}
 
+    // Phones and data saver keep the CSS gradient: the 3D engine is a large download and drains battery.
+    if (window.matchMedia('(max-width: 767px)').matches || navigator.connection?.saveData) return undefined
+
     import('three').then((THREE) => {
       const el = host.current
       if (disposed || !el) return
@@ -44,7 +47,7 @@ export function HeroScene() {
       } catch {
         return // no WebGL: the CSS gradient behind stays
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
       el.appendChild(renderer.domElement)
 
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches

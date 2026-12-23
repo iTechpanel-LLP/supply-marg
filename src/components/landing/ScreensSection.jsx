@@ -27,9 +27,9 @@ function Story({ group, tourLink }) {
   useMotionValueEvent(progress, 'change', (p) => setActive(Math.max(0, Math.min(count - 1, Math.floor(p * count)))))
 
   return (
-    <div ref={ref} id="screens" className="bg-night relative text-white" style={{ height: `${count * 70 + 100}svh` }}>
+    <div ref={ref} id="screens" className="bg-night relative text-white" style={{ height: `${count * 50 + 100}svh` }}>
       <div className="pin-screen">
-        <div className="page-container grid h-full grid-rows-[auto_1fr] items-center gap-4 py-5 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1 lg:gap-16">
+        <div className="page-container grid h-full grid-rows-[auto_1fr] items-center gap-4 py-5 landscape:grid-cols-[1.1fr_1fr] landscape:grid-rows-1 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1 lg:gap-16">
           <div>
             <h2 className="text-base font-semibold text-brand-orange-light sm:text-xl">{group.heading}</h2>
             <ol className="mt-3 max-w-xl lg:mt-5">
@@ -45,7 +45,7 @@ function Story({ group, tourLink }) {
                         current ? 'glass glass-night p-4 sm:p-6' : 'px-6 py-2 text-white/55 hover:text-white'
                       }`}
                     >
-                      <span className={`block font-display font-bold tracking-tight ${current ? 'text-2xl sm:text-4xl' : 'text-lg'}`}>{item.title}</span>
+                      <span className={`block font-display font-bold tracking-tight ${current ? 'text-2xl sm:text-4xl [@media(max-height:500px)]:text-xl' : 'text-lg'}`}>{item.title}</span>
                       {current && (
                         <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={ENTER} className="block">
                           <span className="mt-2 block text-base leading-relaxed text-white/75 sm:text-lg">{item.description}</span>
@@ -62,9 +62,9 @@ function Story({ group, tourLink }) {
             </a>
           </div>
 
-          <div className="relative flex h-full min-h-0 items-start justify-center lg:items-center">
+          <div className="relative flex h-full min-h-0 items-start justify-center landscape:items-center lg:items-center">
             <div className="absolute size-[min(34rem,90%)] rounded-full bg-brand-orange/25 blur-3xl" aria-hidden="true" />
-            <div className="relative w-[min(20rem,70vw,24dvh)] lg:w-[min(21rem,calc((100dvh-9rem)*0.47))]">
+            <div className="relative w-[min(20rem,70vw,24dvh)] landscape:w-[min(21rem,calc((100dvh-9rem)*0.47))] lg:w-[min(21rem,calc((100dvh-9rem)*0.47))]">
               <PhoneStack active={active} screens={items.map((item) => ({ src: src(item.id), alt: `${item.title}. ${item.description}` }))} />
             </div>
           </div>
