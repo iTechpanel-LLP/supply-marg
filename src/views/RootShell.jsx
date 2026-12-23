@@ -63,10 +63,10 @@ const STRUCTURED_DATA = {
       telephone: BUSINESS.phone,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'P-10, Vrindawan Vihar Vistar, Sikar Road, Harmada',
+        streetAddress: 'B-2, First Floor, Kharbas Complex, Sirsi Road, Panchyawala',
         addressLocality: 'Jaipur',
         addressRegion: 'Rajasthan',
-        postalCode: '302013',
+        postalCode: '302034',
         addressCountry: 'IN',
       },
     },

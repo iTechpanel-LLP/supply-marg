@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Header } from '@/components/Header'
+import { BUSINESS } from '@/lib/business'
 import { Footer } from '@/components/landing/Footer'
 import { LANDING_COPY } from '@/data/landingContent'
 import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
@@ -119,6 +120,10 @@ export function LegalPageLayout({
                 {CONTACT_EMAIL}
               </a>
             </div>
+
+            <address className="max-w-2xl text-sm leading-relaxed text-white/80 not-italic">
+              {lang === 'hi' ? 'पंजीकृत कार्यालय' : 'Registered office'}: {BUSINESS.registeredAddress}
+            </address>
 
             {trustPills.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1">

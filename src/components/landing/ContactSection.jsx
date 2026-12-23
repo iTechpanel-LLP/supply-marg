@@ -4,7 +4,7 @@ import { track } from '@vercel/analytics'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { ADDRESSES, BUSINESS, telHref } from '@/lib/business'
+import { BUSINESS, telHref } from '@/lib/business'
 import { buildFallbackMailto, LeadsNotConfiguredError, submitLead } from '@/lib/leads'
 
 export function ContactSection({ copy, language }) {
@@ -126,17 +126,15 @@ export function ContactSection({ copy, language }) {
                   support@supplymarg.com
                 </a>
               </li>
-              {ADDRESSES.map((place) => (
-                <li key={place.en} className="flex gap-3 px-3 text-sm text-white/75 sm:text-base">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center">
-                    <MapPin className="size-5" aria-hidden="true" />
-                  </span>
-                  <address className="not-italic">
-                    <span className="block font-semibold text-white">{place[language] ?? place.en}</span>
-                    {place.value}
-                  </address>
-                </li>
-              ))}
+              <li className="flex gap-3 px-3 text-sm text-white/75 sm:text-base">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center">
+                  <MapPin className="size-5" aria-hidden="true" />
+                </span>
+                <address className="not-italic">
+                  <span className="block font-semibold text-white">{language === 'hi' ? 'संचालन कार्यालय' : 'Operating office'}</span>
+                  {BUSINESS.operatingAddress}
+                </address>
+              </li>
               {BUSINESS.phone && (
                 <li>
                   <a href={telHref(BUSINESS.phone)} className="flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm text-white/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:text-base">
