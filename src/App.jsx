@@ -103,7 +103,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen overflow-x-hidden bg-background pb-20 text-foreground transition-colors md:pb-0"
+      className="min-h-screen overflow-x-clip bg-background pb-20 text-foreground transition-colors md:pb-0"
     >
       <Header
         language={language}
@@ -113,7 +113,7 @@ export default function App() {
         activeSection={activeSection}
       />
 
-      <main id="main-content" tabIndex={-1} className="outline-none">
+      <main id="main-content" tabIndex={-1} className="pt-16 outline-none sm:pt-[72px]">
         <HeroSection copy={copy} />
         <FeaturesSection copy={copy} />
         <HowItWorksSection copy={copy} />

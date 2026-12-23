@@ -40,7 +40,7 @@ export function HeroSection({ copy }) {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-brand-navy-dark py-10 text-white sm:py-12 lg:py-14"
+      className="relative isolate overflow-hidden border-b border-white/10 bg-brand-navy-dark py-12 text-white sm:py-14 lg:py-16"
     >
       <div
         aria-hidden="true"
@@ -62,8 +62,8 @@ export function HeroSection({ copy }) {
 
       <div className="page-container relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="space-y-5 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-sm">
-            <span className="size-2 rounded-full bg-brand-orange-light" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md">
+            <span className="size-2 rounded-full bg-brand-orange-light ring-2 ring-brand-orange-light/30" aria-hidden="true" />
             <span>{hero.badge}</span>
           </div>
 
@@ -82,7 +82,7 @@ export function HeroSection({ copy }) {
             <Button
               asChild
               size="lg"
-              className="min-h-11 w-full bg-brand-orange-dark px-6 text-white shadow-lg shadow-black/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-orange-dark/90 motion-reduce:transition-none sm:w-auto"
+              className="min-h-11 w-full bg-brand-orange-dark px-6 text-white shadow-lg shadow-black/20 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-orange-dark/90 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
             >
               <a href="#pricing">
                 <span>{hero.primaryCta}</span>

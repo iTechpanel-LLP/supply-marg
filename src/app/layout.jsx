@@ -19,6 +19,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('sm-theme');var dark=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark)d.classList.add('dark');var p=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('sm-lang');var l=(p==='en'||p==='hi')?p:(s==='en'||s==='hi')?s:((navigator.language||'en').toLowerCase().startsWith('hi')?'hi':'en');d.lang=l;}catch(e){}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

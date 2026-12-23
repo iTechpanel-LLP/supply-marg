@@ -628,7 +628,9 @@ export function LegalPage({ path, dark = false, onToggleDark }) {
   const [lang, setLang] = useState('en')
 
   useEffect(() => {
-    setLang(resolveLanguage())
+    const resolved = resolveLanguage()
+    setLang(resolved)
+    document.documentElement.lang = resolved
   }, [path])
 
   const pages = PAGES[path]

@@ -17,7 +17,6 @@ const NAV_COPY = {
     getApp: 'Get the app',
     links: [
       { id: 'features', href: '#features', label: 'Features' },
-      { id: 'suppliers', href: '#suppliers', label: 'For Suppliers' },
       { id: 'how', href: '#how', label: 'How it works' },
       { id: 'pricing', href: '#pricing', label: 'Pricing' },
       { id: 'faq', href: '#faq', label: 'FAQ' },
@@ -37,7 +36,6 @@ const NAV_COPY = {
     getApp: 'ऐप डाउनलोड करें',
     links: [
       { id: 'features', href: '#features', label: 'विशेषताएँ' },
-      { id: 'suppliers', href: '#suppliers', label: 'सप्लायर्स' },
       { id: 'how', href: '#how', label: 'कैसे काम करता है' },
       { id: 'pricing', href: '#pricing', label: 'प्लान व कीमत' },
       { id: 'faq', href: '#faq', label: 'सवाल-जवाब' },
@@ -97,8 +95,10 @@ export function Header({
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full border-t-2 border-t-brand-orange border-b bg-background/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
-        scrolled ? 'border-b-border shadow-brand' : 'border-b-border/60',
+        'fixed inset-x-0 top-0 z-40 w-full border-t-[3px] border-t-brand-orange border-b transition-[background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
+        scrolled
+          ? 'border-b-border bg-background/98 shadow-[0_8px_28px_-8px_rgba(4,41,90,0.2)] backdrop-blur-xl dark:bg-card/98 dark:shadow-[0_10px_30px_-8px_rgba(0,0,0,0.65)]'
+          : 'border-b-border/60 bg-background/92 backdrop-blur-md',
         className,
       )}
     >
