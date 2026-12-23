@@ -94,11 +94,10 @@ export function ContactSection({ copy }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 bg-background py-16 sm:py-20"
+      className="scroll-mt-20 py-14 sm:py-20"
     >
       <div className="page-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Info */}
           <div className="space-y-6 lg:col-span-5">
             <div className="space-y-2">
               <h2
@@ -130,9 +129,8 @@ export function ContactSection({ copy }) {
             </div>
           </div>
 
-          {/* Right: Lead Form */}
           <div className="lg:col-span-7">
-            <Card className="border-border bg-card p-6 shadow-brand sm:p-8">
+            <Card className="p-6 sm:p-8">
               {submitted ? (
                 <div role="status" className="space-y-4 py-6 text-center">
                   <div className="mx-auto inline-flex size-12 items-center justify-center rounded-full bg-brand-orange-soft text-brand-navy dark:bg-secondary dark:text-brand-orange-light">
@@ -160,6 +158,8 @@ export function ContactSection({ copy }) {
                       </label>
                       <Input
                         id="contact-name"
+                        name="name"
+                          autoComplete="name"
                         value={form.name}
                         onChange={handleChange('name')}
                         placeholder={contact.namePlaceholder}
@@ -184,6 +184,8 @@ export function ContactSection({ copy }) {
                         </span>
                         <Input
                           id="contact-phone"
+                          name="phone"
+                                autoComplete="tel-national"
                           type="tel"
                           inputMode="tel"
                           maxLength={10}
@@ -212,6 +214,7 @@ export function ContactSection({ copy }) {
                       </label>
                       <select
                         id="contact-business"
+                        name="businessType"
                         value={form.businessType}
                         onChange={handleChange('businessType')}
                         className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -231,6 +234,8 @@ export function ContactSection({ copy }) {
                       </label>
                       <Input
                         id="contact-city"
+                        name="city"
+                          autoComplete="address-level2"
                         value={form.city}
                         onChange={handleChange('city')}
                         placeholder={contact.cityPlaceholder}
@@ -254,6 +259,8 @@ export function ContactSection({ copy }) {
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
+                      autoComplete="off"
                       rows={4}
                       value={form.message}
                       onChange={handleChange('message')}

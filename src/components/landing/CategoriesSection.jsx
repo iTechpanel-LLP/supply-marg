@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'motion/react'
+import { ENTER, STAGGER } from '@/lib/motion'
 import { useState } from 'react'
 import { ChevronDown, ChevronUp, Package } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -10,6 +12,7 @@ import { fetchPublicItems } from '@/lib/publicApi'
 const INITIAL_VISIBLE_ITEMS = 8
 
 export function CategoriesSection({ copy, language }) {
+  const reduce = useReducedMotion()
   const { categories } = copy
   const { status, data, retry } = usePublicData(fetchPublicItems, language)
   const [showAll, setShowAll] = useState(false)
@@ -22,15 +25,14 @@ export function CategoriesSection({ copy, language }) {
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="scroll-mt-20 border-b border-border bg-muted/35 py-14 sm:py-16"
+      className="scroll-mt-20 py-14 sm:py-20"
     >
       <div className="page-container space-y-8">
-        {/* Section Heading */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2">
             <h2
               id="categories-heading"
-              className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+              className="headline-lg font-display text-foreground"
             >
               {categories.heading}
             </h2>
@@ -38,14 +40,9 @@ export function CategoriesSection({ copy, language }) {
               {categories.subtitle}
             </p>
           </div>
-          <div className="hidden items-center gap-1.5 md:flex" aria-hidden="true">
-            <span className="h-1 w-10 rounded-full bg-brand-navy dark:bg-foreground/60" />
-            <span className="h-1 w-4 rounded-full bg-brand-orange" />
-          </div>
         </div>
 
-        {/* Live Item Catalog */}
-        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-brand">
+        <div className="glass overflow-hidden rounded-3xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-5 py-3.5 sm:px-6">
             <div className="flex items-center gap-2.5">
               <h3
@@ -96,7 +93,7 @@ export function CategoriesSection({ copy, language }) {
             >
               <span className="sr-only">{categories.loading}</span>
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <div key={i} className="flex items-center gap-3.5 bg-card p-4">
+                <div key={i} className="flex items-center gap-3.5 bg-card/40 p-4">
                   <Skeleton className="size-12 shrink-0 rounded-lg" />
                   <div className="min-w-0 flex-1 space-y-2">
                     <Skeleton className="h-4 w-3/4" />
@@ -129,21 +126,27 @@ export function CategoriesSection({ copy, language }) {
             <ul
               id="catalogue-items-list"
               aria-labelledby="catalogue-heading"
-              className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4"
+              className="grid grid-cols-2 gap-3 p-3 sm:p-4 lg:grid-cols-4"
             >
-              {visibleItems.map((item) => {
+              {visibleItems.map((item, order) => {
                 const photo = item?.image || null
                 const showPhoto = Boolean(photo && !failedImages.has(photo))
                 return (
-                  <li
+                  <motion.li
                     key={item.id}
-                    className="group flex items-center gap-3.5 bg-card p-4 transition-colors duration-150 ease-out hover:bg-muted/35 motion-reduce:transition-none"
+                    className="group flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/60 p-4 text-center transition-[box-shadow,border-color,translate] hover:-translate-y-1 duration-500 ease-glass hover:border-brand-orange/50 hover:shadow-[0_18px_40px_-22px_rgb(4_41_90/0.5)]"
+                    initial={reduce ? false : { opacity: 0.35, scale: 0.9, y: 24 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ ...ENTER, delay: (order % 4) * STAGGER }}
                   >
-                    <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-muted/60 sm:size-14">
+                    <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-muted/60 sm:size-24">
                       {showPhoto ? (
                         <img
+                          width={96}
+                          height={96}
                           src={photo}
-                          alt=""
+                          alt={item.name}
                           loading="lazy"
                           onError={() =>
                             setFailedImages((prev) => {
@@ -153,7 +156,7 @@ export function CategoriesSection({ copy, language }) {
                               return next
                             })
                           }
-                          className="size-full object-cover transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                          className="size-full object-cover transition-transform duration-500 ease-glass group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transition-none"
                         />
                       ) : (
                         <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -161,24 +164,23 @@ export function CategoriesSection({ copy, language }) {
                         </div>
                       )}
                     </div>
-                    <div className="min-w-0 flex-1 space-y-1">
+                    <div className="min-w-0 space-y-1.5">
                       <p className="line-clamp-2 font-display text-sm font-bold leading-snug text-foreground">
                         {item.name}
                       </p>
                       {item.unit && (
-                        <span className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold text-secondary-foreground">
+                        <span className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
                           {item.unit}
                         </span>
                       )}
                     </div>
-                  </li>
+                  </motion.li>
                 )
               })}
             </ul>
           )}
         </div>
 
-        {/* Request Missing Item */}
         <ProductRequestForm copy={copy} />
       </div>
     </section>

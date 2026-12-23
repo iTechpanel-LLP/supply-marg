@@ -1,43 +1,4 @@
-// Bilingual landing page copy and sample catalogue/plan data derived from:
-// - docs/product/LANDING_PAGE_SPEC.md
-// - docs/design/DESIGN_SPEC.md
-//
-// NOTE: Pricing plans, supplier search results, and FAQ items are structured to
-// match the future API responses (GET /subscription-plans, FAQs, search-suppliers)
-// so they can be swapped to live fetch calls without changing the UI components.
-
-export const LAUNCH_CATEGORIES = [
-  {
-    id: 'dairy',
-    image: '/images/dairy.jpg',
-    en: { name: 'Dairy', items: 'Milk, paneer, butter, curd' },
-    hi: { name: 'डेयरी', items: 'दूध, पनीर, मक्खन, दही' },
-  },
-  {
-    id: 'bakery',
-    image: '/images/bakery.jpg',
-    en: { name: 'Bakery', items: 'Pav, multigrain & daily bread' },
-    hi: { name: 'बेकरी', items: 'पाव, मल्टीग्रेन व ताज़ी ब्रेड' },
-  },
-  {
-    id: 'fruits',
-    image: '/images/fruits.jpg',
-    en: { name: 'Fruits & vegetables', items: 'Bananas, tender coconut & more' },
-    hi: { name: 'फल और सब्ज़ियाँ', items: 'केले, नारियल पानी व अन्य' },
-  },
-  {
-    id: 'flowers',
-    image: '/images/flowers.jpg',
-    en: { name: 'Flowers & puja', items: 'Marigold, jasmine & puja packets' },
-    hi: { name: 'फूल और पूजा', items: 'गेंदा, चमेली व पूजा पैकेट' },
-  },
-  {
-    id: 'beverages',
-    image: '/images/beverages.jpg',
-    en: { name: 'Beverages', items: 'Sweet lassi & buttermilk / chaas' },
-    hi: { name: 'पेय पदार्थ', items: 'मीठी लस्सी व ताज़ा छाछ' },
-  },
-]
+// Landing page copy in English and Hindi.
 
 
 // Sample suppliers for public discovery preview (no phone numbers shown per spec §9.3)
@@ -88,16 +49,15 @@ export const SAMPLE_SUPPLIERS = [
   },
 ]
 
-// Sample subscription plans matching GET /subscription-plans shape (suppliers only).
-// Confirm actual launch pricing & trial terms before going live.
+// Sample plans, suppliers only. Confirm launch pricing before using them.
 export const SAMPLE_PLANS = [
   {
     id: 'trial',
     isTrial: true,
     isRecommended: false,
-    trialDays: 14,
-    maxCustomers: 30,
-    maxStaff: 1,
+    trialDays: 30,
+    maxCustomers: 10,
+    maxStaff: 5,
     monthlyPrice: 0,
     monthlySalePrice: null,
     yearlyPrice: 0,
@@ -106,8 +66,8 @@ export const SAMPLE_PLANS = [
       name: 'Starter Trial',
       description: 'Try Supply Marg with your first route and customers before choosing a plan.',
       features: [
-        'Up to 30 regular customers',
-        '1 delivery staff account',
+        'Up to 10 regular customers',
+        '5 delivery staff accounts',
         'Daily delivery log & skips',
         'Monthly bills & UPI QR sharing',
         'English & Hindi app interface',
@@ -117,8 +77,8 @@ export const SAMPLE_PLANS = [
       name: 'स्टार्टर ट्रायल',
       description: 'प्लान चुनने से पहले अपने पहले रूट और ग्राहकों के साथ सप्लाई मार्ग आज़माएँ।',
       features: [
-        'अधिकतम 30 नियमित ग्राहक',
-        '1 डिलीवरी स्टाफ अकाउंट',
+        'अधिकतम 10 नियमित ग्राहक',
+        '5 डिलीवरी स्टाफ अकाउंट',
         'दैनिक डिलीवरी और स्किप रिकॉर्ड',
         'मासिक बिल और UPI QR शेयरिंग',
         'अंग्रेज़ी और हिन्दी ऐप',
@@ -199,26 +159,53 @@ export const LANDING_COPY = {
   en: {
     stickyAppCta: 'Get the app',
     hero: {
-      badge: 'Multi-category daily delivery',
+      pauseMotion: 'Pause motion',
+      playMotion: 'Play motion',
+      badge: 'One app for every daily vendor',
       title: 'Daily deliveries, billed and tracked in one app.',
       subtitle:
-        'Suppliers of milk, bread, dairy, fruit, flowers and more can record every delivery, send monthly bills, and track payments without a notebook.',
+        'Milk, newspaper, tiffin, water jar, bread, fruit and flower vendors can record every delivery, send monthly bills, and track payments without a notebook.',
       primaryCta: 'Start as a supplier',
       secondaryCta: 'Join as a customer',
-      mockup: {
-        routeLabel: "Today's Route · Route 3",
-        shift: 'Morning shift',
-        statusSummary: '42 delivered · 3 skipped · 5 pending',
-        rows: [
-          { name: 'Anand Sharma', item: 'Milk 1 L · Bread 1 pkt', status: 'delivered', label: 'Delivered' },
-          { name: 'Meera Patel', item: 'Pav 6 pc · Butter 100 g', status: 'pending', label: 'Pending' },
-          { name: 'Rohan Kulkarni', item: 'Puja flowers 1 pkt', status: 'skipped', label: 'Skipped' },
+    },
+    screens: {
+      customer: {
+        heading: 'And for your customers',
+        subtitle: 'One tap switches to customer view. Customers find a supplier, check each delivery and see what they owe.',
+        items: [
+          { id: 'c-home', title: 'Customer home', description: 'Track every delivery and find a supplier.' },
+          { id: 'c-search', title: 'Find a supplier', description: 'See suppliers with their items and prices. Call or WhatsApp them.' },
+          { id: 'c-supplier', title: 'Supplier profile', description: 'Products, rates, directions and reviews.' },
+          { id: 'c-deliveries', title: 'Delivery log', description: 'Delivered, skipped or pending, day by day.' },
+          { id: 'c-billing', title: 'Bills and ledger', description: 'What you owe and what you have paid.' },
+          { id: 'c-profile', title: 'My profile', description: 'Your suppliers, theme, notifications and language.' },
         ],
-        billLabel: 'Monthly Bill · Dec 2026',
-        billAmount: '₹1,240',
-        billSub: 'due this month · UPI QR ready',
-        billBadge: 'Pending',
       },
+      tourLink: 'Take the full app tour',
+      start: {
+        heading: 'First time in the app',
+        subtitle: 'Pick a language, take a short tour, sign in with your mobile number, then choose your role.',
+        items: [
+          { id: 'language', title: '1. Choose language', description: 'English or Hindi.' },
+          { id: 'intro-1', title: '2. Daily deliveries made simple', description: 'Track daily deliveries with accurate records.' },
+          { id: 'intro-2', title: '3. Stay in control', description: 'Customers, routes and performance in one place.' },
+          { id: 'intro-3', title: '4. Never miss a delivery', description: 'See every delivery and its status.' },
+          { id: 'intro-4', title: '5. Find trusted suppliers', description: 'Discover suppliers near you.' },
+          { id: 'login', title: '6. Sign in', description: 'Enter your mobile number and get an OTP.' },
+          { id: 'role', title: '7. Choose your role', description: 'Find a supplier, or become one.' },
+        ],
+      },
+      heading: 'See the app',
+      subtitle: 'Real screens from the Supply Marg Android app, shown with demo data. Swipe to see more.',
+      items: [
+        { id: 'home', title: 'Morning and evening shifts', description: 'A short checklist gets each shift running.' },
+        { id: 'products', title: 'Products for any vendor', description: 'Newspaper, tiffin, water jar, flowers, fruit and more.' },
+        { id: 'add-product', title: 'Set your own price', description: 'Pick an item, enter the price, save.' },
+        { id: 'billing', title: 'Dues and payments', description: 'See what is pending and what is collected.' },
+        { id: 'payments', title: 'Get paid by UPI', description: 'Add your UPI ID or upload your QR code.' },
+        { id: 'account', title: 'Run the whole business', description: 'Customers, leads, staff, reviews and shop sharing.' },
+        { id: 'reports', title: 'Reports', description: 'Revenue, deliveries, dues and top products.' },
+      ],
     },
     problems: {
       heading: 'Why daily businesses move off notebooks',
@@ -244,8 +231,8 @@ export const LANDING_COPY = {
       ],
     },
     features: {
-      heading: 'Everything your daily delivery business needs',
-      subtitle: 'Switch views to see how Supply Marg works for every role on the route.',
+      heading: 'What each person can do',
+      subtitle: 'Choose supplier, customer or delivery staff.',
       tabs: [
         { id: 'suppliers', label: 'For suppliers' },
         { id: 'customers', label: 'For customers' },
@@ -271,7 +258,7 @@ export const LANDING_COPY = {
           },
           {
             title: 'Product list with units and images',
-            description: 'Add deliverable items like milk, paneer, bread, bananas and flowers with clear units and photos. Customers see the live list from the Supply Marg API.',
+            description: 'Add deliverable items like milk, paneer, bread, bananas and flowers with clear units and photos. Customers see your items and prices in the app.',
           },
           {
             title: 'Daily delivery entry',
@@ -368,7 +355,7 @@ export const LANDING_COPY = {
     },
     howItWorks: {
       heading: 'How it works',
-      subtitle: 'This keeps records accurate and saves hours at month-end.',
+      subtitle: 'Three steps for suppliers and three for customers.',
       supplierTitle: 'For suppliers',
       supplierSteps: [
         {
@@ -402,9 +389,9 @@ export const LANDING_COPY = {
     },
     categories: {
       retry: 'Try again',
-      heading: 'Launch categories & deliverable items',
+      heading: 'What you can deliver',
       subtitle:
-        'One supplier can deliver milk, bread, dairy, fruit, flowers and more to the same customer. Items load live from the catalogue.',
+        'One supplier can deliver milk, newspaper, tiffin, water jars, bread, fruit, flowers and more to the same customer. This list updates as new items are added.',
       catalogueHeading: 'Available items',
       loading: 'Loading items…',
       loadError: 'We could not load items right now. Please try again later.',
@@ -427,13 +414,13 @@ export const LANDING_COPY = {
       loading: 'Loading plans…',
       loadError: 'We could not load plans right now. Please try again later.',
       empty: 'No plans available for this billing cycle yet.',
-      heading: 'Simple plans for suppliers',
+      heading: 'Plans for suppliers',
       subtitle: 'Choose monthly or yearly billing. Only suppliers pay Supply Marg.',
       customerFreeNote: 'Customers never pay Supply Marg. Connecting, tracking deliveries and viewing bills is free for households.',
       monthlyLabel: 'Monthly',
       yearlyLabel: 'Yearly',
       saveBadge: 'Save more',
-      trialBadge: '14-day free trial',
+      trialBadge: '30-day free trial',
       recommendedBadge: 'Recommended',
       perMonth: '/ month',
       perYear: '/ year',
@@ -443,11 +430,11 @@ export const LANDING_COPY = {
       staffLabel: 'staff',
       trialCta: 'Start free trial',
       choosePlanCta: 'Choose plan',
-      apiNote: 'Sample launch plans shown for preview. Final prices load from the Supply Marg plans API.',
+      apiNote: 'Prices shown are sample plans.',
     },
     trust: {
-      heading: 'Built on clear records and trust',
-      subtitle: 'Simple, transparent workflows designed for real neighbourhood businesses.',
+      heading: 'A clear record of every payment',
+      subtitle: 'How sign-in, payments and account deletion work.',
       points: [
         {
           title: 'OTP sign-in with your mobile',
@@ -459,7 +446,7 @@ export const LANDING_COPY = {
         },
         {
           title: 'Every payment has a clear record',
-          description: 'Tracked as pending, confirmed or denied — with a clear reason if denied.',
+          description: 'Marked pending, confirmed or denied. A denied payment shows the reason.',
         },
         {
           title: 'Account deletion available anytime',
@@ -468,16 +455,18 @@ export const LANDING_COPY = {
       ],
     },
     download: {
+      features: ['Routes', 'Daily deliveries', 'Monthly bills', 'Payments'],
       heading: 'Get the Supply Marg app',
       subtitle: 'Manage routes, daily deliveries, monthly bills and payments right from your phone.',
       googlePlaySub: 'Coming soon on',
       googlePlay: 'Google Play',
       appStoreSub: 'Coming soon on the',
       appStore: 'App Store',
-      qrLabel: 'App download code coming soon',
-      qrNote: 'Store links are placeholders until the official Google Play and App Store listings go live.',
+      qrNote: 'Download links and a QR code will appear here as soon as the app is listed.',
     },
     faq: {
+      helpTitle: 'Still need help?',
+      helpBody: 'Open the support page',
       retry: 'Try again',
       supplierTab: 'For suppliers',
       customerTab: 'For customers',
@@ -522,10 +511,10 @@ export const LANDING_COPY = {
       ],
     },
     contact: {
-      heading: 'Talk to our team',
-      subtitle: 'Questions about setting up your routes or migrating from notebooks? Send us a message.',
+      heading: 'Supplier? Talk to our team',
+      subtitle: 'A question about plans, routes or moving from your notebook? Vendors can send it here.',
       nameLabel: 'Full name',
-      namePlaceholder: 'e.g. Rajesh Verma',
+      namePlaceholder: 'e.g. Rajesh Verma…',
       phoneLabel: 'Mobile number',
       phonePlaceholder: '10-digit mobile number',
       phoneError: 'Enter a valid 10-digit mobile number.',
@@ -535,15 +524,17 @@ export const LANDING_COPY = {
         { value: 'bakery', label: 'Bakery & Bread / Pav' },
         { value: 'fruits', label: 'Fruits & Vegetables' },
         { value: 'flowers', label: 'Flowers & Puja' },
+        { value: 'newspaper', label: 'Newspaper' },
+        { value: 'tiffin', label: 'Tiffin service' },
+        { value: 'water', label: 'Water jar' },
         { value: 'multi', label: 'Multi-category daily delivery' },
-        { value: 'customer', label: 'Customer looking for a supplier' },
       ],
       cityLabel: 'City',
-      cityPlaceholder: 'e.g. Pune',
+      cityPlaceholder: 'e.g. Pune…',
       messageLabel: 'Message',
-      messagePlaceholder: 'Tell us about your route or question...',
+      messagePlaceholder: 'Tell us about your route or question…',
       submit: 'Send enquiry',
-      submitting: 'Sending...',
+      submitting: 'Sending…',
       successTitle: 'Enquiry received!',
       successBody: 'Thank you. Our team has saved your request and will reach out shortly.',
       sendFailed: 'We could not send your enquiry just now. Please try again, or email us and we will reply shortly.',
@@ -562,32 +553,59 @@ export const LANDING_COPY = {
       terms: 'Terms of Service',
       accountDeletion: 'Account deletion',
       support: 'Support',
-      copyright: '© 2026 Supply Marg. All rights reserved.',
+      copyright: '© 2026 iTechpanel LLP. Supply Marg is made by iTechpanel LLP.',
     },
   },
   hi: {
     stickyAppCta: 'ऐप डाउनलोड करें',
     hero: {
-      badge: 'मल्टी-कैटेगरी दैनिक डिलीवरी',
+      pauseMotion: 'एनिमेशन रोकें',
+      playMotion: 'एनिमेशन चलाएँ',
+      badge: 'हर रोज़ाना विक्रेता के लिए एक ऐप',
       title: 'दैनिक डिलीवरी, बिल और पेमेंट अब एक ही ऐप में।',
       subtitle:
-        'दूध, ब्रेड, डेयरी, फल, फूल और अन्य रोज़ाना सामान के सप्लायर बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
+        'दूध, अख़बार, टिफ़िन, पानी जार, ब्रेड, फल और फूल के विक्रेता बिना कॉपी-रजिस्टर के हर डिलीवरी दर्ज करें, मासिक बिल भेजें और पेमेंट ट्रैक करें।',
       primaryCta: 'सप्लायर के रूप में जुड़ें',
       secondaryCta: 'ग्राहक के रूप में जुड़ें',
-      mockup: {
-        routeLabel: 'आज का रूट · रूट 3',
-        shift: 'सुबह की शिफ्ट',
-        statusSummary: '42 डिलीवर · 3 स्किप · 5 पेंडिंग',
-        rows: [
-          { name: 'आनंद शर्मा', item: 'दूध 1 ली. · ब्रेड 1 पैकेट', status: 'delivered', label: 'डिलीवर' },
-          { name: 'मीरा पटेल', item: 'पाव 6 पीस · मक्खन 100 ग्रा.', status: 'pending', label: 'पेंडिंग' },
-          { name: 'रोहन कुलकर्णी', item: 'पूजा के फूल 1 पैकेट', status: 'skipped', label: 'स्किप' },
+    },
+    screens: {
+      customer: {
+        heading: 'और आपके ग्राहकों के लिए',
+        subtitle: 'एक टैप से ग्राहक व्यू खुलता है। ग्राहक सप्लायर खोजें, हर डिलीवरी देखें और बकाया जानें।',
+        items: [
+          { id: 'c-home', title: 'ग्राहक होम', description: 'हर डिलीवरी ट्रैक करें और सप्लायर खोजें।' },
+          { id: 'c-search', title: 'सप्लायर खोजें', description: 'सप्लायर, उनका सामान और दाम देखें। कॉल या WhatsApp करें।' },
+          { id: 'c-supplier', title: 'सप्लायर प्रोफ़ाइल', description: 'प्रोडक्ट, रेट, रास्ता और रिव्यू।' },
+          { id: 'c-deliveries', title: 'डिलीवरी रिकॉर्ड', description: 'रोज़ का हिसाब: डिलीवर, स्किप या पेंडिंग।' },
+          { id: 'c-billing', title: 'बिल और हिसाब', description: 'कितना बाकी है और कितना चुकाया।' },
+          { id: 'c-profile', title: 'मेरी प्रोफ़ाइल', description: 'आपके सप्लायर, थीम, सूचनाएँ और भाषा।' },
         ],
-        billLabel: 'मासिक बिल · दिसंबर 2026',
-        billAmount: '₹1,240',
-        billSub: 'इस माह बकाया · UPI QR तैयार',
-        billBadge: 'पेंडिंग',
       },
+      tourLink: 'पूरा ऐप टूर देखें',
+      start: {
+        heading: 'ऐप पहली बार खोलें',
+        subtitle: 'भाषा चुनें, छोटा परिचय देखें, मोबाइल नंबर से साइन इन करें और अपनी भूमिका चुनें।',
+        items: [
+          { id: 'language', title: '1. भाषा चुनें', description: 'अंग्रेज़ी या हिन्दी।' },
+          { id: 'intro-1', title: '2. रोज़ की डिलीवरी आसान', description: 'सही रिकॉर्ड के साथ हर डिलीवरी ट्रैक करें।' },
+          { id: 'intro-2', title: '3. पूरा नियंत्रण', description: 'ग्राहक, रूट और प्रदर्शन एक जगह।' },
+          { id: 'intro-3', title: '4. कोई डिलीवरी न छूटे', description: 'हर डिलीवरी और उसकी स्थिति देखें।' },
+          { id: 'intro-4', title: '5. भरोसेमंद सप्लायर खोजें', description: 'अपने आस-पास के सप्लायर खोजें।' },
+          { id: 'login', title: '6. साइन इन', description: 'मोबाइल नंबर डालें और OTP पाएँ।' },
+          { id: 'role', title: '7. भूमिका चुनें', description: 'सप्लायर खोजें, या खुद सप्लायर बनें।' },
+        ],
+      },
+      heading: 'ऐप देखें',
+      subtitle: 'सप्लाई मार्ग Android ऐप की असली स्क्रीन, डेमो डेटा के साथ। और देखने के लिए स्वाइप करें।',
+      items: [
+        { id: 'home', title: 'सुबह और शाम की शिफ्ट', description: 'छोटी चेकलिस्ट से हर शिफ्ट शुरू करें।' },
+        { id: 'products', title: 'हर विक्रेता के लिए प्रोडक्ट', description: 'अख़बार, टिफ़िन, पानी जार, फूल, फल और अन्य।' },
+        { id: 'add-product', title: 'अपना दाम तय करें', description: 'आइटम चुनें, दाम लिखें, सेव करें।' },
+        { id: 'billing', title: 'बकाया और पेमेंट', description: 'कितना बाकी है और कितना मिला, देखें।' },
+        { id: 'payments', title: 'UPI से भुगतान', description: 'अपनी UPI ID जोड़ें या QR कोड अपलोड करें।' },
+        { id: 'account', title: 'पूरा व्यवसाय एक जगह', description: 'ग्राहक, लीड, स्टाफ, रिव्यू और दुकान शेयर।' },
+        { id: 'reports', title: 'रिपोर्ट', description: 'कमाई, डिलीवरी, बकाया और ज़्यादा बिकने वाले प्रोडक्ट।' },
+      ],
     },
     problems: {
       heading: 'दैनिक व्यवसाय रजिस्टर छोड़कर ऐप पर क्यों आ रहे हैं',
@@ -613,8 +631,8 @@ export const LANDING_COPY = {
       ],
     },
     features: {
-      heading: 'आपके दैनिक डिलीवरी व्यवसाय की हर ज़रूरत',
-      subtitle: 'हर भूमिका के लिए सप्लाई मार्ग कैसे काम करता है, देखने के लिए टैब बदलें।',
+      heading: 'हर व्यक्ति क्या कर सकता है',
+      subtitle: 'सप्लायर, ग्राहक या डिलीवरी स्टाफ चुनें।',
       tabs: [
         { id: 'suppliers', label: 'सप्लायर्स के लिए' },
         { id: 'customers', label: 'ग्राहकों के लिए' },
@@ -640,7 +658,7 @@ export const LANDING_COPY = {
           },
           {
             title: 'फोटो और दाम के साथ प्रोडक्ट लिस्ट',
-            description: 'दूध, पनीर, ब्रेड, केले और फूल जैसे सामान यूनिट और फोटो के साथ जोड़ें। ग्राहक API से लाइव सूची देखते हैं।',
+            description: 'दूध, पनीर, ब्रेड, केले और फूल जैसे सामान यूनिट और फोटो के साथ जोड़ें। ग्राहक ऐप में आपका सामान और दाम देखते हैं।',
           },
           {
             title: 'दैनिक डिलीवरी एंट्री',
@@ -737,7 +755,7 @@ export const LANDING_COPY = {
     },
     howItWorks: {
       heading: 'यह कैसे काम करता है',
-      subtitle: 'इससे रिकॉर्ड सटीक रहता है और महीने के अंत में समय बचता है।',
+      subtitle: 'सप्लायर के लिए तीन कदम और ग्राहक के लिए तीन।',
       supplierTitle: 'सप्लायर्स के लिए',
       supplierSteps: [
         {
@@ -771,9 +789,9 @@ export const LANDING_COPY = {
     },
     categories: {
       retry: 'फिर से कोशिश करें',
-      heading: 'लॉन्च कैटेगरी और उपलब्ध आइटम',
+      heading: 'आप क्या डिलीवर कर सकते हैं',
       subtitle:
-        'एक ही सप्लायर दूध, ब्रेड, डेयरी, फल, फूल और अन्य सामान एक ही ग्राहक को पहुँचा सकता है। आइटम सीधे कैटलॉग से लाइव लोड होते हैं।',
+        'एक ही सप्लायर दूध, अख़बार, टिफ़िन, पानी जार, ब्रेड, डेयरी, फल, फूल और अन्य सामान एक ही ग्राहक को पहुँचा सकता है। नया सामान जुड़ते ही यह सूची अपडेट होती है।',
       catalogueHeading: 'उपलब्ध आइटम',
       loading: 'आइटम लोड हो रहे हैं…',
       loadError: 'अभी आइटम लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
@@ -796,13 +814,13 @@ export const LANDING_COPY = {
       loading: 'प्लान लोड हो रहे हैं…',
       loadError: 'अभी प्लान लोड नहीं हो पाए। कृपया बाद में फिर कोशिश करें।',
       empty: 'इस बिलिंग साइकिल के लिए अभी कोई प्लान उपलब्ध नहीं है।',
-      heading: 'सप्लायर्स के लिए आसान प्लान',
+      heading: 'सप्लायर के प्लान',
       subtitle: 'मासिक या वार्षिक बिलिंग चुनें। सिर्फ सप्लायर्स ही सप्लाई मार्ग का भुगतान करते हैं।',
       customerFreeNote: 'ग्राहकों को सप्लाई मार्ग के लिए कभी भुगतान नहीं करना पड़ता। जुड़ना, डिलीवरी देखना और बिल जांचना बिल्कुल मुफ़्त है।',
       monthlyLabel: 'मासिक',
       yearlyLabel: 'वार्षिक',
       saveBadge: 'ज़्यादा बचत',
-      trialBadge: '14 दिन मुफ़्त ट्रायल',
+      trialBadge: '30 दिन मुफ़्त ट्रायल',
       recommendedBadge: 'लोकप्रिय',
       perMonth: '/ माह',
       perYear: '/ वर्ष',
@@ -812,11 +830,11 @@ export const LANDING_COPY = {
       staffLabel: 'स्टाफ',
       trialCta: 'मुफ़्त ट्रायल शुरू करें',
       choosePlanCta: 'प्लान चुनें',
-      apiNote: 'यहाँ प्रीव्यू के लिए सैंपल प्लान दिखाए गए हैं। अंतिम कीमतें API से लोड होंगी।',
+      apiNote: 'ये सैंपल प्लान की कीमतें हैं।',
     },
     trust: {
-      heading: 'साफ़ रिकॉर्ड और भरोसे पर आधारित',
-      subtitle: 'आपके आसपास के वास्तविक व्यवसायों के लिए सरल और पारदर्शी व्यवस्था।',
+      heading: 'हर पेमेंट का साफ़ रिकॉर्ड',
+      subtitle: 'साइन-इन, पेमेंट और खाता हटाना कैसे काम करता है।',
       points: [
         {
           title: 'मोबाइल नंबर से OTP साइन-इन',
@@ -837,16 +855,18 @@ export const LANDING_COPY = {
       ],
     },
     download: {
+      features: ['रूट', 'रोज़ की डिलीवरी', 'मासिक बिल', 'पेमेंट'],
       heading: 'सप्लाई मार्ग ऐप डाउनलोड करें',
       subtitle: 'रूट, दैनिक डिलीवरी, मासिक बिल और पेमेंट सीधे अपने फोन से संभालें।',
       googlePlaySub: 'जल्द आ रहा है',
       googlePlay: 'Google Play',
       appStoreSub: 'जल्द आ रहा है',
       appStore: 'App Store',
-      qrLabel: 'ऐप डाउनलोड कोड जल्द आ रहा है',
-      qrNote: 'आधिकारिक स्टोर लिस्टिंग लाइव होने तक ये लिंक प्लेसहोल्डर हैं।',
+      qrNote: 'ऐप स्टोर पर आते ही डाउनलोड लिंक और QR कोड यहाँ मिलेंगे।',
     },
     faq: {
+      helpTitle: 'और मदद चाहिए?',
+      helpBody: 'सहायता पेज खोलें',
       retry: 'फिर से कोशिश करें',
       supplierTab: 'सप्लायर के लिए',
       customerTab: 'ग्राहकों के लिए',
@@ -891,10 +911,10 @@ export const LANDING_COPY = {
       ],
     },
     contact: {
-      heading: 'हमारी टीम से बात करें',
-      subtitle: 'रूट सेटअप या रजिस्टर से ऐप पर आने से जुड़ा कोई सवाल हो तो हमें संदेश भेजें।',
+      heading: 'सप्लायर हैं? हमारी टीम से बात करें',
+      subtitle: 'प्लान, रूट या रजिस्टर से ऐप पर आने से जुड़ा सवाल हो तो दुकानदार और सप्लायर यहाँ भेजें।',
       nameLabel: 'पूरा नाम',
-      namePlaceholder: 'जैसे राजेश वर्मा',
+      namePlaceholder: 'जैसे राजेश वर्मा…',
       phoneLabel: 'मोबाइल नंबर',
       phonePlaceholder: '10-अंकों का मोबाइल नंबर',
       phoneError: 'कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।',
@@ -904,15 +924,17 @@ export const LANDING_COPY = {
         { value: 'bakery', label: 'बेकरी और ब्रेड / पाव' },
         { value: 'fruits', label: 'फल और सब्ज़ियाँ' },
         { value: 'flowers', label: 'फूल और पूजा' },
+        { value: 'newspaper', label: 'अख़बार' },
+        { value: 'tiffin', label: 'टिफ़िन सेवा' },
+        { value: 'water', label: 'पानी जार' },
         { value: 'multi', label: 'मल्टी-कैटेगरी दैनिक डिलीवरी' },
-        { value: 'customer', label: 'सप्लायर खोज रहे ग्राहक' },
       ],
       cityLabel: 'शहर',
-      cityPlaceholder: 'जैसे पुणे',
+      cityPlaceholder: 'जैसे पुणे…',
       messageLabel: 'संदेश',
-      messagePlaceholder: 'अपने रूट या सवाल के बारे में बताएँ...',
+      messagePlaceholder: 'अपने रूट या सवाल के बारे में बताएँ…',
       submit: 'संदेश भेजें',
-      submitting: 'भेजा जा रहा है...',
+      submitting: 'भेजा जा रहा है…',
       successTitle: 'संदेश प्राप्त हुआ!',
       successBody: 'धन्यवाद। हमारी टीम ने आपका अनुरोध सहेज लिया है और जल्द संपर्क करेगी।',
       sendFailed: 'अभी आपका संदेश नहीं भेजा जा सका। कृपया दोबारा कोशिश करें, या हमें ईमेल करें, हम जल्द जवाब देंगे।',
@@ -931,7 +953,7 @@ export const LANDING_COPY = {
       terms: 'सेवा की शर्तें',
       accountDeletion: 'अकाउंट डिलीट करें',
       support: 'सहायता',
-      copyright: '© 2026 Supply Marg. सर्वाधिकार सुरक्षित।',
+      copyright: '© 2026 iTechpanel LLP. सप्लाई मार्ग iTechpanel LLP का ऐप है।',
     },
   },
 }

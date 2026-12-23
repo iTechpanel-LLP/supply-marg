@@ -1,7 +1,12 @@
+import { Segmented } from '@/components/ui/segmented'
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ENTER, STAGGER } from '@/lib/motion'
 import { Download, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { Logo } from '@/components/Logo'
+import { Glass } from '@/components/ui/glass'
 
 const NAV_COPY = {
   en: {
@@ -45,6 +50,7 @@ const NAV_COPY = {
 }
 
 export function Header({
+  homeHref = '',
   language = 'en',
   onLanguageChange,
   dark = false,
@@ -55,7 +61,9 @@ export function Header({
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const menuToggleRef = useRef(null)
+  const reduce = useReducedMotion()
   const copy = NAV_COPY[language] ?? NAV_COPY.en
+  const links = copy.links.map((link) => ({ ...link, href: `${homeHref}${link.href}` }))
 
   useEffect(() => {
     const onScroll = () => {
@@ -92,17 +100,17 @@ export function Header({
     setMenuOpen(false)
   }
 
+  const itemMotion = (index) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, x: 24 },
+          animate: { opacity: 1, x: 0 },
+          transition: { ...ENTER, duration: 0.45, delay: 0.05 + index * STAGGER * 0.6 },
+        }
+
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-40 w-full border-t-[3px] border-t-brand-orange border-b transition-[background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
-        scrolled
-          ? 'border-b-border bg-background/98 shadow-[0_8px_28px_-8px_rgba(4,41,90,0.2)] backdrop-blur-xl dark:bg-card/98 dark:shadow-[0_10px_30px_-8px_rgba(0,0,0,0.65)]'
-          : 'border-b-border/60 bg-background/92 backdrop-blur-md',
-        className,
-      )}
-    >
-      {/* Keyboard skip link */}
+    <header className={cn('fixed inset-x-0 top-0 z-40 w-full', className)}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
@@ -110,32 +118,29 @@ export function Header({
         {copy.skipToContent}
       </a>
 
-      {/* Shared page container keeps header edges locked to main content across all viewports */}
-      <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-        {/* Left: Brand Logo */}
+      <div className="page-container flex h-16 items-center sm:h-[72px]">
+        <Glass
+          className={cn(
+            'glass-bar flex h-14 w-full items-center justify-between gap-4 rounded-full px-[5px] sm:h-[60px] sm:px-[7px] xl:px-[9px] xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-6',
+            scrolled && 'shadow-[0_12px_30px_-12px_rgb(4_41_90/0.35)]',
+          )}
+        >
         <div className="flex min-w-0 items-center justify-start">
           <a
-            href="#top"
+            href={homeHref || '#top'}
             onClick={handleNavClick}
             aria-label={copy.homeAriaLabel}
             className="inline-flex shrink-0 items-center rounded-md py-1 outline-none transition-opacity duration-150 ease-out hover:opacity-90 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <span className="inline-flex items-center rounded-md bg-white px-2 py-1 dark:border dark:border-border/80 dark:shadow-xs">
-              <img
-                src="/logo.svg"
-                alt="Supply Marg — Deliver Ease"
-                className="h-9 w-auto object-contain sm:h-10 lg:h-[42px]"
-              />
-            </span>
+            <Logo className="h-10 px-2 sm:h-11" />
           </a>
         </div>
 
-        {/* Center: Desktop Primary Navigation */}
         <nav
           aria-label={copy.navAriaLabel}
-          className="hidden items-center justify-center gap-0.5 lg:flex xl:gap-1"
+          className="hidden items-center justify-center gap-0.5 xl:flex xl:gap-1"
         >
-          {copy.links.map((link) => {
+          {links.map((link) => {
             const isActive = activeSection === link.id
             return (
               <a
@@ -155,48 +160,18 @@ export function Header({
           })}
         </nav>
 
-        {/* Right: Desktop Actions */}
-        <div className="hidden items-center justify-end gap-2.5 lg:flex">
-          {/* English / हिन्दी Language Toggle */}
-          <div
-            role="group"
-            aria-label={copy.languageGroupAriaLabel}
-            className="inline-flex h-9 items-center rounded-md border border-border bg-muted/80 p-0.5"
+        <div className="hidden items-center justify-end gap-2.5 xl:flex">
+          <Segmented
+            label={copy.languageGroupAriaLabel}
+            options={[{ value: 'en', label: 'EN', lang: 'en' }, { value: 'hi', label: 'हिन्दी', lang: 'hi' }]}
+            value={language}
+            onChange={handleLanguageSelect}
+            className="h-10 shrink-0"
+            buttonClassName="min-h-8 px-3 text-xs"
           >
-            <span className="pl-2 pr-1 text-muted-foreground" aria-hidden="true">
-              <Globe className="size-3.5" />
-            </span>
-            <button
-              type="button"
-              lang="en"
-              aria-pressed={language === 'en'}
-              onClick={() => handleLanguageSelect('en')}
-              className={cn(
-                'h-full cursor-pointer whitespace-nowrap rounded-[4px] px-2.5 text-xs font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
-                language === 'en'
-                  ? 'bg-background text-foreground shadow-brand'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              lang="hi"
-              aria-pressed={language === 'hi'}
-              onClick={() => handleLanguageSelect('hi')}
-              className={cn(
-                'h-full cursor-pointer whitespace-nowrap rounded-[4px] px-2.5 text-xs font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
-                language === 'hi'
-                  ? 'bg-background text-foreground shadow-brand'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              हिन्दी
-            </button>
-          </div>
+            <Globe className="mx-2 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          </Segmented>
 
-          {/* Theme Toggle */}
           {onToggleDark && (
             <Button
               type="button"
@@ -214,24 +189,21 @@ export function Header({
             </Button>
           )}
 
-          {/* Subtle vertical divider before primary CTA */}
           <span className="h-5 w-px bg-border" aria-hidden="true" />
 
-          {/* Primary CTA: Get the app (#C44708 orange-dark passes AA 4.9:1 with white) */}
           <Button
             asChild
             size="default"
             className="h-9 shrink-0 bg-brand-orange-dark px-4 text-white shadow-brand hover:bg-brand-orange-dark/90 transition-colors duration-150 ease-out motion-reduce:transition-none"
           >
-            <a href="#download">
+            <a href={`${homeHref}#download`}>
               <Download className="size-4" aria-hidden="true" />
               <span>{copy.getApp}</span>
             </a>
           </Button>
         </div>
 
-        {/* Mobile / Tablet Compact Controls (min 44x44px touch targets) */}
-        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 xl:hidden">
           <Button
             type="button"
             variant="outline"
@@ -272,56 +244,90 @@ export function Header({
             aria-label={menuOpen ? copy.closeMenuLabel : copy.openMenuLabel}
             className="size-11"
           >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={menuOpen ? 'close' : 'open'}
+                initial={reduce ? false : { rotate: -90, scale: 0.5, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { rotate: 90, scale: 0.5, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex"
+              >
+                {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              </motion.span>
+            </AnimatePresence>
           </Button>
         </div>
+        </Glass>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {menuOpen && (
-        <div
+      <AnimatePresence>
+        {menuOpen && (
+          // Tapping anywhere outside closes the menu.
+          <motion.div
+            key="scrim"
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 -z-10 bg-brand-navy-dark/55 xl:hidden"
+          />
+        )}
+        {menuOpen && (
+        <motion.div
+          key="menu"
           id="mobile-nav-menu"
-          className="border-t border-border bg-background lg:hidden"
+          exit={{ opacity: 1, transition: { duration: 0.18 } }}
+          className="page-container pt-2 xl:hidden"
         >
-          <nav
+          <motion.nav
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.95, transition: { duration: 0.18 } }}
+            transition={{ ...ENTER, duration: 0.45 }}
+            style={{ transformOrigin: 'top right' }}
             aria-label={copy.mobileNavAriaLabel}
-            className="page-container space-y-1 py-3"
+            className="glass glass-bar max-h-[calc(100svh-var(--header-h)-1rem)] space-y-1 overflow-y-auto rounded-3xl p-3"
           >
-            {copy.links.map((link) => {
+            {links.map((link, index) => {
               const isActive = activeSection === link.id
               return (
-                <a
+                <motion.a
+                  {...itemMotion(index)}
                   key={link.id}
                   href={link.href}
                   onClick={handleNavClick}
                   aria-current={isActive ? 'location' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center rounded-md px-3 text-base font-medium outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                    'flex min-h-12 items-center rounded-2xl px-4 active:bg-secondary text-base font-medium outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                     isActive
                       ? 'bg-secondary font-semibold text-foreground'
                       : 'text-foreground hover:bg-secondary',
                   )}
                 >
                   {link.label}
-                </a>
+                </motion.a>
               )
             })}
 
-            <div className="pt-3 pb-1">
+            <motion.div {...itemMotion(links.length)} className="pt-3 pb-1">
               <Button
                 asChild
                 size="lg"
                 className="w-full bg-brand-orange-dark text-white hover:bg-brand-orange-dark/90"
               >
-                <a href="#download" onClick={handleNavClick}>
+                <a href={`${homeHref}#download`} onClick={handleNavClick}>
                   <Download className="size-5" aria-hidden="true" />
                   <span>{copy.getApp}</span>
                 </a>
               </Button>
-            </div>
-          </nav>
-        </div>
-      )}
+            </motion.div>
+          </motion.nav>
+        </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

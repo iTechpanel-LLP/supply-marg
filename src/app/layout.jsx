@@ -5,6 +5,17 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google'
 import '@/index.css'
+import '@/glass.css'
+import { GlassRoot } from '@/components/ui/glass'
+import { HOME_DESCRIPTION, HOME_TITLE, SCREENSHOTS, SITE_URL, pageMetadata } from '@/lib/site'
+
+export const viewport = {
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
+}
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,18 +46,29 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 })
 
 export const metadata = {
-  title: 'Supply Marg — Daily deliveries, billed and tracked in one app',
-  description:
-    'Supply Marg helps milk, bread, dairy, fruit, flowers and daily-delivery suppliers in India record every delivery, send monthly bills, and track payments without a notebook.',
-  icons: {
-    icon: [{ url: '/logo.svg', type: 'image/svg+xml' }],
-  },
-  openGraph: {
-    title: 'Supply Marg — Daily deliveries, billed and tracked in one app',
-    description:
-      'Record every daily delivery, share your UPI QR, send monthly bills, and track payments in one simple app. Built for India in English and Hindi.',
-    type: 'website',
-  },
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'Supply Marg',
+  authors: [{ name: 'iTechpanel LLP' }],
+  ...pageMetadata('/', HOME_TITLE, HOME_DESCRIPTION),
+}
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: 'iTechpanel LLP', url: SITE_URL, logo: `${SITE_URL}/icon.png`, email: 'support@supplymarg.com' },
+    { '@type': 'WebSite', name: 'Supply Marg', url: SITE_URL, inLanguage: ['en', 'hi'] },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Supply Marg',
+      operatingSystem: 'Android',
+      applicationCategory: 'BusinessApplication',
+      description: HOME_DESCRIPTION,
+      inLanguage: ['en', 'hi'],
+      publisher: { '@type': 'Organization', name: 'iTechpanel LLP' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      screenshot: SCREENSHOTS.map((file) => `${SITE_URL}${file}`),
+    },
+  ],
 }
 
 const FONT_VARS = `${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable}`
@@ -61,7 +83,14 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <GlassRoot />
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, '\\u003c') }}
+        />
+      </body>
     </html>
   )
 }

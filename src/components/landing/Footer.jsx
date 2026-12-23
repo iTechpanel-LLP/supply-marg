@@ -1,3 +1,4 @@
+import { Logo } from '@/components/Logo'
 import { Separator } from '@/components/ui/separator'
 
 const PRODUCT_LINKS = {
@@ -31,41 +32,33 @@ export function Footer({ copy, language, isSubpage = false }) {
     <footer className="border-t border-border bg-brand-navy text-white dark:bg-card dark:text-foreground">
       <div className="page-container py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
           <div className="space-y-4 lg:col-span-5">
             <a
               href={logoHref}
-              className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+              className="inline-flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
-              <img
-                src="/logo.svg"
-                alt="Supply Marg — Deliver Ease"
-                className="h-9 w-auto object-contain"
-              />
+              <Logo onNight className="h-14" />
             </a>
             <p className="max-w-sm text-[15px] leading-relaxed text-white/85 dark:text-muted-foreground">
               {footer.description}
             </p>
             <div className="flex items-center gap-2 pt-1" aria-hidden="true">
-              <span className="h-1 w-8 rounded-full bg-white/80 dark:bg-foreground/70" />
-              <span className="h-1 w-3 rounded-full bg-brand-orange" />
               <span className="font-display text-[15px] font-semibold text-white/90 dark:text-muted-foreground">
                 {footer.tagline}
               </span>
             </div>
           </div>
 
-          {/* Product Links */}
           <nav aria-label={footer.productHeading} className="space-y-3 lg:col-span-3">
             <h3 className="font-display text-[15px] font-bold text-white dark:text-foreground">
               {footer.productHeading}
             </h3>
-            <ul className="space-y-2.5 text-[15px] text-white/85 dark:text-muted-foreground">
+            <ul className="text-[15px] text-white/85 dark:text-muted-foreground">
               {productLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={homeAnchor(link.href)}
-                    className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy dark:hover:text-foreground"
+                    className="inline-flex min-h-10 items-center rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy dark:hover:text-foreground"
                   >
                     {link.label}
                   </a>
@@ -74,16 +67,15 @@ export function Footer({ copy, language, isSubpage = false }) {
             </ul>
           </nav>
 
-          {/* Support & Legal Links */}
           <nav aria-label={footer.supportHeading} className="space-y-3 lg:col-span-2">
             <h3 className="font-display text-[15px] font-bold text-white dark:text-foreground">
               {footer.supportHeading}
             </h3>
-            <ul className="space-y-2.5 text-[15px] text-white/85 dark:text-muted-foreground">
+            <ul className="text-[15px] text-white/85 dark:text-muted-foreground">
               <li>
                 <a
                   href={legalHref('/privacy')}
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-10 items-center rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.privacy}
                 </a>
@@ -91,7 +83,7 @@ export function Footer({ copy, language, isSubpage = false }) {
               <li>
                 <a
                   href={legalHref('/terms')}
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-10 items-center rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.terms}
                 </a>
@@ -99,7 +91,7 @@ export function Footer({ copy, language, isSubpage = false }) {
               <li>
                 <a
                   href={legalHref('/account-deletion')}
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-10 items-center rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.accountDeletion}
                 </a>
@@ -107,7 +99,7 @@ export function Footer({ copy, language, isSubpage = false }) {
               <li>
                 <a
                   href={legalHref('/support')}
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-10 items-center rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {footer.support}
                 </a>
@@ -115,24 +107,23 @@ export function Footer({ copy, language, isSubpage = false }) {
             </ul>
           </nav>
 
-          {/* Connect / Socials */}
           <div className="space-y-3 lg:col-span-2">
             <h3 className="font-display text-[15px] font-bold text-white dark:text-foreground">
               {footer.contactHeading}
             </h3>
-            <ul className="space-y-2.5 text-[15px] text-white/85 dark:text-muted-foreground">
+            <ul className="text-[15px] text-white/85 dark:text-muted-foreground">
               <li>
                 <a
                   href="mailto:support@supplymarg.com"
-                  className="rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-10 items-center rounded-sm outline-none transition-colors duration-150 ease-out hover:text-white motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   support@supplymarg.com
                 </a>
               </li>
               {/* Social channels are not live yet: show them as plain text, not links to the form. */}
-              <li className="text-white/70 dark:text-muted-foreground">Instagram <span className="text-xs">({footer.socialSoon})</span></li>
-              <li className="text-white/70 dark:text-muted-foreground">YouTube <span className="text-xs">({footer.socialSoon})</span></li>
-              <li className="text-white/70 dark:text-muted-foreground">WhatsApp <span className="text-xs">({footer.socialSoon})</span></li>
+              <li className="flex min-h-10 items-center gap-1 text-white/70 dark:text-muted-foreground">Instagram <span className="text-xs">({footer.socialSoon})</span></li>
+              <li className="flex min-h-10 items-center gap-1 text-white/70 dark:text-muted-foreground">YouTube <span className="text-xs">({footer.socialSoon})</span></li>
+              <li className="flex min-h-10 items-center gap-1 text-white/70 dark:text-muted-foreground">WhatsApp <span className="text-xs">({footer.socialSoon})</span></li>
             </ul>
           </div>
         </div>

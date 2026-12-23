@@ -1,43 +1,55 @@
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+import { ENTER } from '@/lib/motion'
 
+// The line draws itself as the list scrolls up, and each step lights as the line reaches it.
 function StepColumn({ title, steps, accent = false }) {
-  return (
-    <Card
-      className={`border-border bg-card p-6 shadow-brand transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 border-t-2 ${
-        accent ? 'border-t-brand-orange' : 'border-t-brand-navy dark:border-t-brand-navy-light'
-      }`}
-    >
-      <div className="mb-7 flex items-center gap-3">
-        <span
-          className={`h-1.5 w-8 rounded-full ${accent ? 'bg-brand-orange' : 'bg-brand-navy dark:bg-brand-navy-light'}`}
-          aria-hidden="true"
-        />
-        <h3 className="font-display text-xl font-bold text-foreground">{title}</h3>
-      </div>
+  const ref = useRef(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
-      <ol className="relative space-y-7">
-        {/* Vertical timeline rail */}
-        <span
+  return (
+    <Card className="p-6 sm:p-9">
+      <h3 className={cn('font-display text-2xl font-extrabold', accent ? 'text-brand-orange-dark dark:text-brand-orange-light' : 'text-foreground')}>
+        {title}
+      </h3>
+      <ol ref={ref} className="relative space-y-8">
+        <span aria-hidden="true" className="absolute top-5 bottom-5 left-[21px] w-0.5 bg-border" />
+        <motion.span
           aria-hidden="true"
-          className="absolute top-4 bottom-4 left-[17px] w-px bg-border"
+          className={cn('absolute top-5 bottom-5 left-[21px] w-0.5 origin-top', accent ? 'bg-brand-orange' : 'bg-brand-navy dark:bg-foreground')}
+          style={{ scaleY: reduce ? 1 : fill }}
         />
         {steps.map((step, index) => (
-          <li key={step.title} className="relative flex items-start gap-4">
-            <span
-              className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full font-display text-sm font-extrabold ring-4 ring-card ${
-                accent
-                  ? 'bg-brand-orange-dark text-white'
-                  : 'bg-primary text-primary-foreground'
-              }`}
+          <motion.li
+            key={step.title}
+            className="relative flex items-start gap-4"
+            initial={reduce ? false : { opacity: 0.35, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+            transition={ENTER}
+          >
+            <motion.span
               aria-hidden="true"
+              className={cn(
+                'relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full font-display text-base font-extrabold text-white ring-4 ring-background',
+                accent ? 'bg-brand-orange-dark' : 'bg-brand-navy',
+              )}
+              initial={reduce ? false : { scale: 0.6 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 16 }}
             >
               {index + 1}
-            </span>
-            <div className="space-y-1 pt-0.5">
-              <p className="font-display text-base font-bold text-foreground">{step.title}</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+            </motion.span>
+            <div className="space-y-1 pt-1">
+              <p className="font-display text-lg font-bold text-foreground">{step.title}</p>
+              <p className="text-base leading-relaxed text-muted-foreground">{step.description}</p>
             </div>
-          </li>
+          </motion.li>
         ))}
       </ol>
     </Card>
@@ -48,24 +60,12 @@ export function HowItWorksSection({ copy }) {
   const { howItWorks } = copy
 
   return (
-    <section
-      id="how"
-      aria-labelledby="how-it-works-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-14 sm:py-16"
-    >
+    <section id="how" aria-labelledby="how-it-works-heading" className="scroll-mt-20 py-14 sm:py-20">
       <div className="page-container space-y-10">
-        <div className="max-w-2xl space-y-2">
-          <h2
-            id="how-it-works-heading"
-            className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
-          >
-            {howItWorks.heading}
-          </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {howItWorks.subtitle}
-          </p>
+        <div className="max-w-2xl space-y-3">
+          <h2 id="how-it-works-heading" className="headline-lg font-display text-foreground">{howItWorks.heading}</h2>
+          <p className="text-base leading-relaxed text-muted-foreground">{howItWorks.subtitle}</p>
         </div>
-
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           <StepColumn title={howItWorks.supplierTitle} steps={howItWorks.supplierSteps} accent />
           <StepColumn title={howItWorks.customerTitle} steps={howItWorks.customerSteps} />

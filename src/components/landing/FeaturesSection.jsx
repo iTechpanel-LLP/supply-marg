@@ -19,6 +19,8 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
+import { ENTER, STAGGER } from '@/lib/motion'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
@@ -31,6 +33,7 @@ const TAB_ICONS = {
 const MORE_SUPPLIER_ICONS = [Users, BarChart3, MessageSquareHeart, Building2, LifeBuoy]
 
 export function FeaturesSection({ copy }) {
+  const reduce = useReducedMotion()
   const { features } = copy
   const [activeTab, setActiveTab] = useState('suppliers')
 
@@ -64,7 +67,7 @@ export function FeaturesSection({ copy }) {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-14 sm:py-16"
+      className="scroll-mt-20 py-14 sm:py-20"
     >
       {/* Anchor alias so #suppliers link scrolls straight to the supplier features */}
       <span id="suppliers" className="scroll-mt-24" aria-hidden="true" />
@@ -83,7 +86,6 @@ export function FeaturesSection({ copy }) {
             </p>
           </div>
 
-          {/* Accessible Tab List */}
           <div
             role="tablist"
             aria-label={features.heading}
@@ -100,7 +102,7 @@ export function FeaturesSection({ copy }) {
               setActiveTab(next)
               document.getElementById(`tab-${next}`)?.focus()
             }}
-            className="inline-flex w-full overflow-x-auto rounded-lg border border-border bg-muted p-1 sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="grid w-full grid-cols-3 rounded-full border border-border bg-muted p-1 sm:inline-flex sm:w-auto"
           >
             {features.tabs.map((tab) => {
               const selected = activeTab === tab.id
@@ -115,7 +117,7 @@ export function FeaturesSection({ copy }) {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    'min-h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
+                    'min-h-11 cursor-pointer rounded-full px-1.5 py-1.5 text-xs leading-tight sm:shrink-0 sm:whitespace-nowrap sm:px-4 sm:py-2 sm:text-sm font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
                     selected
                       ? 'bg-primary text-primary-foreground shadow-brand'
                       : 'text-muted-foreground hover:text-foreground',
@@ -128,7 +130,6 @@ export function FeaturesSection({ copy }) {
           </div>
         </div>
 
-        {/* Active Tab Panel */}
         <div
           id={`panel-${activeTab}`}
           role="tabpanel"
@@ -140,11 +141,18 @@ export function FeaturesSection({ copy }) {
             {currentCards.map((card, index) => {
               const Icon = currentIcons[index] ?? ClipboardList
               return (
-                <Card
-                  key={card.title}
-                  className="flex flex-col gap-3.5 border-border bg-card p-5 shadow-brand transition-colors duration-150 ease-out hover:border-brand-navy/30 motion-reduce:transition-none sm:p-6 dark:hover:border-foreground/25"
+                <motion.div
+                  key={`${activeTab}-${card.title}`}
+                  className="flex"
+                  initial={reduce ? false : { opacity: 0.35, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ ...ENTER, delay: (index % 3) * STAGGER }}
                 >
-                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-secondary text-brand-navy dark:text-brand-orange-light">
+                <Card
+                  className="group w-full gap-3.5 p-5 transition-[translate,box-shadow,border-color] duration-500 ease-glass hover:-translate-y-1 hover:border-brand-orange/50 hover:shadow-[0_24px_44px_-26px_rgb(4_41_90/0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
+                >
+                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-secondary text-brand-navy transition-[background-color,color,rotate] duration-500 ease-glass group-hover:-rotate-6 group-hover:bg-brand-orange-dark group-hover:text-white dark:text-brand-orange-light">
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-foreground">
@@ -154,14 +162,14 @@ export function FeaturesSection({ copy }) {
                     {card.description}
                   </p>
                 </Card>
+                </motion.div>
               )
             })}
           </div>
 
-          {/* "More for suppliers" strip */}
           {activeTab === 'suppliers' && (
-            <div className="rounded-xl border border-border bg-muted/50 p-5 sm:p-6">
-              <p className="mb-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <div className="glass rounded-3xl p-5 sm:p-6">
+              <p className="mb-4 font-display text-base font-bold text-foreground">
                 {features.moreSuppliersLabel}
               </p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5 lg:[&>*:last-child:nth-child(odd)]:col-span-1">

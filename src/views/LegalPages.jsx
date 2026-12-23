@@ -626,19 +626,19 @@ function resolveLanguage() {
 const SWITCH_LANG_HREF = (path, lang) => `${path}?lang=${lang}`
 
 export function LegalPage({ path, dark = false, onToggleDark }) {
-  const lang = useClientValue(resolveLanguage, null)
+  const lang = useClientValue(resolveLanguage, 'en')
+  const ready = useClientValue(() => true, false)
 
   useEffect(() => {
-    if (!lang) return
+    if (!ready) return
     document.documentElement.lang = lang
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, lang)
     } catch { /* storage unavailable */ }
-  }, [lang])
+  }, [lang, ready])
 
   const pages = PAGES[path]
   if (!pages) return null
-  if (!lang) return <div className="min-h-screen bg-background" />
 
   const page = pages[lang] ?? pages.en
   const otherLang = lang === 'en' ? 'hi' : 'en'

@@ -12,7 +12,7 @@ export default defineConfig([
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
       // shadcn/ui files export their variant helpers next to the component.
-      reactRefresh.configs.next({ allowExportNames: ['metadata', 'badgeVariants', 'buttonVariants'] }),
+      reactRefresh.configs.next({ allowExportNames: ['metadata', 'viewport', 'size', 'contentType', 'alt', 'badgeVariants', 'buttonVariants'] }),
     ],
     languageOptions: {
       // Next.js inlines process.env.NEXT_PUBLIC_* into client code.

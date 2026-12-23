@@ -4,15 +4,13 @@ import { useEffect } from 'react'
 import {
   ArrowUp,
   CheckCircle2,
-  Globe,
   Home,
   Mail,
-  Moon,
   ShieldCheck,
-  Sun,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Header } from '@/components/Header'
 import { Footer } from '@/components/landing/Footer'
 import { LANDING_COPY } from '@/data/landingContent'
 import { LEGAL_PAGE_PATHS } from '@/lib/legalPaths'
@@ -64,7 +62,6 @@ export function LegalPageLayout({
   cta,
 }) {
   const ui = SHARED_UI[lang] ?? SHARED_UI.en
-  const otherLang = lang === 'en' ? 'hi' : 'en'
   const homeHref = lang === 'hi' ? '/?lang=hi' : '/'
   const getPageHref = (p) => `${p}?lang=${lang}`
 
@@ -73,135 +70,34 @@ export function LegalPageLayout({
   }, [pageCopy.title])
 
   return (
-    <div lang={lang} className="min-h-screen bg-background text-foreground">
-      {/* Clean Sticky Header matching the home page */}
-      <header className="sticky top-0 z-40 border-t-2 border-t-brand-orange border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px] lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-          {/* Logo */}
-          <div className="flex items-center justify-start">
-            <a
-              href={homeHref}
-              aria-label={ui.homeLabel}
-              className="inline-flex shrink-0 items-center rounded-md py-1 outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <span className="inline-flex items-center rounded-md bg-white px-2 py-1 dark:border dark:border-border/80">
-                <img
-                  src="/logo.svg"
-                  alt="Supply Marg — Deliver Ease"
-                  className="h-9 w-auto object-contain sm:h-10"
-                />
-              </span>
-            </a>
-          </div>
+    <div lang={lang} className="min-h-screen text-foreground">
+      <Header
+        homeHref={homeHref}
+        language={lang}
+        onLanguageChange={(next) => window.location.assign(switchLangHref ?? `${activePath}?lang=${next}`)}
+        dark={dark}
+        onToggleDark={onToggleDark}
+      />
 
-          {/* Center Navigation (desktop) */}
-          <nav
-            aria-label={ui.navAria}
-            className="hidden items-center justify-center gap-1 lg:flex"
-          >
-            {LEGAL_PAGE_PATHS.map((p) => {
-              const active = p === activePath
-              return (
+      <section className="relative isolate overflow-hidden bg-brand-navy-dark pt-28 pb-10 text-white sm:pt-32 sm:pb-14">
+
+        <div className="page-container relative">
+          <div className="mx-auto max-w-4xl space-y-4">
+            <nav aria-label={ui.navAria} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {LEGAL_PAGE_PATHS.map((p) => (
                 <a
                   key={p}
                   href={getPageHref(p)}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={p === activePath ? 'page' : undefined}
                   className={cn(
-                    'whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                    active
-                      ? 'bg-primary font-semibold text-primary-foreground shadow-brand'
-                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                    'inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-4 text-center text-sm font-semibold focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none',
+                    p === activePath ? 'bg-white text-brand-navy' : 'glass glass-night text-white',
                   )}
                 >
                   {LEGAL_NAV_LABELS[p]?.[lang] ?? LEGAL_NAV_LABELS[p]?.en}
                 </a>
-              )
-            })}
-          </nav>
-
-          {/* Right Controls: Language + Theme */}
-          <div className="flex items-center justify-end gap-2">
-            <a
-              href={switchLangHref ?? `${activePath}?lang=${otherLang}`}
-              hrefLang={otherLang}
-              lang={otherLang}
-              aria-label={ui.switchLabel}
-              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-xs font-semibold text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-9"
-            >
-              <Globe className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              <span>{ui.switchTo}</span>
-            </a>
-
-            {onToggleDark && (
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                onClick={onToggleDark}
-                aria-label={dark ? ui.lightLabel : ui.darkLabel}
-                className="size-10 sm:size-9"
-              >
-                {dark ? (
-                  <Sun className="size-4 text-brand-orange-light" />
-                ) : (
-                  <Moon className="size-4 text-brand-navy" />
-                )}
-              </Button>
-            )}
-          </div>
-        </div>
-
-        {/* Navigation (mobile) */}
-        <nav
-          aria-label={ui.navAria}
-          className="page-container flex gap-1.5 overflow-x-auto border-t border-border/60 py-2 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {LEGAL_PAGE_PATHS.map((p) => {
-            const active = p === activePath
-            return (
-              <a
-                key={p}
-                href={getPageHref(p)}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
-                  active
-                    ? 'bg-secondary text-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                {LEGAL_NAV_LABELS[p]?.[lang] ?? LEGAL_NAV_LABELS[p]?.en}
-              </a>
-            )
-          })}
-        </nav>
-      </header>
-
-      {/* Premium Dark Navy Hero Band matching Home Page */}
-      <section className="relative isolate overflow-hidden bg-brand-navy-dark py-10 text-white sm:py-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.055]"
-          style={{
-            backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-brand-orange/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-20 size-72 rounded-full bg-brand-navy-light/55 blur-3xl"
-        />
-
-        <div className="page-container relative">
-          <div className="mx-auto max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-sm">
-              <span className="size-2 rounded-full bg-brand-orange-light" aria-hidden="true" />
-              <span>{pageCopy.eyebrow}</span>
-            </div>
+              ))}
+            </nav>
 
             <div className="space-y-2.5">
               <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -240,11 +136,9 @@ export function LegalPageLayout({
         </div>
       </section>
 
-      {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="page-container py-10 outline-none sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
-          {/* Clean Editorial Card */}
-          <Card className="divide-y divide-border overflow-hidden border-border bg-card shadow-brand">
+          <Card className="divide-y divide-border overflow-hidden">
             {pageCopy.sections.map((section) => (
               <section
                 key={section.id}
@@ -301,14 +195,9 @@ export function LegalPageLayout({
             ))}
           </Card>
 
-          {/* Bottom Navy Action Card */}
-          <Card className="overflow-hidden border-border bg-brand-navy p-6 text-white shadow-brand dark:bg-secondary dark:text-foreground sm:p-8">
+          <Card className="overflow-hidden glass-night bg-brand-navy p-6 text-white dark:bg-secondary dark:text-foreground sm:p-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-lg space-y-2">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-1 w-8 rounded-full bg-white/80 dark:bg-foreground/60" />
-                  <span className="h-1 w-3 rounded-full bg-brand-orange" />
-                </div>
                 <h2 className="font-display text-2xl font-bold">{cta.heading}</h2>
                 <p className="text-base leading-relaxed text-white/90 dark:text-foreground/85">
                   {cta.body}
@@ -351,7 +240,6 @@ export function LegalPageLayout({
             </div>
           </Card>
 
-          {/* Back to top */}
           <div className="flex justify-end">
             <button
               type="button"
