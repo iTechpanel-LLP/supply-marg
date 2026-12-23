@@ -326,7 +326,7 @@ export const LANDING_COPY = {
       accountDeletion: 'Account deletion',
       refund: 'Refund & Cancellation',
       support: 'Support',
-      copyright: '© 2026 iTechpanel LLP. Supply Marg is made in India by iTechpanel LLP.',
+      copyright: '© 2026 iTechpanel LLP · Made in India',
     },
   },
   hi: {
@@ -653,7 +653,7 @@ export const LANDING_COPY = {
       accountDeletion: 'अकाउंट डिलीट करें',
       refund: 'रिफ़ंड और रद्दीकरण',
       support: 'सहायता',
-      copyright: '© 2026 iTechpanel LLP. सप्लाई मार्ग भारत में iTechpanel LLP ने बनाया है।',
+      copyright: '© 2026 iTechpanel LLP · भारत में निर्मित',
     },
   },
 }
