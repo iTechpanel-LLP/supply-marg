@@ -111,7 +111,7 @@ export function Header({
       </a>
 
       {/* Shared page container keeps header edges locked to main content across all viewports */}
-      <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px] lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
+      <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
         {/* Left: Brand Logo */}
         <div className="flex min-w-0 items-center justify-start">
           <a
