@@ -6,7 +6,7 @@ export async function getItems(lang) {
   try {
     const data = await fetchPublic('/deliverable-items', lang, AbortSignal.timeout(5000), { next: { revalidate: 3600 } })
     if (!Array.isArray(data?.items)) return null
-    return data.items.map(({ id, name, unit, image }) => ({ id, name, unit, image }))
+    return data.items.map(({ id, name, image }) => ({ id, name, image }))
   } catch {
     return null
   }

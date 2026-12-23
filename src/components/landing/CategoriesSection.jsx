@@ -95,9 +95,8 @@ export function CategoriesSection({ copy, language, serverItems, serverLanguage 
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
                 <div key={i} className="flex items-center gap-3.5 bg-card/40 p-4">
                   <Skeleton className="size-12 shrink-0 rounded-lg" />
-                  <div className="min-w-0 flex-1 space-y-2">
+                  <div className="min-w-0 flex-1">
                     <Skeleton className="h-4 w-3/4" />
-                    <Skeleton className="h-4 w-14 rounded-full" />
                   </div>
                 </div>
               ))}
@@ -163,15 +162,10 @@ export function CategoriesSection({ copy, language, serverItems, serverLanguage 
                         </div>
                       )}
                     </div>
-                    <div className="min-w-0 space-y-1.5">
+                    <div className="min-w-0">
                       <p className="line-clamp-2 font-display text-sm font-bold leading-snug text-foreground">
                         {item.name}
                       </p>
-                      {item.unit && (
-                        <span className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
-                          {item.unit}
-                        </span>
-                      )}
                     </div>
                   </motion.li>
                 )
