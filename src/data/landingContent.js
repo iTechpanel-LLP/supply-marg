@@ -178,6 +178,7 @@ export const LANDING_COPY = {
       allCategories: 'All',
       privacyNote: 'Phone numbers stay private until your supplier accepts your request.',
       connectBtn: 'Connect',
+      requestedBtn: 'Request sent',
       emptyTitle: 'No suppliers in your area yet.',
       emptyBody: 'Tell us where you are and we will notify you when one joins.',
       notifyBtn: 'Notify me',
@@ -278,6 +279,14 @@ export const LANDING_COPY = {
       empty: 'No questions published yet.',
       heading: 'Frequently asked questions',
       subtitle: 'Quick answers for suppliers, households and delivery staff.',
+      // Buying questions, shown before the ones published from the admin.
+      buying: [
+        { id: 'buy-free', question: 'Is Supply Marg free for customers?', answer: 'Yes. Customers never pay Supply Marg. They pay only their supplier for what is delivered.' },
+        { id: 'buy-money', question: 'Do you hold my money?', answer: 'No. Customers pay suppliers directly, for example by UPI. Supply Marg only records the payment.' },
+        { id: 'buy-data', question: 'Is my data safe?', answer: 'We do not sell personal data. Sign-in uses a one-time password, and you can delete your account at any time. The Privacy Policy has the details.' },
+        { id: 'buy-language', question: 'Which languages can I use?', answer: 'English and Hindi.' },
+        { id: 'buy-cancel', question: 'How do I cancel a paid plan?', answer: 'A paid plan runs until its end date, with no refund for unused days. A plan that has not started can be cancelled for a full refund. See the Refund & Cancellation Policy.' },
+      ],
       items: [
         {
           q: 'Who can use Supply Marg?',
@@ -335,7 +344,7 @@ export const LANDING_COPY = {
       cityLabel: 'City',
       cityPlaceholder: 'e.g. Pune…',
       messageLabel: 'Message',
-      messagePlaceholder: 'Tell us about your route or question…',
+      messagePlaceholder: 'Your question, your route, or an item you want added to our list…',
       submit: 'Get early access',
       submitting: 'Sending…',
       successTitle: 'Enquiry received!',
@@ -354,7 +363,7 @@ export const LANDING_COPY = {
       accountDeletion: 'Account deletion',
       refund: 'Refund & Cancellation',
       support: 'Support',
-      copyright: '© 2026 iTechpanel LLP. Supply Marg is made by iTechpanel LLP.',
+      copyright: '© 2026 iTechpanel LLP. Supply Marg is made in India by iTechpanel LLP.',
     },
   },
   hi: {
@@ -533,6 +542,7 @@ export const LANDING_COPY = {
       allCategories: 'सभी',
       privacyNote: 'सप्लायर द्वारा रिक्वेस्ट स्वीकार करने तक फोन नंबर निजी रहते हैं।',
       connectBtn: 'जुड़ें',
+      requestedBtn: 'रिक्वेस्ट भेजी गई',
       emptyTitle: 'अभी आपके इलाके में कोई सप्लायर नहीं है।',
       emptyBody: 'हमें अपना इलाका बताएँ, नया सप्लायर जुड़ते ही हम आपको सूचना देंगे।',
       notifyBtn: 'मुझे सूचित करें',
@@ -633,6 +643,13 @@ export const LANDING_COPY = {
       empty: 'अभी कोई प्रश्न प्रकाशित नहीं है।',
       heading: 'अक्सर पूछे जाने वाले सवाल',
       subtitle: 'सप्लायर्स, ग्राहकों और डिलीवरी स्टाफ के लिए त्वरित उत्तर।',
+      buying: [
+        { id: 'buy-free', question: 'क्या सप्लाई मार्ग ग्राहकों के लिए मुफ़्त है?', answer: 'हाँ। ग्राहक सप्लाई मार्ग को कभी भुगतान नहीं करते। वे केवल अपने सप्लायर को मिले सामान का पैसा देते हैं।' },
+        { id: 'buy-money', question: 'क्या आप मेरा पैसा अपने पास रखते हैं?', answer: 'नहीं। ग्राहक सीधे सप्लायर को भुगतान करते हैं, जैसे UPI से। सप्लाई मार्ग केवल भुगतान का रिकॉर्ड रखता है।' },
+        { id: 'buy-data', question: 'क्या मेरा डेटा सुरक्षित है?', answer: 'हम व्यक्तिगत डेटा नहीं बेचते। साइन-इन वन-टाइम पासवर्ड से होता है और आप कभी भी अपना खाता हटा सकते हैं। पूरी जानकारी गोपनीयता नीति में है।' },
+        { id: 'buy-language', question: 'कौन सी भाषाएँ उपलब्ध हैं?', answer: 'अंग्रेज़ी और हिन्दी।' },
+        { id: 'buy-cancel', question: 'पेड प्लान कैसे रद्द करें?', answer: 'पेड प्लान अपनी अंतिम तारीख तक चलता है और बचे दिनों का रिफ़ंड नहीं मिलता। जो प्लान शुरू नहीं हुआ, उसे रद्द करने पर पूरा रिफ़ंड मिलता है। रिफ़ंड और रद्दीकरण नीति देखें।' },
+      ],
       items: [
         {
           q: 'सप्लाई मार्ग का उपयोग कौन कर सकता है?',
@@ -690,7 +707,7 @@ export const LANDING_COPY = {
       cityLabel: 'शहर',
       cityPlaceholder: 'जैसे पुणे…',
       messageLabel: 'संदेश',
-      messagePlaceholder: 'अपने रूट या सवाल के बारे में बताएँ…',
+      messagePlaceholder: 'आपका सवाल, रूट, या सूची में जोड़ने के लिए कोई आइटम…',
       submit: 'पहले एक्सेस पाएँ',
       submitting: 'भेजा जा रहा है…',
       successTitle: 'संदेश प्राप्त हुआ!',
@@ -709,7 +726,7 @@ export const LANDING_COPY = {
       accountDeletion: 'अकाउंट डिलीट करें',
       refund: 'रिफ़ंड और रद्दीकरण',
       support: 'सहायता',
-      copyright: '© 2026 iTechpanel LLP. सप्लाई मार्ग iTechpanel LLP का ऐप है।',
+      copyright: '© 2026 iTechpanel LLP. सप्लाई मार्ग भारत में iTechpanel LLP ने बनाया है।',
     },
   },
 }

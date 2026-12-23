@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { track } from '@vercel/analytics'
 import { Header } from '@/components/Header'
 import { ScreensSection } from '@/components/landing/ScreensSection'
 import { HeroSection } from '@/components/landing/HeroSection'
@@ -23,11 +24,11 @@ import { getInitialDark } from '@/lib/theme'
 
 const NAV_SECTION_IDS = ['how', 'features', 'faq', 'contact']
 
-export default function App() {
+export default function App({ initialLanguage: pageLanguage = 'en' }) {
   const [darkChoice, setDarkChoice] = useState(null)
   const [languageChoice, setLanguage] = useState(null)
   const initialDark = useClientValue(getInitialDark, false)
-  const initialLanguage = useClientValue(getInitialLanguage, 'en')
+  const initialLanguage = useClientValue(getInitialLanguage, pageLanguage)
   const hydrated = useClientValue(() => true, false)
   const dark = darkChoice ?? initialDark
   const language = languageChoice ?? initialLanguage
@@ -93,12 +94,16 @@ export default function App() {
   return (
     <div
       id="top"
+      lang={language}
       className="min-h-dvh overflow-x-clip pb-20 text-foreground transition-colors md:pb-0"
     >
       <ScrollBar />
       <Header
         language={language}
-        onLanguageChange={setLanguage}
+        onLanguageChange={(next) => {
+          track('language_switch', { to: next })
+          setLanguage(next)
+        }}
         dark={dark}
         onToggleDark={() => setDarkChoice(!dark)}
         activeSection={activeSection}

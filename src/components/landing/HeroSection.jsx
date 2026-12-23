@@ -73,7 +73,7 @@ export function HeroSection({ copy }) {
           <div className={`absolute top-[8%] translate-x-[70%] scale-90 ${PHONE}`}>
             <PhoneFrame src="/images/app/c-home.jpg" alt={screens.customer.items[0].title} eager />
           </div>
-          <PhoneFrame src="/images/app/home.jpg" alt={screenAlt(screens, 'home')} className={`relative self-start ${PHONE}`} eager />
+          <PhoneFrame src="/images/app/home.jpg" alt={screenAlt(screens, 'home')} className={`relative self-start ${PHONE}`} eager main />
         </div>
       </div>
     </section>

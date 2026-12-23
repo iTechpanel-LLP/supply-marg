@@ -64,6 +64,9 @@ export function FaqSection({ copy, language }) {
   const [role, setRole] = useState('supplier')
   const [openIndex, setOpenIndex] = useState(0)
   const { status, data: faqs, retry } = usePublicData(fetchPublicFaqs, `${role}|${language}`)
+  // Customers do not subscribe, so the cancellation question is for suppliers only.
+  const buying = faq.buying.filter((item) => role === 'supplier' || item.id !== 'buy-cancel')
+  const questions = [...buying, ...(faqs ?? [])]
   const tabLabel = { supplier: faq.supplierTab, customer: faq.customerTab }
 
   return (
@@ -102,36 +105,31 @@ export function FaqSection({ copy, language }) {
           </div>
 
           <div className="lg:col-span-7">
+            <ul className="space-y-3">
+              {questions.map((item, index) => (
+                <FaqItem
+                  key={`${role}-${item.id}`}
+                  id={`faq-${role}-${index}`}
+                  item={item}
+                  index={index}
+                  open={openIndex === index}
+                  onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
+                />
+              ))}
+            </ul>
             {status === 'loading' && (
-              <div className="space-y-3" role="status">
+              <div className="mt-3 space-y-3" role="status">
                 <span className="sr-only">{faq.loading}</span>
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="glass flex min-h-18 items-center rounded-3xl px-6">
-                    <Skeleton className="h-4 w-3/4" />
-                  </div>
-                ))}
+                <div className="glass flex min-h-18 items-center rounded-3xl px-6">
+                  <Skeleton className="h-4 w-3/4" />
+                </div>
               </div>
             )}
             {status === 'error' && (
-              <div role="alert" className="flex flex-wrap items-center justify-between gap-3 text-sm">
+              <div role="alert" className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <p className="text-destructive">{faq.loadError}</p>
                 <Button type="button" variant="outline" size="sm" onClick={retry}>{faq.retry}</Button>
               </div>
-            )}
-            {status === 'ready' && faqs.length === 0 && <p className="text-sm text-muted-foreground">{faq.empty}</p>}
-            {status === 'ready' && (
-              <ul className="space-y-3">
-                {faqs.map((item, index) => (
-                  <FaqItem
-                    key={`${role}-${item.id}`}
-                    id={`faq-${role}-${index}`}
-                    item={item}
-                    index={index}
-                    open={openIndex === index}
-                    onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
-                  />
-                ))}
-              </ul>
             )}
           </div>
         </div>

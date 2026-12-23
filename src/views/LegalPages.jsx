@@ -86,6 +86,7 @@ const PAGES = {
             'While your account is active, we keep your data to run the service.',
             'Transaction, invoice, and delivery records may be retained as needed for accounting, tax, and dispute resolution.',
             'Security and sign-in logs are kept only as long as needed to protect accounts.',
+            'The Account deletion page lists what is removed and what is kept after you delete your account.',
           ],
         },
         {
@@ -184,6 +185,7 @@ const PAGES = {
             'जब तक आपका खाता सक्रिय है, सेवा चलाने के लिए आपका डेटा सुरक्षित रखा जाता है।',
             'लेखा, कर और विवाद समाधान के लिए आवश्यक लेन-देन, इनवॉइस और डिलीवरी रिकॉर्ड रखे जा सकते हैं।',
             'सुरक्षा और साइन-इन लॉग केवल खाते की सुरक्षा के लिए आवश्यक समय तक रखे जाते हैं।',
+            'खाता हटाने के बाद क्या हटता है और क्या रहता है, यह खाता हटाएँ पृष्ठ पर लिखा है।',
           ],
         },
         {

@@ -29,6 +29,9 @@ export const SCREENSHOTS = [
   '/images/app/role.jpg',
 ]
 
+// hreflang alternates for the home page.
+export const HOME_LANGUAGES = { en: '/', hi: '/?lang=hi', 'x-default': '/' }
+
 export const HOME_TITLE = 'Supply Marg — Daily deliveries, billed and tracked in one app'
 export const HOME_DESCRIPTION =
   'Delivery and billing app for milk, newspaper, tiffin, water jar, bread, fruit and flower vendors in India. Record deliveries, send bills, track payments.'
