@@ -113,7 +113,7 @@ export default function App() {
         activeSection={activeSection}
       />
 
-      <main id="main-content" tabIndex={-1} className="pt-16 outline-none sm:pt-[72px]">
+      <main id="main-content" tabIndex={-1} className="pt-[68px] outline-none sm:pt-[76px]">
         <HeroSection copy={copy} />
         <FeaturesSection copy={copy} />
         <HowItWorksSection copy={copy} />
