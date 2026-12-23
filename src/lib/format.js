@@ -12,7 +12,3 @@ export function formatInr(amount) {
 export function toMobileDigits(value = '') {
   return value.replace(/\D/g, '')
 }
-
-export function isValidMobile(value = '') {
-  return toMobileDigits(value).length === 10
-}
