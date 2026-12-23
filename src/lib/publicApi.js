@@ -34,7 +34,13 @@ export async function fetchPublicPlans(lang, signal) {
   return Array.isArray(data?.plans) ? data.plans : []
 }
 
-export async function fetchPublicItems(lang, signal) {
-  const data = await fetchPublic('/deliverable-items', lang, signal)
-  return Array.isArray(data?.items) ? data.items : []
+// The marquee, the hero scene and the catalogue share one request per language.
+const itemRequests = new Map()
+export function fetchPublicItems(lang) {
+  if (!itemRequests.has(lang)) {
+    const request = fetchPublic('/deliverable-items', lang).then((data) => (Array.isArray(data?.items) ? data.items : []))
+    request.catch(() => itemRequests.delete(lang))
+    itemRequests.set(lang, request)
+  }
+  return itemRequests.get(lang)
 }

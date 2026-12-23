@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
+import { ScreensSection } from '@/components/landing/ScreensSection'
 import { HeroSection } from '@/components/landing/HeroSection'
+import { CustomerSection } from '@/components/landing/CustomerSection'
+import { ScrollBar } from '@/components/landing/ScrollBar'
+import { VendorMarquee } from '@/components/landing/VendorMarquee'
+import { StatementSection } from '@/components/landing/StatementSection'
 import { FeaturesSection } from '@/components/landing/FeaturesSection'
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
 import { CategoriesSection } from '@/components/landing/CategoriesSection'
@@ -14,23 +19,12 @@ import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { MobileStickyCta } from '@/components/landing/MobileStickyCta'
 import { LANDING_COPY } from '@/data/landingContent'
+import { useReveal } from '@/hooks/useReveal'
 import { useClientValue } from '@/hooks/useClientValue'
+import { getInitialLanguage } from '@/lib/language'
 import { getInitialDark } from '@/lib/theme'
 
 const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'how', 'pricing', 'faq', 'contact']
-
-// ?lang= wins, then saved choice, then device language.
-function getInitialLanguage() {
-  if (typeof window === 'undefined') return 'en'
-  const param = new URLSearchParams(window.location.search).get('lang')
-  if (param === 'en' || param === 'hi') return param
-  try {
-    const saved = window.localStorage.getItem('sm-lang')
-    if (saved === 'en' || saved === 'hi') return saved
-  } catch { /* storage unavailable */ }
-  const preferred = (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase()
-  return preferred.startsWith('hi') ? 'hi' : 'en'
-}
 
 export default function App() {
   const [darkChoice, setDarkChoice] = useState(null)
@@ -43,6 +37,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('')
 
   const copy = LANDING_COPY[language] ?? LANDING_COPY.en
+  useReveal()
 
   useEffect(() => {
     if (!hydrated) return
@@ -94,8 +89,9 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen overflow-x-clip bg-background pb-20 text-foreground transition-colors md:pb-0"
+      className="min-h-dvh overflow-x-clip pb-20 text-foreground transition-colors md:pb-0"
     >
+      <ScrollBar />
       <Header
         language={language}
         onLanguageChange={setLanguage}
@@ -104,8 +100,12 @@ export default function App() {
         activeSection={activeSection}
       />
 
-      <main id="main-content" tabIndex={-1} className="pt-[68px] outline-none sm:pt-[76px]">
+      <main id="main-content" tabIndex={-1} className="home-main pt-16 outline-none sm:pt-[72px]">
         <HeroSection copy={copy} />
+        <StatementSection copy={copy} />
+        <VendorMarquee language={language} />
+        <ScreensSection copy={copy} />
+        <CustomerSection copy={copy} />
         <FeaturesSection copy={copy} />
         <HowItWorksSection copy={copy} />
         <CategoriesSection copy={copy} language={language} />

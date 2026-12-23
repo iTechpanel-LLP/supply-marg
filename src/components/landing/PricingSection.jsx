@@ -1,3 +1,6 @@
+import { Segmented } from '@/components/ui/segmented'
+import { motion, useReducedMotion } from 'motion/react'
+import { EASE, ENTER, STAGGER } from '@/lib/motion'
 import { useState } from 'react'
 import { Check, Info } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -10,18 +13,22 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { formatInr } from '@/lib/format'
 
 export function PricingSection({ copy, language }) {
+  const reduce = useReducedMotion()
   const { pricing } = copy
   const [billingCycle, setBillingCycle] = useState('monthly')
   const { status, data, retry } = usePublicData(fetchPublicPlans, language)
   const plans = (data ?? []).filter(
     (plan) => plan.billingCycle === billingCycle || plan.billingCycle === 'both',
   )
+  // The free trial first, then cheapest to dearest at the price shown for this billing cycle.
+  const price = (plan) => (plan.isTrial ? -1 : (plan.pricing?.[billingCycle]?.price ?? plan.salePrice ?? Number.MAX_SAFE_INTEGER))
+  plans.sort((a, b) => price(a) - price(b))
 
   return (
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="scroll-mt-20 border-b border-border bg-background py-14 sm:py-16"
+      className="scroll-mt-20 py-14 sm:py-20"
     >
       <div className="page-container space-y-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -37,42 +44,15 @@ export function PricingSection({ copy, language }) {
             </p>
           </div>
 
-          {/* Monthly / Yearly Toggle */}
-          <div
-            role="group"
-            aria-label={`${pricing.monthlyLabel} / ${pricing.yearlyLabel}`}
-            className="inline-flex w-fit items-center rounded-lg border border-border bg-muted p-1"
-          >
-            <button
-              type="button"
-              aria-pressed={billingCycle === 'monthly'}
-              onClick={() => setBillingCycle('monthly')}
-              className={cn(
-                'min-h-9 cursor-pointer rounded-md px-4 text-sm font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
-                billingCycle === 'monthly'
-                  ? 'bg-primary text-primary-foreground shadow-brand'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {pricing.monthlyLabel}
-            </button>
-            <button
-              type="button"
-              aria-pressed={billingCycle === 'yearly'}
-              onClick={() => setBillingCycle('yearly')}
-              className={cn(
-                'min-h-9 cursor-pointer rounded-md px-4 text-sm font-semibold outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted',
-                billingCycle === 'yearly'
-                  ? 'bg-primary text-primary-foreground shadow-brand'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              <span>{pricing.yearlyLabel}</span>
-            </button>
-          </div>
+          <Segmented
+            label={`${pricing.monthlyLabel} / ${pricing.yearlyLabel}`}
+            options={[{ value: 'monthly', label: pricing.monthlyLabel }, { value: 'yearly', label: pricing.yearlyLabel }]}
+            value={billingCycle}
+            onChange={setBillingCycle}
+            className="w-full max-w-xs"
+          />
         </div>
 
-        {/* Customer Free Banner */}
         <div className="flex items-start gap-3 rounded-xl border border-border bg-brand-orange-soft px-4 py-3.5 text-sm text-brand-navy dark:bg-secondary dark:text-foreground sm:px-5">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <p className="font-medium">{pricing.customerFreeNote}</p>
@@ -82,7 +62,7 @@ export function PricingSection({ copy, language }) {
           <div role="status" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <span className="sr-only">{pricing.loading}</span>
             {[0, 1, 2].map((i) => (
-              <div key={i} className="space-y-5 rounded-xl border border-border bg-card p-6 sm:p-8">
+              <div key={i} className="space-y-5 glass rounded-3xl p-6 sm:p-8">
                 <Skeleton className="h-6 w-1/2" />
                 <Skeleton className="h-4 w-4/5" />
                 <Skeleton className="h-10 w-2/5" />
@@ -106,9 +86,8 @@ export function PricingSection({ copy, language }) {
           <p className="text-sm text-muted-foreground">{pricing.empty}</p>
         )}
 
-        {/* Plan Cards (live from API) */}
-        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {plans.map((plan) => {
+        <ul className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${plans.length === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-3'}`}>
+          {plans.map((plan, order) => {
             const priceSuffix = billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth
             const cyclePricing =
               billingCycle === 'yearly' ? plan.pricing?.yearly : plan.pricing?.monthly
@@ -120,12 +99,19 @@ export function PricingSection({ copy, language }) {
               billingCycle === 'yearly' ? (cyclePricing?.savePercentage ?? 0) : 0
 
             return (
-              <li key={plan.id} className="flex">
+              <motion.li
+                key={plan.id}
+                className={cn('flex', plan.recommended && 'xl:-mt-4 xl:mb-4')}
+                initial={reduce ? false : { opacity: 0.35, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...ENTER, delay: order * STAGGER }}
+              >
                 <Card
                   className={cn(
-                    'relative flex w-full flex-col justify-between gap-6 border bg-card p-6 shadow-brand transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8',
+                    'relative flex w-full flex-col justify-between gap-6 p-6 transition-[translate,box-shadow] duration-500 ease-glass hover:-translate-y-2 hover:shadow-[0_30px_60px_-30px_rgb(4_41_90/0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8',
                     plan.recommended
-                      ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 dark:bg-secondary/35'
+                      ? 'border-2 border-brand-orange-dark bg-brand-orange-soft/25 shadow-[0_30px_70px_-28px_rgb(233_87_13/0.6)] dark:bg-secondary/35'
                       : 'border-border hover:border-brand-navy/30 dark:hover:border-foreground/25',
                   )}
                 >
@@ -147,16 +133,21 @@ export function PricingSection({ copy, language }) {
                     <p className="text-sm leading-relaxed text-muted-foreground">{plan.description}</p>
                   )}
 
-                  {/* Price Row */}
                   <div className="space-y-1">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-3xl font-extrabold tabular-nums text-foreground sm:text-4xl">
+                      <motion.span
+                        key={billingCycle}
+                        className="font-display text-4xl font-extrabold tabular-nums text-foreground"
+                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, ease: EASE }}
+                      >
                         {displayPrice === 0
                           ? pricing.freeLabel
                           : displayPrice != null
                             ? formatInr(displayPrice)
                             : '—'}
-                      </span>
+                      </motion.span>
                       {displayPrice > 0 && (
                         <span className="text-sm font-medium text-muted-foreground">{priceSuffix}</span>
                       )}
@@ -177,7 +168,6 @@ export function PricingSection({ copy, language }) {
                     )}
                   </div>
 
-                  {/* Limits Pill Strip */}
                   <div className="flex flex-wrap gap-2 border-y border-border py-3 text-xs font-semibold text-foreground">
                     <span className="rounded-md bg-secondary px-2.5 py-1">
                       {plan.limits?.customers ?? pricing.unlimitedLabel} {pricing.customersLabel}
@@ -187,7 +177,6 @@ export function PricingSection({ copy, language }) {
                     </span>
                   </div>
 
-                  {/* Feature List */}
                   <ul className="space-y-2.5 text-sm text-foreground">
                     {(plan.features ?? []).map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
@@ -210,12 +199,12 @@ export function PricingSection({ copy, language }) {
                   )}
                   variant={plan.recommended ? 'default' : 'outline'}
                 >
-                  <a href="#contact">
+                  <a href="#download">
                     {plan.isTrial ? pricing.trialCta : pricing.choosePlanCta}
                   </a>
                 </Button>
                 </Card>
-              </li>
+              </motion.li>
             )
           })}
         </ul>

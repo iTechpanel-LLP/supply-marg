@@ -52,7 +52,7 @@ export function ProductRequestForm({ copy }) {
   ])
 
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+    <div className="space-y-4 glass rounded-3xl p-5 sm:p-6">
       <div className="space-y-1">
         <h3 className="font-display text-lg font-bold text-foreground">
           {categories.requestHeading}
