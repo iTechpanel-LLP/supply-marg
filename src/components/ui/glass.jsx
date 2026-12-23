@@ -12,6 +12,7 @@ export function Glass({ as: Tag = 'div', night = false, className, ...props }) {
 export function GlassRoot() {
   useEffect(() => {
     const move = (event) => {
+      if (event.pointerType !== 'mouse') return // no hover on touch, so nothing to follow
       // Every pane under the pointer, so a card around a glass button is not left stale.
       let pane = event.target.closest?.('.glass')
       while (pane) {

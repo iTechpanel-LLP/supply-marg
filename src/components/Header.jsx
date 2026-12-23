@@ -121,7 +121,7 @@ export function Header({
       <div className="page-container flex h-16 items-center sm:h-[72px]">
         <Glass
           className={cn(
-            'glass-bar flex h-14 w-full items-center justify-between gap-4 rounded-full px-[5px] sm:h-[60px] sm:px-[7px] xl:px-[9px] xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-6',
+            'glass-bar flex h-14 w-full items-center justify-between gap-4 rounded-full px-[5px] sm:h-[60px] sm:px-[7px] xl:px-[9px] xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-3 2xl:gap-6',
             scrolled && 'shadow-[0_12px_30px_-12px_rgb(4_41_90/0.35)]',
           )}
         >
@@ -148,7 +148,7 @@ export function Header({
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:px-3.5',
+                  'whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.875rem] font-medium outline-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background 2xl:px-3.5',
                   isActive
                     ? 'bg-primary font-semibold text-primary-foreground shadow-brand'
                     : 'text-foreground/80 hover:bg-secondary hover:text-foreground',

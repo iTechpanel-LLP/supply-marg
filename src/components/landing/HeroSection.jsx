@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button'
 import { screenAlt } from '@/lib/screens'
 
 const PHONE = 'w-[min(58vw,19rem,36dvh)]'
-const EASE = [0.16, 1, 0.3, 1]
 
 export function HeroSection({ copy }) {
   const { hero, screens } = copy
@@ -37,11 +36,11 @@ export function HeroSection({ copy }) {
   const leftTurn = useTransform(p, [0, 1], [0, 24])
   const rightTurn = useTransform(p, [0, 1], [0, -24])
 
-  const enter = (delay) =>
-    reduce ? {} : { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease: EASE } }
+  // CSS, not JavaScript, so the text shows before the app has loaded.
+  const enter = (delay) => ({ style: { animationDelay: `${delay}s` } })
 
   return (
-    <section ref={ref} id="hero" data-own aria-labelledby="hero-heading" className="bg-night relative -mt-16 h-[230dvh] text-white sm:-mt-[72px]">
+    <section ref={ref} id="hero" data-own aria-labelledby="hero-heading" className="bg-night relative -mt-16 h-[180dvh] text-white sm:-mt-[72px]">
       <div className="pin-screen flex flex-col items-center">
         <HeroScene />
         {!reduce && (
@@ -60,27 +59,27 @@ export function HeroSection({ copy }) {
           className="page-container relative flex flex-col items-center pt-8 text-center sm:pt-12"
           style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}
         >
-          <motion.p {...enter(0)} className="text-base font-semibold text-brand-orange-light sm:text-xl">
+          <p {...enter(0)} className="rise text-base font-semibold text-brand-orange-light sm:text-xl">
             {hero.badge}
-          </motion.p>
+          </p>
           <h1 id="hero-heading" className="headline-xl mt-3 max-w-5xl font-display" aria-label={hero.title}>
             {hero.title.split(' ').map((word, index) => (
-              <motion.span key={`${word}-${index}`} aria-hidden="true" className="inline-block pr-[0.22em]" {...enter(0.1 + index * 0.07)}>
+              <span key={`${word}-${index}`} aria-hidden="true" className="rise inline-block pr-[0.22em]" {...enter(index * 0.04)}>
                 {word}
-              </motion.span>
+              </span>
             ))}
           </h1>
-          <motion.p {...enter(0.55)} className="mt-4 hidden max-w-2xl text-lg leading-relaxed text-white/75 sm:block">
+          <p {...enter(0.3)} className="rise mt-4 hidden max-w-2xl text-lg leading-relaxed text-white/75 sm:[@media(min-height:501px)]:block">
             {hero.subtitle}
-          </motion.p>
-          <motion.div {...enter(0.65)} className="mt-6 flex flex-wrap justify-center gap-3">
+          </p>
+          <div {...enter(0.35)} className="rise mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="min-h-11 bg-brand-orange-dark text-white shadow-lg shadow-brand-orange/40 hover:bg-brand-orange">
               <a href="#pricing">{hero.primaryCta}</a>
             </Button>
             <Button asChild size="lg" variant="ghost" className="glass glass-night min-h-11 text-white hover:text-white">
               <a href="#for-customers">{hero.secondaryCta}</a>
             </Button>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* The phones start low, then rise to the centre and fan out as the headline leaves. */}

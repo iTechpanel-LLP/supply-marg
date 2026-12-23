@@ -24,7 +24,7 @@ import { useClientValue } from '@/hooks/useClientValue'
 import { getInitialLanguage } from '@/lib/language'
 import { getInitialDark } from '@/lib/theme'
 
-const OBSERVED_SECTION_IDS = ['features', 'suppliers', 'how', 'pricing', 'faq', 'contact']
+const NAV_SECTION_IDS = ['features', 'how', 'pricing', 'faq', 'contact']
 
 export default function App() {
   const [darkChoice, setDarkChoice] = useState(null)
@@ -63,27 +63,34 @@ export default function App() {
     } catch { /* history unavailable */ }
   }, [language, hydrated])
 
+  // The lit menu item is the section under a line 35% down the screen, or none between menu sections.
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id)
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
-    )
-
-    for (const id of OBSERVED_SECTION_IDS) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * 0.35
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const current = NAV_SECTION_IDS.find((id) => {
+        const box = document.getElementById(id)?.getBoundingClientRect()
+        return box && box.top <= line && box.bottom > line
+      })
+      setActiveSection(atBottom ? 'contact' : (current ?? ''))
+    }
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update)
     }
 
-    return () => observer.disconnect()
+    // Content that loads late moves sections without any scrolling.
+    const observer = new ResizeObserver(schedule)
+    observer.observe(document.body)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
   }, [])
 
   return (
