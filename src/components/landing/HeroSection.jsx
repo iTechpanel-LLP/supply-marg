@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { Pause, Play } from 'lucide-react'
+import { Check, Pause, Play } from 'lucide-react'
 import { HeroScene } from '@/components/landing/HeroScene'
 import { PhoneFrame } from '@/components/landing/PhoneFrame'
 import { Button } from '@/components/ui/button'
 import { screenAlt } from '@/lib/screens'
 
-const PHONE = 'w-[min(58vw,19rem,36dvh)]'
+const PHONE = 'w-[min(66vw,19rem,38dvh)] sm:w-[min(58vw,19rem,36dvh)]'
 
 export function HeroSection({ copy }) {
   const { hero, screens } = copy
@@ -52,7 +52,7 @@ export function HeroSection({ copy }) {
           <p {...enter(0.3)} className="rise mt-4 hidden max-w-2xl text-lg leading-relaxed text-white/75 sm:[@media(min-height:501px)]:block">
             {hero.subtitle}
           </p>
-          <div {...enter(0.35)} className="rise mt-6 flex flex-wrap justify-center gap-3">
+          <div {...enter(0.35)} className="rise mt-6 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
             <Button asChild size="lg" className="min-h-11 bg-brand-orange-dark text-white shadow-lg shadow-brand-orange/40 hover:bg-brand-orange">
               <a href="#contact">{hero.primaryCta}</a>
             </Button>
@@ -60,20 +60,27 @@ export function HeroSection({ copy }) {
               <a href="#for-customers">{hero.secondaryCta}</a>
             </Button>
           </div>
-          <p {...enter(0.4)} className="rise mt-4 text-sm font-medium text-white/80">
-            {hero.trustLine}
-          </p>
+          <ul {...enter(0.4)} className="rise mt-5 flex flex-col items-center gap-2 text-sm font-medium text-white/85 sm:flex-row sm:gap-5">
+            {hero.trustLine.split(' · ').map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <Check className="size-4 shrink-0 text-brand-orange-light" aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* The phones run off the bottom edge of the section. */}
-        <div className="relative mt-8 flex h-56 w-full justify-center sm:h-80">
-          <div className={`absolute top-[8%] -translate-x-[70%] scale-90 ${PHONE}`}>
+        <div className="relative mt-8 flex h-72 w-full justify-center sm:h-80">
+          <div className={`absolute top-[8%] hidden -translate-x-[70%] sm:block scale-90 ${PHONE}`}>
             <PhoneFrame src="/images/app/products.jpg" alt={screenAlt(screens, 'products')} eager />
           </div>
-          <div className={`absolute top-[8%] translate-x-[70%] scale-90 ${PHONE}`}>
+          <div className={`absolute top-[8%] hidden translate-x-[70%] sm:block scale-90 ${PHONE}`}>
             <PhoneFrame src="/images/app/c-home.jpg" alt={screens.customer.items[0].title} eager />
           </div>
           <PhoneFrame src="/images/app/home.jpg" alt={screenAlt(screens, 'home')} className={`relative self-start ${PHONE}`} eager main />
+          {/* Fades the cut-off phones into the next section. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy-dark to-transparent" aria-hidden="true" />
         </div>
       </div>
     </section>

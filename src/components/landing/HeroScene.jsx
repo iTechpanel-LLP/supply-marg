@@ -204,5 +204,5 @@ export function HeroScene() {
     }
   }, [])
 
-  return <div ref={host} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+  return <div ref={host} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block" />
 }
