@@ -631,6 +631,9 @@ export function LegalPage({ path, dark = false, onToggleDark }) {
     const resolved = resolveLanguage()
     setLang(resolved)
     document.documentElement.lang = resolved
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, resolved)
+    } catch { /* storage unavailable */ }
   }, [path])
 
   const pages = PAGES[path]

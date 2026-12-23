@@ -112,7 +112,8 @@ export function PricingSection({ copy, language }) {
             const priceSuffix = billingCycle === 'yearly' ? pricing.perYear : pricing.perMonth
             const cyclePricing =
               billingCycle === 'yearly' ? plan.pricing?.yearly : plan.pricing?.monthly
-            const displayPrice = plan.isTrial ? 0 : (cyclePricing?.price ?? plan.salePrice ?? null)
+            const displayPrice =
+              cyclePricing?.price ?? plan.salePrice ?? (plan.isTrial ? 0 : null)
             const perMonthPrice =
               billingCycle === 'yearly' ? (cyclePricing?.perMonthPrice ?? null) : null
             const savePercentage =
@@ -168,7 +169,7 @@ export function PricingSection({ copy, language }) {
                           </span>
                         )}
                         {savePercentage > 0 && (
-                          <span className="rounded-full bg-brand-orange-soft px-2 py-0.5 font-semibold text-brand-orange-dark dark:bg-secondary dark:text-brand-orange-light">
+                          <span className="rounded-full bg-brand-orange-dark px-2 py-0.5 font-semibold text-white">
                             {language === 'hi' ? `${savePercentage}% बचत` : `Save ${savePercentage}%`}
                           </span>
                         )}
@@ -218,8 +219,6 @@ export function PricingSection({ copy, language }) {
             )
           })}
         </ul>
-
-        <p className="text-xs text-muted-foreground">{pricing.apiNote}</p>
       </div>
     </section>
   )

@@ -8,15 +8,16 @@ export function LegalRouteClient({ path }) {
   const [themeReady, setThemeReady] = useState(false)
 
   useEffect(() => {
+    let saved = null
     try {
-      const saved = window.localStorage.getItem('sm-theme')
-      if (saved === 'dark' || saved === 'light') {
-        setDark(saved === 'dark')
-      } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-        setDark(true)
-      }
+      saved = window.localStorage.getItem('sm-theme')
     } catch {
       /* storage unavailable */
+    }
+    if (saved === 'dark' || saved === 'light') {
+      setDark(saved === 'dark')
+    } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+      setDark(true)
     }
     setThemeReady(true)
   }, [])
